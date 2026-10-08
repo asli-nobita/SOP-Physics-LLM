@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=sop-study
+#SBATCH --partition=gpu-3day
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48G
+#SBATCH --time=2-00:00:00
+#SBATCH --output=eval/results/logs/slurm_%j.out
+#
+# Full Experiment 1 run (130 problems x algebraic, simulation, two_stage) on the CSIS
+# cluster, one Ollama model after another, inside one SLURM GPU job. Submit from the
+# project root (the log path above is relative to it):
+#
+#   mkdir -p eval/results/logs && sbatch eval/cluster/run_study.sh gemma4
+#   RESUME=1 sbatch eval/cluster/run_study.sh gemma4      # continue a killed run
+#
+# Models are NOT downloaded here: most compute nodes have no internet. Ollama and the
+# weights live in $SCRATCH_DIR (NFS-shared with every node; the home quota of the shared
+# account is nearly full). Install and pull them on the login node first, e.g.
+#   OLLAMA_MODELS=$SCRATCH_DIR/ollama_models $SCRATCH_DIR/ollama/bin/ollama pull gemma4
+# with a server running (`ollama serve`) under the same OLLAMA_MODELS.
+set -euo pipefail
+
+[ $# -ge 1 ] || { echo "usage: sbatch $0 <ollama model tag> [more tags...]"; exit 1; }
+MODELS=("$@")
+
+PROJECT="${SLURM_SUBMIT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
+cd "$PROJECT"
+LOGS="$PROJECT/eval/results/logs"
+mkdir -p "$LOGS"
+
+SCRATCH_DIR="${SCRATCH_DIR:-/scratch/users/$USER/F20230673}"
+OLLAMA="$SCRATCH_DIR/ollama/bin/ollama"
+export OLLAMA_MODELS="$SCRATCH_DIR/ollama_models"
+# per-job port: other jobs, including other users of this shared account, may run Ollama too
+PORT=$((20000 + ${SLURM_JOB_ID:-$$} % 10000))
+export OLLAMA_HOST="127.0.0.1:$PORT"
+URL="http://$OLLAMA_HOST"
+
+echo "host $(hostname)  job ${SLURM_JOB_ID:-none}  gpu ${CUDA_VISIBLE_DEVICES:-?}"
+nvidia-smi --query-gpu=name,memory.total,memory.used --format=csv,noheader || true
+echo "ollama: $("$OLLAMA" --version 2>&1 | tail -1)"
+
+"$OLLAMA" serve > "$LOGS/ollama_serve_${SLURM_JOB_ID:-$$}.log" 2>&1 &
+SERVER_PID=$!
+trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+for _ in $(seq 120); do
+    curl -fs "$URL/api/tags" >/dev/null 2>&1 && break
+    sleep 1
+done
+curl -fs "$URL/api/tags" >/dev/null || { echo "ollama serve did not start; see $LOGS"; exit 1; }
+echo "ollama serving at $URL (pid $SERVER_PID)"
+
+for MODEL in "${MODELS[@]}"; do
+    SLUG="${MODEL//\//_}"; SLUG="${SLUG//:/_}"
+    RESUME_ARGS=()
+    if [ "${RESUME:-0}" = 1 ]; then
+        LAST="$(ls -t eval/results/study_ollama_"${SLUG}"_*.json 2>/dev/null | head -1 || true)"
+        [ -n "$LAST" ] && RESUME_ARGS=(--resume "$LAST") && echo "resuming $LAST"
+    fi
+
+    echo "=== $MODEL: run (log: $LOGS/study_$SLUG.log) ==="
+    # --full-log: keep violations/tokens on disk; the console log of a batch job is easy
+    # to lose. --sleep 0: a local server has no rate limit.
+    python3 -u eval/run_pilot.py --set study --backend ollama --model "$MODEL" \
+        --ollama-url "$URL" --full-log --sleep 0 ${RESUME_ARGS[@]+"${RESUME_ARGS[@]}"} \
+        2>&1 | tee -a "$LOGS/study_$SLUG.log" || echo "!!! $MODEL run failed, continuing"
+
+    # free the GPU before the next model
+    curl -fs "$URL/api/generate" -d "{\"model\":\"$MODEL\",\"keep_alive\":0}" >/dev/null || true
+done
+echo "all models done"

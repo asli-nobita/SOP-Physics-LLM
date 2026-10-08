@@ -1,0 +1,1047 @@
+[
+  {
+    "source": "fund", "problemid": "3.01", "tag": "spatial",
+    "target": "greatest straight-line distance from camp after three moves",
+    "answer": {"value": 4.8, "unit": "km"},
+    "scene": [
+      "move a is 2.0 km due east",
+      "move b is 2.0 km at 30 deg north of east; -b (2.0 km at 30 deg south of west) may replace it",
+      "move c is 1.0 km due west; -c (1.0 km due east) may replace it",
+      "each of the three moves is used exactly once; the order is free"
+    ],
+    "evolution": [
+      "choose a, b and -c: every option then has a positive east component",
+      "order does not affect the final position (vector addition commutes)",
+      "resultant is 4.73 km east and 1.00 km north",
+      "distance from camp is 4.8 km"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "4.06", "tag": "dynamic",
+    "target": "magnitude of the pilot's centripetal acceleration",
+    "answer": {"value": 83.81, "unit": "m/s^2"},
+    "scene": [
+      "the turn is a horizontal circle at constant speed",
+      "entry velocity is (400, 500) m/s and exit velocity is (-400, -500) m/s",
+      "the turn lasts 24.0 s"
+    ],
+    "evolution": [
+      "exit velocity is exactly reversed, so the aircraft completes half a circle",
+      "half a period is 24.0 s, so the full period is 48.0 s",
+      "speed is constant at 640 m/s",
+      "turn radius is about 4.89 km",
+      "centripetal acceleration is 83.8 m/s^2, about 8.6 g, directed toward the circle's centre"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 21.19", "tag": "spatial",
+    "target": "x coordinate of particle 3 such that all three particles stay in place",
+    "answer": {"value": 3.0, "unit": "cm"},
+    "scene": [
+      "particle 1 has charge +q; particle 2 has charge +4.00q",
+      "particles 1 and 2 are 9.00 cm apart on the x axis",
+      "particle 3 has unknown charge and position on the axis"
+    ],
+    "evolution": [
+      "particle 3 must lie between particles 1 and 2, where the two forces on it oppose",
+      "particle 3 lies closer to the smaller charge (particle 1)",
+      "force balance on particle 3 gives a distance ratio of 1 : 2, so it is 3.00 cm from particle 1 and 6.00 cm from particle 2",
+      "for particles 1 and 2 to also be in equilibrium, q3 must be negative, q3 = -4q/9"
+    ],
+    "notes": "Answer assumes particle 1 is at the origin."
+  },
+  {
+    "source": "fund", "problemid": "Question 22.11", "tag": "spatial",
+    "target": "x coordinate where the net field is zero",
+    "answer": {"value": -30, "unit": "cm"},
+    "scene": [
+      "q1 = +2.1e-8 C at x = 20 cm",
+      "q2 = -4.00 q1 (negative, four times larger) at x = 70 cm",
+      "charges are 50 cm apart"
+    ],
+    "evolution": [
+      "between the charges both fields point the same way (toward q2), so the zero cannot be there",
+      "the zero lies outside the pair, on the side of the smaller-magnitude charge q1 (x < 20 cm)",
+      "distance from q1 is 50 cm, distance from q2 is 100 cm (ratio 1 : 2)",
+      "zero-field point is at x = -30 cm"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 23.45", "tag": "spatial",
+    "target": "electric field magnitude at r = 12.0 cm",
+    "answer": {"value": 2.5e4, "unit": "N/C"},
+    "scene": [
+      "two concentric spherical shells, radii 10.0 cm and 15.0 cm",
+      "inner shell charge +4.00e-8 C; outer shell charge +2.00e-8 C",
+      "the field point r = 12.0 cm is between the shells"
+    ],
+    "evolution": [
+      "a Gaussian sphere at r = 12.0 cm encloses only the inner shell's charge",
+      "the outer shell contributes zero field inside itself",
+      "E = k(4.00e-8 C)/(0.120 m)^2 = 2.50e4 N/C, pointing radially outward"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 22.51", "tag": "spatial",
+    "target": "magnitude of the net electrostatic force on the pollen grain",
+    "answer": {"value": 2.6e-10, "unit": "N"},
+    "scene": [
+      "bee is a sphere of radius 0.500 cm with +45.0 pC spread uniformly on its surface",
+      "pollen grain of diameter 40.0 um sits on the bee's surface",
+      "induced -1.00 pC on the grain's near side and +1.00 pC on its far side"
+    ],
+    "evolution": [
+      "outside the bee its field is that of a point charge at the bee's centre",
+      "near-side charge is 0.500 cm from the bee's centre; far-side charge is 0.504 cm away",
+      "the near-side charge is attracted toward the bee and the far-side charge repelled; the attraction is slightly larger",
+      "net force is 2.6e-10 N, directed toward the bee"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 22.73", "tag": "spatial",
+    "target": "x coordinate of the positively charged particle",
+    "answer": {"value": -1.0, "unit": "cm"},
+    "scene": [
+      "single positive point charge in the xy plane at an unknown position",
+      "at (3.0, 3.0) cm the field is 7.2(4.0, 3.0) N/C, i.e. along direction (4, 3)",
+      "at (2.0, 0) cm the field is 100 N/C along +x"
+    ],
+    "evolution": [
+      "a positive charge's field points directly away from it",
+      "the field at (2.0, 0) is purely along +x, so the charge lies on the x axis at x < 2.0 cm",
+      "tracing back from (3.0, 3.0) cm along direction -(4, 3) reaches y = 0 at x = -1.0 cm",
+      "the charge is at (-1.0, 0) cm"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 22.69", "tag": "spatial",
+    "target": "field magnitude at the third vertex",
+    "answer": {"value": 47, "unit": "N/C"},
+    "scene": [
+      "equilateral triangle with 2.0 m sides",
+      "+12 nC charges at two vertices; the field point is the third vertex"
+    ],
+    "evolution": [
+      "each charge gives 27 N/C at the third vertex, pointing away from that charge",
+      "the two field vectors are 60 deg apart",
+      "components parallel to the side joining the charges cancel; components along the bisector add",
+      "net field is 2(27)cos 30 deg = 47 N/C, perpendicular to the line joining the charges, pointing away from it"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 22.59", "tag": "spatial",
+    "target": "work required to turn the dipole by 180 deg",
+    "answer": {"value": 1.22e-23, "unit": "J"},
+    "scene": [
+      "dipole moment p = 3.02e-25 C m in a uniform field E = 46.0 N/C",
+      "the dipole starts at 64 deg to the field",
+      "it is rotated by 180 deg, ending at 244 deg (equivalently 116 deg the other way) to the field"
+    ],
+    "evolution": [
+      "potential energy is U = -pE cos(theta)",
+      "initial U = -6.09e-24 J; final U = +6.09e-24 J",
+      "required work equals the energy change, 2pE cos 64 deg = 1.22e-23 J"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 21.61", "tag": "spatial",
+    "target": "net electrostatic force on particle 3 in unit-vector notation",
+    "answer": {"value": 0.829, "unit": "N (along +x)"},
+    "scene": [
+      "Q1 = +80.0 nC at (0, 3.00) mm; Q2 = +80.0 nC at (0, -3.00) mm",
+      "q = +18.0 nC at (4.00, 0) mm",
+      "particle 3 is 5.00 mm from each of the other two"
+    ],
+    "evolution": [
+      "each force has magnitude 0.518 N and points away from its source (repulsion)",
+      "the y components (+-0.311 N) cancel by symmetry",
+      "the x components add: 2 x 0.414 N",
+      "net force is (0.829 N) i"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 22.77", "tag": "spatial",
+    "target": "position on the axis of the -4q1 particle",
+    "answer": {"value": 6.0, "unit": "mm"},
+    "scene": [
+      "charge -q1 at the origin",
+      "charge -4q1 at an unknown point on the x axis",
+      "the net field must be zero at x = 2.0 mm"
+    ],
+    "evolution": [
+      "both charges are negative, so their fields at x = 2.0 mm must point opposite ways: the second charge lies at x > 2.0 mm",
+      "equal magnitudes require it to be twice as far from the zero point as -q1, i.e. 4.0 mm away",
+      "the -4q1 particle is at x = 6.0 mm"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 23.41", "tag": "dynamic",
+    "target": "distance from the plate of the launch point",
+    "answer": {"value": 0.44, "unit": "mm"},
+    "scene": [
+      "large metal plate with surface charge density -2.0e-6 C/m^2",
+      "electron starts with kinetic energy 1.60e-17 J, moving straight toward the plate",
+      "the electron just comes to rest on reaching the plate"
+    ],
+    "evolution": [
+      "near a large conducting plate the field is uniform, E = sigma/eps0 = 2.26e5 N/C, pointing toward the plate",
+      "force on the electron is 3.6e-14 N, pushing it away from the plate (constant deceleration)",
+      "kinetic energy falls linearly with distance to zero at the plate",
+      "launch distance is d = K/(eE) = 4.4e-4 m = 0.44 mm"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 21.71", "tag": "spatial",
+    "target": "electron's acceleration at r = 0.500R",
+    "answer": {"value": 0, "unit": "m/s^2"},
+    "scene": [
+      "spherical metal shell of radius R, uniformly negatively charged (sigma = 6.90e-13 C/m^2)",
+      "electron moves outward from the centre toward a small hole",
+      "the point of interest r = 0.500R is inside the shell"
+    ],
+    "evolution": [
+      "a Gaussian sphere of radius 0.500R encloses no charge",
+      "the field inside a uniformly charged shell is zero",
+      "the electron moves at constant velocity inside; acceleration is 0"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 21.9", "tag": "dynamic",
+    "target": "the negative initial charge",
+    "answer": {"value": -1.0, "unit": "uC"},
+    "scene": [
+      "two identical conducting spheres 50.0 cm apart",
+      "stage 1: they attract with 0.108 N, so the charges have opposite signs",
+      "stage 2: connected by a wire, then disconnected",
+      "stage 3: they repel with 0.0360 N; the net charge is positive"
+    ],
+    "evolution": [
+      "stage 1: product of the charges is q1 q2 = -3.00e-12 C^2",
+      "stage 2: identical spheres share the total charge equally",
+      "stage 3: each sphere holds +1.00 uC, so the total is q1 + q2 = +2.00 uC",
+      "solving gives initial charges +3.00 uC and -1.00 uC"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 22.55", "tag": "dynamic",
+    "target": "speed of the electron when it strikes the second plate",
+    "answer": {"value": 2.7e6, "unit": "m/s"},
+    "scene": [
+      "uniform field between two oppositely charged parallel plates 2.0 cm apart",
+      "electron starts from rest at the negative plate",
+      "it reaches the positive plate after 1.5e-8 s"
+    ],
+    "evolution": [
+      "the electron accelerates uniformly toward the positive plate",
+      "acceleration is 2d/t^2 = 1.8e14 m/s^2",
+      "average speed is 1.33e6 m/s; final speed is twice the average",
+      "impact speed is 2.7e6 m/s"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 21.63", "tag": "spatial",
+    "target": "mass of the released particle",
+    "answer": {"value": 2.2e-6, "unit": "kg"},
+    "scene": [
+      "+30 nC fixed at the origin; -40 nC fixed at x = 72 cm",
+      "+42 uC particle released from rest at x = 28 cm",
+      "initial acceleration magnitude is 100 km/s^2"
+    ],
+    "evolution": [
+      "the particle is 0.28 m from the +30 nC charge and 0.44 m from the -40 nC charge",
+      "it is repelled by +30 nC (toward +x) with 0.144 N",
+      "it is attracted to -40 nC (also toward +x) with 0.078 N",
+      "the two forces add: net 0.222 N toward +x",
+      "m = F/a = 2.2e-6 kg"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 21.67", "tag": "spatial",
+    "target": "x coordinate of particle 3 where its net force is zero",
+    "answer": {"value": 2.72, "unit": "L"},
+    "scene": [
+      "particle 1 (-5.00q) at the origin; particle 2 (+2.00q) at x = L",
+      "particle 3 has unknown charge"
+    ],
+    "evolution": [
+      "with opposite charges the forces cannot cancel between them; particle 3 must be outside",
+      "it lies beyond the smaller-magnitude charge, on the far side of particle 2 (x > L)",
+      "5/x^2 = 2/(x - L)^2 gives x = 2.72 L"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 23.21", "tag": "spatial",
+    "target": "charge on the cavity wall",
+    "answer": {"value": -3.0e-6, "unit": "C"},
+    "scene": [
+      "isolated conductor with net charge +10e-6 C",
+      "a cavity inside the conductor holds a point charge +3.0e-6 C"
+    ],
+    "evolution": [
+      "the field inside the conductor's material is zero",
+      "a Gaussian surface within the material around the cavity must enclose zero net charge",
+      "the cavity wall carries -3.0e-6 C",
+      "the outer surface carries +13e-6 C"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 21.47", "tag": "spatial",
+    "target": "charge placed at x = 24 m",
+    "answer": {"value": -45, "unit": "uC"},
+    "scene": [
+      "+6.0 uC at x = 8.0 m; -4.0 uC at x = 16 m; unknown Q at x = 24 m",
+      "any test charge at the origin must feel zero force, so the net field at the origin is zero"
+    ],
+    "evolution": [
+      "+6.0 uC gives a field at the origin pointing in -x, magnitude proportional to 6/64",
+      "-4.0 uC gives a field pointing in +x, proportional to 4/256",
+      "the existing net field points in -x, so Q must produce a +x field at the origin: Q is negative",
+      "Q = -45 uC"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 23.13", "tag": "spatial",
+    "target": "net charge inside the 100 m cube",
+    "answer": {"value": 3.54, "unit": "uC"},
+    "scene": [
+      "field is vertical, pointing down",
+      "field magnitude is 60.0 N/C at 300 m altitude and 100 N/C at 200 m",
+      "cube of edge 100 m with horizontal faces at 200 m and 300 m"
+    ],
+    "evolution": [
+      "the side faces are parallel to the field, so their flux is zero",
+      "top face (outward normal up, field down): flux -6.0e5 N m^2/C",
+      "bottom face (outward normal down, field down): flux +1.0e6 N m^2/C",
+      "net flux is +4.0e5 N m^2/C",
+      "enclosed charge is eps0 times the flux = 3.54 uC"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 21.65", "tag": "dynamic",
+    "target": "force magnitude between A and B after C is removed",
+    "answer": {"value": 4.68e-19, "unit": "N"},
+    "scene": [
+      "three identical metal spheres: A = Q, B = -Q/4, C = Q/2, with Q = 2.00e-14 C",
+      "A and B are fixed 1.20 m apart",
+      "sphere C touches A, then touches B, then is removed"
+    ],
+    "evolution": [
+      "after C touches A, they share charge equally: A = C = 3Q/4",
+      "after C touches B, they share 3Q/4 - Q/4 = Q/2 equally: B = C = Q/4",
+      "final charges are A = 3Q/4 and B = Q/4 (both positive, so they repel)",
+      "F = k(3Q/4)(Q/4)/d^2 = 4.68e-19 N"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 23.31", "tag": "spatial",
+    "target": "field magnitude at r = 4.0 cm",
+    "answer": {"value": 2.3e6, "unit": "N/C"},
+    "scene": [
+      "two long concentric cylindrical shells, radii 3.0 cm and 6.0 cm",
+      "inner shell +5.0e-6 C/m; outer shell -7.0e-6 C/m",
+      "r = 4.0 cm lies between the shells"
+    ],
+    "evolution": [
+      "a coaxial Gaussian cylinder at r = 4.0 cm encloses only the inner shell",
+      "E = 2k(lambda_inner)/r = 2.3e6 N/C, radially outward"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 22.71", "tag": "spatial",
+    "target": "field magnitude at the arc's centre of curvature",
+    "answer": {"value": 38, "unit": "N/C"},
+    "scene": [
+      "20 nC spread uniformly along a 4.0 m rod",
+      "the rod is bent into a circular arc of radius 2.0 m",
+      "field point is the arc's centre of curvature"
+    ],
+    "evolution": [
+      "linear charge density is 5.0 nC/m",
+      "the arc subtends 4.0/2.0 = 2.0 rad (about 115 deg)",
+      "by symmetry only the component along the arc's bisector survives",
+      "E = (2k lambda/R) sin(1.0 rad) = 38 N/C, pointing from the arc's midpoint toward the centre and beyond"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 22.67", "tag": "spatial",
+    "target": "field magnitude at x = 4.0 m",
+    "answer": {"value": 61, "unit": "N/C"},
+    "scene": [
+      "uniform line charge 9.0 nC/m along the x axis from x = 0 to x = 3.0 m",
+      "field point at x = 4.0 m, on the axis beyond the end of the line"
+    ],
+    "evolution": [
+      "the nearest charge is 1.0 m away and the farthest is 4.0 m away",
+      "every element's field points along +x, so magnitudes add",
+      "E = k lambda (1/1.0 - 1/4.0) = 61 N/C, along +x"
+    ]
+  },
+  {
+    "source": "fund", "problemid": "Question 23.27", "tag": "spatial",
+    "target": "surface charge density sigma on the shell",
+    "answer": {"value": 3.8e-8, "unit": "C/m^2"},
+    "scene": [
+      "long straight wire with -3.6 nC/m",
+      "coaxial thin cylindrical shell of radius 1.5 cm with positive charge on its outer surface",
+      "the field outside the shell must be zero"
+    ],
+    "evolution": [
+      "zero external field requires zero net enclosed charge per unit length",
+      "the shell's charge per unit length must be +3.6 nC/m = sigma (2 pi R)",
+      "sigma = 3.8e-8 C/m^2"
+    ]
+  },
+
+  {
+    "source": "class", "problemid": "Problem 3.40", "tag": "dynamic",
+    "target": "amplitude of the car's vertical oscillation",
+    "answer": {"value": -0.16, "unit": "mm"},
+    "scene": [
+      "car mass 1000 kg; adding 100 kg lowers it 1.0 cm, so the spring constant is 9.8e4 N/m",
+      "constant horizontal speed 20 km/h (5.56 m/s)",
+      "sinusoidal road: amplitude 5.0 cm, wavelength 20 cm",
+      "car modelled as an undamped mass on a spring whose lower end follows the road"
+    ],
+    "evolution": [
+      "natural angular frequency is sqrt(k/m) = 9.9 rad/s",
+      "driving angular frequency is 2 pi v/lambda = 175 rad/s, far above resonance",
+      "the 2.4 m wheelbase is 12 whole wavelengths, so front and back wheels move in phase",
+      "steady-state amplitude is h w0^2/(w0^2 - w^2) = -1.6e-4 m: tiny and 180 deg out of phase with the road"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 6.14", "tag": "spatial",
+    "target": "length of the shortest path on the cone",
+    "answer": {"value": 2.534324263, "unit": "none (length units)"},
+    "scene": [
+      "cone z = 1 - sqrt(x^2 + y^2), apex at (0, 0, 1), half-angle 45 deg",
+      "both endpoints lie on the rim where z = 0 and the radius is 1",
+      "the endpoints are diametrically opposite (180 deg apart in azimuth)"
+    ],
+    "evolution": [
+      "the slant distance from the apex to the rim is sqrt(2)",
+      "unrolled flat, the cone is a sector of radius sqrt(2) and angle 2 pi/sqrt(2)",
+      "in the flat sector the endpoints are pi/sqrt(2) rad (about 127 deg) apart",
+      "the geodesic is the straight chord: 2 sqrt(2) sin(pi/(2 sqrt(2))) = 2.534"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 2.6", "tag": "dynamic",
+    "target": "how far before the cattle to push the bales out",
+    "answer": {"value": 210, "unit": "m"},
+    "scene": [
+      "plane flies horizontally at 160 km/h (44.4 m/s), 80 m above flat ground",
+      "bales leave with the plane's horizontal velocity",
+      "bales should land 30 m short of the cattle (before reaching them)"
+    ],
+    "evolution": [
+      "fall time is sqrt(2h/g) = 4.04 s",
+      "horizontal travel during the fall is 180 m",
+      "release point is 180 + 30 = 210 m before the cattle"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 3.44", "tag": "dynamic",
+    "target": "ratio of the damped frequency to the natural frequency",
+    "answer": {"value": 0.9992093669, "unit": "none"},
+    "scene": [
+      "underdamped harmonic oscillator",
+      "after four complete cycles the amplitude has fallen to 1/e of its initial value"
+    ],
+    "evolution": [
+      "amplitude decays as exp(-beta t)",
+      "beta times 4 damped periods equals 1, so beta = w1/(8 pi)",
+      "w1^2 = w0^2 - beta^2 gives w1/w0 = 8 pi/sqrt(64 pi^2 + 1) = 0.99921"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 8.42", "tag": "dynamic",
+    "target": "minimum energy to move the spacecraft to synchronous orbit",
+    "answer": {"value": 2.57e11, "unit": "J"},
+    "scene": [
+      "spacecraft mass 10,000 kg",
+      "starts in a circular orbit 200 km above Earth's surface (radius about 6578 km)",
+      "target is a circular synchronous orbit, period 24 h"
+    ],
+    "evolution": [
+      "synchronous orbit radius is about 42,200 km",
+      "circular-orbit energy is -GMm/2r: about -3.03e11 J initially and -4.7e10 J finally",
+      "the minimum energy is the difference, about 2.57e11 J (reached via an elliptical transfer orbit)"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 2.4", "tag": "dynamic",
+    "target": "minimum vertical launch speed of each ball",
+    "answer": {"value": 13.2, "unit": "m/s"},
+    "scene": [
+      "the clown juggles four balls",
+      "each ball takes 0.9 s to be handled (catch, transfer, throw)",
+      "balls are thrown vertically and caught at the same height"
+    ],
+    "evolution": [
+      "while one ball is in the air, the other three are handled in turn",
+      "so each ball's flight time is 3 x 0.9 = 2.7 s",
+      "rise time is 1.35 s; launch speed is g x 1.35 s = 13.2 m/s",
+      "peak height above the hands is about 8.9 m"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 9.22", "tag": "dynamic",
+    "target": "final speed of the deuteron",
+    "answer": {"value": 14.44, "unit": "km/s"},
+    "scene": [
+      "deuteron (mass 2m) at 14.9 km/s strikes a neutron (mass m) at rest",
+      "collision is elastic",
+      "deuteron is deflected by 10 deg in the lab frame"
+    ],
+    "evolution": [
+      "momentum (2-D) and kinetic energy are both conserved",
+      "two kinematic solutions exist for the deuteron: 14.44 km/s and 5.12 km/s",
+      "the faster solution pairs with neutron speed 5.18 km/s, emitted about 75 deg on the opposite side of the beam axis"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 2.30", "tag": "dynamic",
+    "target": "height of the building",
+    "answer": {"value": 71, "unit": "m"},
+    "scene": [
+      "balloon dropped from rest from the roof; no air resistance",
+      "splash heard 4.021 s after release",
+      "speed of sound 331 m/s"
+    ],
+    "evolution": [
+      "total time = fall time + time for sound to come back up",
+      "fall time is about 3.81 s; sound travel time is about 0.21 s",
+      "height is 71 m"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 9.42", "tag": "dynamic",
+    "target": "speed of the ball after bouncing",
+    "answer": {"value": 4.3, "unit": "m/s"},
+    "scene": [
+      "ball at 5 m/s hits a smooth, heavy plate at 30 deg from the normal",
+      "coefficient of restitution 0.8",
+      "the plate does not move"
+    ],
+    "evolution": [
+      "smooth plate: the tangential component (2.5 m/s) is unchanged",
+      "the normal component reverses and scales by 0.8: 4.33 to 3.46 m/s",
+      "rebound speed is 4.3 m/s at about 36 deg from the normal"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 2.26", "tag": "dynamic",
+    "target": "maximum spring compression",
+    "answer": {"value": 2.3, "unit": "m"},
+    "scene": [
+      "2 kg block sliding at 4 m/s on a frictionless floor",
+      "it hits a spring of constant 6 N/m"
+    ],
+    "evolution": [
+      "initial kinetic energy is 16 J",
+      "at maximum compression the block is momentarily at rest and all the energy is stored in the spring",
+      "x = sqrt(2 x 16/6) = 2.3 m"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 8.24", "tag": "spatial",
+    "target": "altitude 90 deg past perigee",
+    "answer": {"value": 1590, "unit": "km"},
+    "scene": [
+      "elliptical orbit with Earth's centre at one focus",
+      "perigee altitude 300 km, apogee altitude 3500 km",
+      "the satellite has moved 90 deg (true anomaly) from perigee, as seen from Earth's centre"
+    ],
+    "evolution": [
+      "perigee and apogee radii are about 6678 km and 9878 km",
+      "semi-major axis about 8278 km; eccentricity about 0.193",
+      "at 90 deg from perigee, r = a(1 - e^2) (the semi-latus rectum), about 7970 km",
+      "altitude is about 1590 km"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 8.38", "tag": "dynamic",
+    "target": "minimum total delta-v from Earth's orbit to Venus's orbit",
+    "answer": {"value": 5275, "unit": "m/s"},
+    "scene": [
+      "satellite starts in Earth's circular heliocentric orbit (1 AU)",
+      "target is Venus's circular, coplanar orbit (about 0.723 AU)",
+      "only the Sun's gravity acts"
+    ],
+    "evolution": [
+      "minimum-energy path is a Hohmann ellipse with aphelion at 1 AU and perihelion at Venus's orbit",
+      "first burn at 1 AU slows from about 29.8 to 27.3 km/s (about 2.5 km/s)",
+      "second burn at Venus's orbit slows from about 37.7 to 35.0 km/s (about 2.7 km/s)",
+      "total is about 5.2-5.3 km/s"
+    ],
+    "notes": "With 1 AU = 1.496e11 m and 0.723 AU, the total is 5210 m/s; the key gives 5275 (within 5%)."
+  },
+  {
+    "source": "class", "problemid": "Problem 10.22", "tag": "dynamic",
+    "target": "horizontal deflection of the falling lead",
+    "answer": {"value": 2.26, "unit": "mm"},
+    "scene": [
+      "lead falls 27 m from rest",
+      "location is latitude 42 deg N on the rotating Earth"
+    ],
+    "evolution": [
+      "fall time is about 2.35 s",
+      "the Coriolis force on a falling body points east",
+      "deflection is (1/3) w g t^3 cos(latitude), about 2.3 mm to the east"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 2.24", "tag": "dynamic",
+    "target": "coefficient of kinetic friction",
+    "answer": {"value": 0.18, "unit": "none"},
+    "scene": [
+      "90 kg skier starts from rest on a 17 deg slope",
+      "skis 100 m down the slope, then 70 m on level snow, then stops",
+      "the same friction coefficient applies on both stretches"
+    ],
+    "evolution": [
+      "stage 1 (slope): gravity does work mg(100 sin 17 deg); friction acts on normal force mg cos 17 deg",
+      "stage 2 (level): friction acts on normal force mg and removes the remaining kinetic energy",
+      "total drop height (29.2 m) equals mu times (100 cos 17 deg + 70) m",
+      "mu = 0.18"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 10.18", "tag": "dynamic",
+    "target": "how far the shells miss their target",
+    "answer": {"value": 260, "unit": "m"},
+    "scene": [
+      "shell fired due south from latitude 50 deg S",
+      "launch speed 800 m/s at 37 deg elevation",
+      "Earth rotates; Coriolis effect included, air resistance ignored"
+    ],
+    "evolution": [
+      "flight time is about 98 s; range is about 63 km",
+      "in the southern hemisphere the Coriolis deflection is to the left of the motion: moving south, that is east",
+      "miss distance is about 260 m to the east"
+    ],
+    "notes": "Full numerical integration gives 272 m east; the key's 260 m uses the standard approximation."
+  },
+  {
+    "source": "class", "problemid": "Problem 9.62", "tag": "dynamic",
+    "target": "how long the craft can hover",
+    "answer": {"value": 273, "unit": "s"},
+    "scene": [
+      "lunar lander hovering at constant height; lunar gravity g/6",
+      "exhaust speed 2000 m/s",
+      "usable fuel is 20% of the initial total mass"
+    ],
+    "evolution": [
+      "hovering means thrust equals current weight at every moment",
+      "so mass decays exponentially: m(t) = m0 exp(-g' t/u)",
+      "hover ends when m = 0.8 m0: t = (u/g') ln(1/0.8) = 273 s"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 9.36", "tag": "dynamic",
+    "target": "values of u1/u2 for which m1 ends at rest",
+    "answer": {"value": 5.828427125, "unit": "none"},
+    "scene": [
+      "elastic collision between masses m1 and m2",
+      "initial velocities u1 and u2 = alpha u1 with alpha > 0 (same direction)",
+      "the two initial kinetic energies are equal",
+      "m1 is at rest after the collision"
+    ],
+    "evolution": [
+      "equal kinetic energies give m1/m2 = (u2/u1)^2",
+      "after the collision m2 carries all the momentum and all the energy",
+      "combining momentum and energy conservation gives u1/u2 = 3 +- 2 sqrt(2), i.e. 5.83 or 0.17"
+    ]
+  },
+  {
+    "source": "class", "problemid": "Problem 9.12", "tag": "dynamic",
+    "target": "speed at which the empty tank must be thrown",
+    "answer": {"value": 11, "unit": "m/s"},
+    "scene": [
+      "astronaut plus unit has mass 100 kg, including a 10 kg tank holding 2 kg of gas",
+      "the orbiter moves away from him at 3 m/s",
+      "gas is expelled at 100 m/s relative to him; then the empty 8 kg tank is thrown"
+    ],
+    "evolution": [
+      "stage 1 (gas): the rocket equation gives 100 ln(100/98) = 2.02 m/s toward the orbiter",
+      "stage 2 (throw): the remaining 90 kg must end at 3 m/s or more to catch the orbiter",
+      "momentum conservation: the tank moves at about -9 m/s in the initial frame",
+      "that is about 11 m/s relative to the astronaut, thrown away from the orbiter"
+    ]
+  },
+  {
+    "source": "class", "problemid": "9.22 B.", "tag": "dynamic",
+    "target": "maximum possible lab scattering angle of the deuteron",
+    "answer": {"value": 30, "unit": "deg"},
+    "scene": [
+      "deuteron (2m) at 14.9 km/s strikes a neutron (m) at rest",
+      "elastic collision"
+    ],
+    "evolution": [
+      "a heavier projectile hitting a lighter target cannot scatter backward",
+      "maximum lab angle satisfies sin(psi_max) = m_target/m_projectile = 1/2",
+      "psi_max = 30 deg"
+    ],
+    "notes": "The answer_latex field shows 74.8, 5.2 deg (neutron angles); answer_number 30 deg is correct for the question asked."
+  },
+  {
+    "source": "class", "problemid": "9.42 B.", "tag": "dynamic",
+    "target": "rebound angle from the normal",
+    "answer": {"value": 36, "unit": "deg"},
+    "scene": [
+      "ball at 5 m/s hits a smooth, heavy plate at 30 deg from the normal",
+      "coefficient of restitution 0.8"
+    ],
+    "evolution": [
+      "the tangential component (2.5 m/s) is unchanged",
+      "the normal component reverses and scales by 0.8 (4.33 to 3.46 m/s)",
+      "rebound angle is arctan(2.5/3.46), about 36 deg from the normal (steeper incidence, flatter rebound)"
+    ]
+  },
+  {
+    "source": "class", "problemid": "13.6", "tag": "dynamic",
+    "target": "how many dB the second harmonic is below the fundamental",
+    "answer": {"value": 4.4, "unit": "dB"},
+    "scene": [
+      "string of length L fixed at both ends, initially straight (zero displacement)",
+      "initial velocity is triangular on 0 <= x <= L/2, peaking at x = L/4 and zero at 0 and L/2",
+      "the half L/2 <= x <= L starts at rest"
+    ],
+    "evolution": [
+      "the motion is a sum of normal modes sin(n pi x/L) sin(w_n t), with no cosine terms since the initial displacement is zero",
+      "mode amplitude is proportional to (1/n) times the projection of the initial velocity onto sin(n pi x/L)",
+      "amplitude ratio B2/B1 is about 0.60",
+      "the second harmonic is about 4.4 dB below the fundamental"
+    ]
+  },
+  {
+    "source": "class", "problemid": "2.6 B.", "tag": "dynamic",
+    "target": "largest allowable release-time error",
+    "answer": {"value": 0.68, "unit": "s"},
+    "scene": [
+      "plane flies horizontally at 160 km/h (44.4 m/s), 80 m up",
+      "the planned landing point is 30 m short of the cattle"
+    ],
+    "evolution": [
+      "a timing error dt shifts the landing point by v dt along the flight path",
+      "the shift must stay under 30 m, so dt < 30/44.4 = 0.68 s"
+    ]
+  },
+  {
+    "source": "class", "problemid": "9.64 C.", "tag": "dynamic",
+    "target": "maximum height with quadratic drag and gravity that decreases with altitude",
+    "answer": {"value": 950, "unit": "km"},
+    "scene": [
+      "rocket of 1e5 kg, 90% fuel, burned at a constant rate over 100 s, exhaust speed 4000 m/s",
+      "vertical launch from rest; object radius 20 cm; quadratic drag, c_w = 0.2, constant air density",
+      "gravity now falls off as 1/r^2 with altitude"
+    ],
+    "evolution": [
+      "stage 1 (burn, 0-100 s): thrust minus drag and gravity accelerates the shrinking mass",
+      "stage 2 (coast): drag and gravity decelerate the 1e4 kg body until it stops",
+      "weaker gravity at altitude raises the apex above the constant-g case (890 to 950 km)"
+    ]
+  },
+  {
+    "source": "class", "problemid": "10.20", "tag": "spatial",
+    "target": "effective g at the poles",
+    "answer": {"value": 9.832, "unit": "m/s^2"},
+    "scene": [
+      "Earth is oblate: equatorial radius 6378 km, polar radius 6357 km",
+      "Earth rotates; effective g is gravity plus centrifugal acceleration",
+      "the point is at a pole"
+    ],
+    "evolution": [
+      "at a pole the distance from the rotation axis is zero, so the centrifugal term vanishes",
+      "effective g points straight toward Earth's centre",
+      "its magnitude is about 9.83 m/s^2, in line with the empirical formula at latitude 90 deg"
+    ]
+  },
+  {
+    "source": "class", "problemid": "2.24 B.", "tag": "dynamic",
+    "target": "skier's speed at the bottom of the hill",
+    "answer": {"value": 15.6, "unit": "m/s"},
+    "scene": [
+      "90 kg skier from rest on a 17 deg slope, 100 m long",
+      "kinetic friction coefficient 0.18",
+      "then 70 m on level snow until stopping"
+    ],
+    "evolution": [
+      "on the level stretch friction removes all the kinetic energy: v^2 = 2 mu g (70 m)",
+      "equivalently, on the slope v^2 = 2g(100 m)(sin 17 deg - mu cos 17 deg)",
+      "speed at the bottom is about 15.5 m/s"
+    ],
+    "notes": "With mu = 0.18 exactly, the level-stretch route gives 15.7 and the slope route 15.4; both are within tolerance of 15.6."
+  },
+  {
+    "source": "class", "problemid": "8.24 (b)", "tag": "spatial",
+    "target": "altitude halfway from perigee to apogee",
+    "answer": {"value": 1900, "unit": "km"},
+    "scene": [
+      "elliptical orbit with Earth's centre at one focus",
+      "perigee altitude 300 km, apogee altitude 3500 km"
+    ],
+    "evolution": [
+      "halfway means the radial distance is midway between perigee and apogee",
+      "that radius equals the semi-major axis, about 8278 km (the end of the minor axis)",
+      "altitude is 8278 - 6378 = 1900 km"
+    ]
+  },
+  {
+    "source": "class", "problemid": "9.66 B.", "tag": "dynamic",
+    "target": "distance travelled at burnout",
+    "answer": {"value": 108, "unit": "m"},
+    "scene": [
+      "model rocket: 54 g at launch, 11 g of propellant burned evenly over 1.5 s",
+      "exhaust speed 800 m/s; diameter 24 mm; drag coefficient 0.75",
+      "vertical ascent with gravity ignored; burnout speed given as 131 m/s"
+    ],
+    "evolution": [
+      "constant thrust of about 5.9 N while mass falls from 54 g to 43 g",
+      "speed rises from 0 to about 131 m/s; drag grows as v^2 and reduces the acceleration",
+      "acceleration falls as drag grows, so speed rises fastest early; the distance (about 108 m) therefore exceeds the uniform-acceleration estimate (1/2)(131 m/s)(1.5 s) = 98 m"
+    ],
+    "notes": "Numerical integration with air density 1.2 kg/m^3 gives 134 m/s and 113 m; the key gives 131 m/s and 108 m."
+  },
+  {
+    "source": "class", "problemid": "9.22 A.", "tag": "dynamic",
+    "target": "final speed of the neutron",
+    "answer": {"value": 5.18, "unit": "km/s"},
+    "scene": [
+      "deuteron (2m) at 14.9 km/s strikes a neutron (m) at rest",
+      "elastic collision; deuteron deflected 10 deg in the lab frame"
+    ],
+    "evolution": [
+      "conserving momentum and energy gives a deuteron speed of 14.44 km/s (the faster branch)",
+      "energy conservation: m v_n^2 = 2m(14.9^2 - 14.44^2)",
+      "neutron speed is about 5.2 km/s, emitted about 75 deg on the opposite side of the beam axis"
+    ]
+  },
+  {
+    "source": "class", "problemid": "9.64 B.", "tag": "dynamic",
+    "target": "maximum height with quadratic drag (constant g, constant air density)",
+    "answer": {"value": 890, "unit": "km"},
+    "scene": [
+      "rocket of 1e5 kg, 90% fuel, burned at a constant rate over 100 s, exhaust speed 4000 m/s",
+      "vertical launch from rest; constant g",
+      "object radius 20 cm; quadratic drag, c_w = 0.2; constant air density"
+    ],
+    "evolution": [
+      "stage 1 (burn): drag reduces the burnout speed below the drag-free 8.2 km/s",
+      "stage 2 (coast): drag still acts at constant density and removes energy quickly",
+      "the apex drops from 3700 km (no drag) to about 890 km"
+    ]
+  },
+  {
+    "source": "class", "problemid": "9.64 D.", "tag": "dynamic",
+    "target": "maximum height with drag, variable g and air density falling with altitude",
+    "answer": {"value": 8900, "unit": "km"},
+    "scene": [
+      "same rocket: 1e5 kg, 90% fuel, 100 s burn, exhaust speed 4000 m/s",
+      "quadratic drag (c_w = 0.2, radius 20 cm) and 1/r^2 gravity",
+      "air density falls with altitude: log10(rho) = -0.05h + 0.11 (h in km)"
+    ],
+    "evolution": [
+      "density falls tenfold every 20 km, so drag matters only during the first few tens of km",
+      "burnout speed is close to the drag-free value, about 8.2 km/s",
+      "with weaker gravity at altitude, the coast takes it to about 8900 km, above the constant-g drag-free 3700 km"
+    ]
+  },
+  {
+    "source": "class", "problemid": "9.34 B.", "tag": "dynamic",
+    "target": "lab angle of the second ball",
+    "answer": {"value": 45, "unit": "deg"},
+    "scene": [
+      "billiard ball at u1 strikes an identical ball at rest",
+      "elastic collision; the first ball leaves at 45 deg",
+      "both final speeds equal u1/sqrt(2)"
+    ],
+    "evolution": [
+      "for equal masses in an elastic collision, the outgoing velocities are perpendicular",
+      "the second ball leaves at 45 deg on the opposite side of the incident direction",
+      "transverse momenta cancel: (u1/sqrt 2) sin 45 deg on each side"
+    ]
+  },
+  {
+    "source": "class", "problemid": "10.20 B.", "tag": "spatial",
+    "target": "effective g at the equator",
+    "answer": {"value": 9.78, "unit": "m/s^2"},
+    "scene": [
+      "Earth is oblate: equatorial radius 6378 km",
+      "Earth rotates once per sidereal day (w = 7.29e-5 rad/s)",
+      "the point is on the equator"
+    ],
+    "evolution": [
+      "at the equator the distance from the rotation axis is the full equatorial radius",
+      "centrifugal acceleration is w^2 R = 0.034 m/s^2, pointing directly away from the centre (opposite gravity)",
+      "effective g is gravity minus 0.034 m/s^2, about 9.78 m/s^2, pointing toward the centre"
+    ]
+  },
+  {
+    "source": "class", "problemid": "9.66 A.", "tag": "dynamic",
+    "target": "rocket's speed at burnout",
+    "answer": {"value": 131, "unit": "m/s"},
+    "scene": [
+      "model rocket: 54 g at launch, 11 g of propellant burned evenly over 1.5 s",
+      "exhaust speed 800 m/s; diameter 24 mm; drag coefficient 0.75",
+      "vertical ascent; gravity ignored"
+    ],
+    "evolution": [
+      "mass flow is 7.3 g/s, giving a constant thrust of about 5.9 N",
+      "without drag, the rocket equation gives 800 ln(54/43) = 182 m/s",
+      "quadratic drag cuts the burnout speed to about 131 m/s"
+    ],
+    "notes": "Numerical integration with air density 1.2 kg/m^3 gives 134 m/s."
+  },
+  {
+    "source": "class", "problemid": "9.64 A.", "tag": "dynamic",
+    "target": "maximum height with no drag and constant g",
+    "answer": {"value": 3700, "unit": "km"},
+    "scene": [
+      "rocket of 1e5 kg, 90% fuel (9e4 kg) burned at a constant rate over 100 s",
+      "exhaust speed 4000 m/s; vertical launch from rest",
+      "no air resistance; constant g"
+    ],
+    "evolution": [
+      "stage 1 (burn): burnout speed is u ln(10) - g(100 s), about 8230 m/s",
+      "burnout altitude is about 249 km",
+      "stage 2 (coast): it rises a further v^2/2g, about 3455 km",
+      "apex is about 3700 km"
+    ]
+  },
+  {
+    "source": "class", "problemid": "2.54 B.", "tag": "dynamic",
+    "target": "maximum height of the potato",
+    "answer": {"value": 680, "unit": "m"},
+    "scene": [
+      "0.5 kg potato fired straight up at 120 m/s",
+      "linear drag force -kmv with k = 0.01 1/s, plus gravity"
+    ],
+    "evolution": [
+      "on the way up, gravity and drag both act downward",
+      "the velocity reaches zero at the apex",
+      "h_max = v0/k - (g/k^2) ln(1 + k v0/g), about 680 m (versus 735 m without drag)"
+    ]
+  },
+
+  {
+    "source": "thermo", "problemid": "18.39", "tag": "dynamic",
+    "target": "time at which the total pressure reaches 1.8 atm",
+    "answer": {"value": 269, "unit": "s"},
+    "scene": [
+      "initial pressure 1.0 atm of pure di-tert-butyl peroxide",
+      "reaction: 1 peroxide gives 2 acetone + 1 ethane (1 mole of gas becomes 3)",
+      "first order with k = 0.0019 1/s"
+    ],
+    "evolution": [
+      "if x atm of reactant has decomposed, the total pressure is 1.0 + 2x",
+      "a total of 1.8 atm means x = 0.4, leaving 0.6 atm of reactant",
+      "t = ln(1.0/0.6)/k = 269 s"
+    ]
+  },
+  {
+    "source": "thermo", "problemid": "3.5", "tag": "dynamic",
+    "target": "final equilibrium temperature",
+    "answer": {"value": 292, "unit": "K"},
+    "scene": [
+      "34.05 g of ice at 273 K dropped into 185 g of liquid water at 310 K",
+      "insulated container at 1 bar",
+      "constant liquid heat capacity, about 75.3 J/(mol K); enthalpy of fusion about 6.01 kJ/mol"
+    ],
+    "evolution": [
+      "stage 1: melting all the ice takes about 11.4 kJ",
+      "the warm water can give up about 28.6 kJ cooling to 273 K, so all the ice melts",
+      "stage 2: the meltwater (at 273 K) and the original water (at 310 K) mix to a common temperature",
+      "heat balance gives about 292 K"
+    ]
+  },
+
+  {
+    "source": "matter", "problemid": "69.3", "tag": "spatial",
+    "target": "freezing temperature at the bottom of the mercury column",
+    "answer": {"value": 234.4, "unit": "K"},
+    "scene": [
+      "10.0 m tall column of mercury, density 13.6 g/cm^3",
+      "normal freezing point 234.3 K; enthalpy of fusion 2.292 kJ/mol; molar volume rises 0.517 cm^3/mol on melting",
+      "the point of interest is the bottom of the column"
+    ],
+    "evolution": [
+      "extra pressure at the bottom is rho g h, about 1.33e6 Pa",
+      "Clapeyron: since melting expands the volume, pressure raises the freezing point",
+      "the rise is about 0.07 K, giving a freezing point of about 234.4 K"
+    ]
+  },
+  {
+    "source": "matter", "problemid": "37.1", "tag": "spatial",
+    "target": "molar mass of tobacco seed globulin",
+    "answer": {"value": 3.61e5, "unit": "g/mol"},
+    "scene": [
+      "face-centred cubic crystal, cubic unit cell edge 12.3 nm",
+      "crystal density 1.287 g/cm^3"
+    ],
+    "evolution": [
+      "an fcc cell holds 4 molecules (8 corners x 1/8 + 6 faces x 1/2)",
+      "cell volume is about 1.86e-18 cm^3",
+      "M = rho a^3 N_A/4 = 3.61e5 g/mol"
+    ]
+  },
+  {
+    "source": "matter", "problemid": "38.3", "tag": "spatial",
+    "target": "expected density of diamond under the close-packed hard-sphere model",
+    "answer": {"value": 7.654, "unit": "g/cm^3"},
+    "scene": [
+      "carbon atoms as hard spheres of radius 77.2 pm (half the 154.45 pm bond length)",
+      "spheres close-packed in a face-centred cubic arrangement"
+    ],
+    "evolution": [
+      "in fcc close packing the spheres touch along the face diagonal: a = 2 sqrt(2) r, about 218 pm",
+      "4 atoms per unit cell",
+      "density is 4 x 12.01 g/mol / (N_A a^3), about 7.65 g/cm^3 (more than twice the real 3.516)"
+    ]
+  },
+  {
+    "source": "matter", "problemid": "35.1(a)", "tag": "spatial",
+    "target": "molar energy to reverse the water molecule's orientation",
+    "answer": {"value": 1.07e3, "unit": "kJ/mol"},
+    "scene": [
+      "water dipole, 1.85 D (6.17e-30 C m), 100 pm from a Li+ ion",
+      "reversal: from aligned with the ion's field to anti-aligned"
+    ],
+    "evolution": [
+      "the Li+ field at 100 pm is about 1.44e11 V/m, directed radially outward",
+      "dipole energy -mu E cos(theta) goes from -mu E to +mu E, a change of 2 mu E",
+      "2 mu E is about 1.78e-18 J per molecule, or 1.07e3 kJ/mol"
+    ]
+  },
+  {
+    "source": "matter", "problemid": "34.5", "tag": "spatial",
+    "target": "magnitude of the partial charges, as multiples of e",
+    "answer": {"value": 0.123, "unit": "e"},
+    "scene": [
+      "NH3-CO2 complex with the C atom nearest the N atom, 299 pm apart",
+      "CO2 is perpendicular to the C-N axis; NH3 hydrogens point away from CO2",
+      "dipole moment 1.77 D; negative charge centred on N, positive on C"
+    ],
+    "evolution": [
+      "the dipole lies along the C-N axis, with charges +-q separated by 299 pm",
+      "q = mu/d = 1.97e-20 C",
+      "q/e = 0.123"
+    ]
+  },
+  {
+    "source": "matter", "problemid": "2.1(a)", "tag": "dynamic",
+    "target": "kinetic energy after 1.0 s of free fall",
+    "answer": {"value": 48, "unit": "mJ"},
+    "scene": [
+      "1.0 g particle released from rest",
+      "uniform gravity, no air resistance"
+    ],
+    "evolution": [
+      "speed grows linearly: v = g t",
+      "after 1.0 s, v = 9.81 m/s",
+      "KE = (1/2) m v^2, about 48 mJ"
+    ],
+    "notes": "The problem text says g = 8.91 m/s^2 (a typo for 9.81); the key's 48 mJ uses 9.81. With 8.91 the answer would be 40 mJ."
+  }
+]

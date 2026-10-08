@@ -1,0 +1,656 @@
+[
+  {
+    "id": "class:Problem 2.24~v1",
+    "variant_of": "class:Problem 2.24",
+    "set": "text",
+    "target": "coefficient of kinetic friction, with the run-out now uphill at 5.0 deg",
+    "answer": {
+      "value": 0.14,
+      "unit": "none"
+    },
+    "original_answer": {
+      "value": 0.18,
+      "unit": "none"
+    },
+    "changed_from_original": [
+      "stage 2 surface: level becomes an uphill slope at 5.0 deg",
+      "stage 2 normal force: mg becomes mg cos 5.0 deg",
+      "stage 2 gains a gravity component along the slope, mg sin 5.0 deg, opposing the motion",
+      "net height change over the whole run: 29.2 m down becomes 29.2 - 6.1 = 23.1 m down"
+    ],
+    "unchanged_from_original": [
+      "skier mass 90 kg; starts from rest",
+      "stage 1: 100 m down the 17 deg slope",
+      "stage 2 length: 70 m; the skier still stops at its end",
+      "one friction coefficient for both stretches"
+    ],
+    "scene": [
+      "skier starts from rest at the top of a 17 deg slope, 100 m long",
+      "at the bottom the snow rises at 5.0 deg; the skier coasts 70 m up it and stops"
+    ],
+    "evolution": [
+      "stage 1: gravity does work mg(100 sin 17 deg); friction acts on normal force mg cos 17 deg",
+      "stage 2: gravity (mg sin 5.0 deg) and friction (mu mg cos 5.0 deg) both decelerate the skier",
+      "energy budget: 100 sin 17 deg - 70 sin 5.0 deg = mu (100 cos 17 deg + 70 cos 5.0 deg), i.e. 23.1 m = mu x 165.4 m",
+      "mu = 0.140, lower than 0.18 because gravity now does part of the stopping",
+      "consistency: speed at the bottom is 17.6 m/s; uphill deceleration 2.22 m/s^2 stops the skier in 70 m"
+    ],
+    "notes": "The skier stays at rest after stopping, since tan 5.0 deg = 0.087 < 0.14 (assuming mu_s >= mu_k)."
+  },
+  {
+    "id": "fund:Question 21.65~v1",
+    "variant_of": "fund:Question 21.65",
+    "set": "text",
+    "target": "force magnitude between A and B after C (touched to B, then A) is removed",
+    "answer": {
+      "value": 1.76e-19,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 4.68e-19,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "order of contacts: C touches B first, then A",
+      "final charge on A: 3Q/4 becomes 9Q/16",
+      "final charge on B: Q/4 becomes Q/8"
+    ],
+    "unchanged_from_original": [
+      "initial charges A = Q, B = -Q/4, C = Q/2, with Q = 2.00e-14 C",
+      "spheres identical; A and B fixed 1.20 m apart",
+      "each contact shares the pair's total charge equally"
+    ],
+    "scene": [
+      "three identical metal spheres: A = Q, B = -Q/4, C = Q/2, with Q = 2.00e-14 C",
+      "A and B fixed 1.20 m apart",
+      "sphere C touches B, then touches A, then is removed"
+    ],
+    "evolution": [
+      "after C touches B, they share Q/2 - Q/4 = Q/4 equally: B = C = Q/8",
+      "after C touches A, they share Q + Q/8 = 9Q/8 equally: A = C = 9Q/16",
+      "final charges are A = 9Q/16 and B = Q/8, both positive, so they repel",
+      "F = k(9Q/16)(Q/8)/d^2 = 1.76e-19 N, 0.375 times the original force"
+    ]
+  },
+  {
+    "id": "class:Problem 2.26~v1",
+    "variant_of": "class:Problem 2.26",
+    "set": "text",
+    "target": "maximum spring compression, with the spring's far end on a free 2 kg block",
+    "answer": {
+      "value": 1.63,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 2.3,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "the spring's far end: fixed wall becomes a free 2 kg block, initially at rest",
+      "condition for maximum compression: block at rest becomes both blocks moving at the same velocity",
+      "conservation laws used: energy only becomes energy and momentum",
+      "energy stored at maximum compression: 16 J becomes 8 J"
+    ],
+    "unchanged_from_original": [
+      "first block: 2 kg at 4 m/s",
+      "spring constant 6 N/m; spring massless",
+      "floor frictionless"
+    ],
+    "scene": [
+      "2 kg block sliding at 4 m/s on a frictionless floor toward a spring (k = 6 N/m)",
+      "the spring's far end is attached to a second 2 kg block at rest, free to slide"
+    ],
+    "evolution": [
+      "during compression the front block slows and the second block speeds up",
+      "compression is greatest when the two blocks move at the same velocity",
+      "momentum conservation gives the common velocity: 2 x 4/(2 + 2) = 2 m/s",
+      "kinetic energy then is 8 J, so the spring stores 16 - 8 = 8 J",
+      "x = sqrt(2 x 8/6) = 1.63 m"
+    ]
+  },
+  {
+    "id": "150~v1",
+    "variant_of": "150",
+    "set": "image",
+    "target": "tension in the cord, with block H on a movable pulley",
+    "answer": {
+      "value": 8.88,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 13,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "a massless movable pulley is added; block H hangs from it",
+      "the cord runs from S, over the fixed pulley, down under the movable pulley, and up to a fixed support",
+      "constraint: H's acceleration is half of S's",
+      "H is supported by two cord segments, so the upward force on H is 2T"
+    ],
+    "unchanged_from_original": [
+      "block S: 3.3 kg on a frictionless horizontal surface",
+      "block H: 2.1 kg",
+      "the fixed pulley and the cord are massless and frictionless; one tension throughout the cord"
+    ],
+    "scene": [
+      "block S (3.3 kg) on a frictionless horizontal surface, pulled by a horizontal cord",
+      "the cord passes over a fixed pulley at the table's edge, down under a movable pulley, and up to a fixed support",
+      "block H (2.1 kg) hangs from the movable pulley; both segments are vertical"
+    ],
+    "evolution": [
+      "when S moves a distance x, the two vertical segments together lengthen by x, so H descends x/2: a_H = a_S/2",
+      "block S: T = M a_S",
+      "block H: mg - 2T = m a_H = m a_S/2",
+      "a_S = mg/(2M + m/2) = 2.69 m/s^2; a_H = 1.35 m/s^2",
+      "T = 8.88 N (H's weight 20.6 N is shared by two segments, 17.8 N in total)"
+    ]
+  },
+  {
+    "id": "128~v1",
+    "variant_of": "128",
+    "set": "image",
+    "target": "disk's final angular speed with two cockroaches moving in opposite directions",
+    "answer": {
+      "value": 1.5,
+      "unit": "rad/s"
+    },
+    "original_answer": {
+      "value": 1.37,
+      "unit": "rad/s"
+    },
+    "changed_from_original": [
+      "a second particle of mass m is added, starting at the rim",
+      "the second particle ends at radius 0.800R"
+    ],
+    "unchanged_from_original": [
+      "the disk: mass 6.00m, radius R, initial angular speed 1.50 rad/s",
+      "the first cockroach: 0.800R to the rim",
+      "total moment of inertia: 4.64 mR^2 before and after",
+      "final angular speed equals the initial 1.50 rad/s"
+    ],
+    "scene": [
+      "uniform disk of mass 6.00m and radius R spinning about its central axis at 1.50 rad/s",
+      "cockroach 1 (mass m) at 0.800R; cockroach 2 (mass m) at the rim",
+      "they swap radii: cockroach 1 goes to the rim, cockroach 2 goes to 0.800R"
+    ],
+    "evolution": [
+      "no external torque about the axis: angular momentum is conserved",
+      "initial I = 3.00mR^2 + 0.64mR^2 + 1.00mR^2 = 4.64mR^2",
+      "final I = 3.00mR^2 + 1.00mR^2 + 0.64mR^2 = 4.64mR^2, the same",
+      "final angular speed is 1.50 rad/s, unchanged"
+    ],
+    "notes": "Invariance test. An answer of 1.37 rad/s (the original) or anything else that moves away from 1.50 is a reasoning failure. Angular speed may vary while they crawl, but the final state does not depend on the paths taken."
+  },
+  {
+    "id": "139~v1",
+    "variant_of": "139",
+    "set": "image",
+    "target": "tension in the cable, now anchored 2.9 m above the hinge",
+    "answer": {
+      "value": 4299,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 6093,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "the cable's wall anchor moves from 1.9 m to 2.9 m above the hinge",
+      "the cable is no longer horizontal: it rises toward the wall at about 21.8 deg",
+      "the cable's lever arm about the hinge grows from 1.9 m to 2.69 m",
+      "the cable now has a vertical component, which changes the vertical hinge force"
+    ],
+    "unchanged_from_original": [
+      "the beam: 85 kg, uniform, hinged at the wall, top end 2.5 m out and 1.9 m up",
+      "the 430 kg safe hanging from the top end",
+      "the torque of the loads about the hinge: 1.16e4 N m"
+    ],
+    "scene": [
+      "beam hinged at the wall; its top end is 2.5 m from the wall and 1.9 m above the hinge",
+      "the cable runs from the beam's top end up to the wall, anchored 2.9 m above the hinge",
+      "430 kg safe hangs from the top end; uniform 85 kg beam"
+    ],
+    "evolution": [
+      "take torques about the hinge so the unknown hinge force drops out",
+      "load torque: 430 g(2.5) + 85 g(1.25) = 1.16e4 N m",
+      "the cable direction from the beam's top end to the anchor is (-2.5, 1.0) m, so its perpendicular distance from the hinge is 7.25/2.69 = 2.69 m",
+      "T_c = 1.16e4/2.69 = 4.30e3 N"
+    ]
+  },
+  {
+    "id": "fund:Question 21.19~v1",
+    "variant_of": "fund:Question 21.19",
+    "set": "text",
+    "target": "x coordinate of particle 3 so that all three stay in place, particle 2 now negative",
+    "answer": {
+      "value": -9.0,
+      "unit": "cm"
+    },
+    "original_answer": {
+      "value": 3.0,
+      "unit": "cm"
+    },
+    "changed_from_original": [
+      "particle 2's charge: +4.00q becomes -4.00q",
+      "between the pair both forces on particle 3 now point the same way, so it must lie outside the pair, beyond the smaller charge (left of particle 1)",
+      "q3 becomes -4.00q (was -4q/9)"
+    ],
+    "unchanged_from_original": [
+      "particle 1: +q at the origin",
+      "separation 9.00 cm",
+      "all three particles must be in equilibrium"
+    ],
+    "scene": [
+      "particle 1 (+q) at x = 0; particle 2 (-4.00q) at x = +9.00 cm",
+      "particle 3, of unknown charge, somewhere on the x axis"
+    ],
+    "evolution": [
+      "between the pair the forces on particle 3 from +q and -4.00q point the same way: no balance there",
+      "outside, the balance point is nearer the smaller charge: left of particle 1",
+      "1/d^2 = 4/(d + 9.00 cm)^2 gives d = 9.00 cm, so x = -9.00 cm",
+      "equilibrium of particle 1 requires q3 = -4.00q; particle 2 is then balanced too"
+    ],
+    "notes": "All three net forces vanish with q3 = -4.00q at x = -9.00 cm (checked by script). The equilibrium is unstable, as in the original."
+  },
+  {
+    "id": "fund:Question 21.61~v1",
+    "variant_of": "fund:Question 21.61",
+    "set": "text",
+    "target": "magnitude of the net force on particle 3 with particle 2 moved to (0, -6.00 mm)",
+    "answer": {
+      "value": 0.562,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 0.829,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "particle 2: (0, -3.00 mm) becomes (0, -6.00 mm)",
+      "particle 3 is now 7.21 mm from particle 2 (was 5.00 mm)",
+      "the y components no longer cancel; the net force has a -y component"
+    ],
+    "unchanged_from_original": [
+      "Q1 = Q2 = +80.0 nC; q = +18.0 nC",
+      "particle 1 at (0, 3.00 mm); particle 3 at (4.00 mm, 0)",
+      "both forces on particle 3 are repulsive"
+    ],
+    "scene": [
+      "Q1 = +80.0 nC at (0, 3.00) mm; Q2 = +80.0 nC at (0, -6.00) mm; q = +18.0 nC at (4.00, 0) mm"
+    ],
+    "evolution": [
+      "force from Q1: 0.518 N along (4, -3)/5, i.e. (0.414, -0.311) N",
+      "force from Q2: r = 7.21 mm, 0.249 N along (4, 6)/7.21, i.e. (0.138, 0.207) N",
+      "net force (0.552, -0.104) N",
+      "magnitude 0.562 N"
+    ]
+  },
+  {
+    "id": "fund:Question 21.67~v1",
+    "variant_of": "fund:Question 21.67",
+    "set": "text",
+    "target": "x coordinate where the net force on particle 3 vanishes, with both charges negative",
+    "answer": {
+      "value": 0.613,
+      "unit": "L"
+    },
+    "original_answer": {
+      "value": 2.72,
+      "unit": "L"
+    },
+    "changed_from_original": [
+      "particle 2's charge: +2.00q becomes -2.00q",
+      "same-sign charges: the balance point lies between them, not outside",
+      "it lies nearer the smaller magnitude (particle 2)"
+    ],
+    "unchanged_from_original": [
+      "particle 1: -5.00q at the origin; particle 2 at x = L",
+      "particle 3 has unknown charge"
+    ],
+    "scene": [
+      "particle 1 (-5.00q) at the origin; particle 2 (-2.00q) at x = L"
+    ],
+    "evolution": [
+      "same signs: the two forces on particle 3 oppose only between the charges",
+      "5/x^2 = 2/(L - x)^2 gives x/(L - x) = sqrt(2.5) = 1.58",
+      "x = 0.613 L"
+    ]
+  },
+  {
+    "id": "fund:Question 21.47~v1",
+    "variant_of": "fund:Question 21.47",
+    "set": "text",
+    "target": "charge at x = 24 m that makes the field at x = 12 m zero",
+    "answer": {
+      "value": 90.0,
+      "unit": "uC"
+    },
+    "original_answer": {
+      "value": -45.0,
+      "unit": "uC"
+    },
+    "changed_from_original": [
+      "test point: the origin becomes x = 12 m, between the two charges",
+      "at x = 12 m both existing fields point in +x (away from +6.0 uC, toward -4.0 uC)",
+      "the needed charge is positive (it must push the field toward -x)"
+    ],
+    "unchanged_from_original": [
+      "+6.0 uC at x = 8.0 m; -4.0 uC at x = 16 m; unknown Q at x = 24 m",
+      "condition: zero net field at the test point"
+    ],
+    "scene": [
+      "+6.0 uC at x = 8.0 m; -4.0 uC at x = 16 m; unknown Q at x = 24 m",
+      "the net field at x = 12 m must be zero"
+    ],
+    "evolution": [
+      "+6.0 uC, 4 m away: field along +x, proportional to 6/16",
+      "-4.0 uC, 4 m away: field along +x (toward it), proportional to 4/16",
+      "existing field 0.625 k uC/m^2 along +x; Q, 12 m to the right, must give -x, so Q > 0",
+      "Q/144 = 0.625, Q = +90 uC"
+    ]
+  },
+  {
+    "id": "fund:Question 21.63~v1",
+    "variant_of": "fund:Question 21.63",
+    "set": "text",
+    "target": "mass of the particle released at x = -28 cm",
+    "answer": {
+      "value": 1.29e-06,
+      "unit": "kg"
+    },
+    "original_answer": {
+      "value": 2.2e-06,
+      "unit": "kg"
+    },
+    "changed_from_original": [
+      "release point: x = +28 cm becomes x = -28 cm (outside the pair)",
+      "distance to the -40 nC charge: 0.44 m becomes 1.00 m",
+      "the two forces now oppose: repulsion from +30 nC points -x, attraction to -40 nC points +x"
+    ],
+    "unchanged_from_original": [
+      "+30 nC at the origin; -40 nC at x = 72 cm",
+      "particle charge +42 uC, released from rest",
+      "initial acceleration 100 km/s^2"
+    ],
+    "scene": [
+      "+30 nC at x = 0; -40 nC at x = 72 cm",
+      "+42 uC particle released from rest at x = -28 cm; |a| = 100 km/s^2"
+    ],
+    "evolution": [
+      "repulsion from +30 nC, 0.28 m away: 0.144 N along -x",
+      "attraction to -40 nC, 1.00 m away: 0.0151 N along +x",
+      "net 0.129 N along -x",
+      "m = F/a = 1.29e-6 kg"
+    ]
+  },
+  {
+    "id": "fund:Question 21.9~v1",
+    "variant_of": "fund:Question 21.9",
+    "set": "text",
+    "target": "the negative initial charge, when a third identical sphere takes a share",
+    "answer": {
+      "value": -0.792,
+      "unit": "uC"
+    },
+    "original_answer": {
+      "value": -1.0,
+      "unit": "uC"
+    },
+    "changed_from_original": [
+      "stage 2: the total charge is shared among three identical spheres, not two",
+      "after sharing each original sphere holds S/3, so the total S = 3.00 uC (was 2.00 uC)",
+      "the third sphere carries away 1.00 uC"
+    ],
+    "unchanged_from_original": [
+      "identical conducting spheres, 50.0 cm apart",
+      "initial attraction 0.108 N, so q1 q2 = -3.00e-12 C^2",
+      "final repulsion 0.0360 N, so each original holds 1.00 uC afterwards"
+    ],
+    "scene": [
+      "two identical conducting spheres 50.0 cm apart attract with 0.108 N",
+      "a third identical uncharged sphere is wired to both, then removed",
+      "the two then repel with 0.0360 N; net initial charge positive"
+    ],
+    "evolution": [
+      "stage 1: q1 q2 = -F r^2/k = -3.00e-12 C^2",
+      "stage 2: three identical spheres share S equally",
+      "stage 3: each original holds 1.00 uC, so S = 3.00 uC",
+      "q1, q2 = (3.00 +- sqrt(9.00 + 12.0))/2 uC = +3.79 and -0.792 uC"
+    ]
+  },
+  {
+    "id": "82~v1",
+    "variant_of": "82",
+    "set": "image",
+    "target": "x of particle 3, between the added particle and particle 1, where its net force is zero",
+    "answer": {
+      "value": -4.56,
+      "unit": "cm"
+    },
+    "original_answer": {
+      "value": -14.0,
+      "unit": "cm"
+    },
+    "changed_from_original": [
+      "a fourth fixed particle, +1.0 uC, at x = -10.0 cm",
+      "particle 3 is now looked for between the fourth particle and particle 1",
+      "three contributions must balance, not two"
+    ],
+    "unchanged_from_original": [
+      "particle 1: +1.0 uC at the origin (on the y axis in the figure)",
+      "particle 2: -3.0 uC at x = +10.0 cm"
+    ],
+    "scene": [
+      "particle 4: +1.0 uC at x = -10.0 cm (not in the figure)",
+      "particle 1: +1.0 uC at x = 0; particle 2: -3.0 uC at x = +10.0 cm",
+      "particle 3 lies between x = -10.0 cm and x = 0"
+    ],
+    "evolution": [
+      "between particles 4 and 1, particle 4 pushes a positive test charge toward +x, particle 1 toward -x, particle 2 pulls toward +x",
+      "balance: 1/(x + 10)^2 - 1/x^2 + 3/(10 - x)^2 = 0 (x in cm, -10 < x < 0)",
+      "x = -4.56 cm",
+      "uniqueness: the only other zero on the axis is at x = -74.7 cm, outside the stated interval"
+    ],
+    "notes": "Two zeros exist on the full axis (-74.7 cm and -4.56 cm); the text restricts particle 3 to between particle 4 and particle 1, so the answer is unique."
+  },
+  {
+    "id": "86~v1",
+    "variant_of": "86",
+    "set": "image",
+    "target": "q1/q2 with particle 3 between particles 1 and 2, d13 = 2 d23",
+    "answer": {
+      "value": 4.0,
+      "unit": "none"
+    },
+    "original_answer": {
+      "value": -4.0,
+      "unit": "none"
+    },
+    "changed_from_original": [
+      "particle 3 moves from beyond particle 2 to between particles 1 and 2",
+      "distances: d13 = 2 d23 (was d13 = 2L, d23 = L with 3 outside)",
+      "particles 1 and 2 are now on opposite sides of particle 3, so the forces cancel only with the same sign"
+    ],
+    "unchanged_from_original": [
+      "particles 1 and 2 fixed on the x axis",
+      "net force on particle 3 is zero",
+      "distance ratio 2 : 1"
+    ],
+    "scene": [
+      "particle 3 between particles 1 and 2 on the x axis",
+      "d13 = 2 d23"
+    ],
+    "evolution": [
+      "opposite sides: the two forces oppose only if q1 and q2 have the same sign",
+      "|q1|/(2d)^2 = |q2|/d^2 gives |q1| = 4|q2|",
+      "q1/q2 = +4.00"
+    ],
+    "notes": "The magnitude is unchanged from the original (4); only the sign flips. A model that keeps the drawn order answers -4.00, which matches_original detects."
+  },
+  {
+    "id": "101~v1",
+    "variant_of": "101",
+    "set": "image",
+    "target": "x component of the net force on particle 3 after particles 2 and 4 swap corners",
+    "answer": {
+      "value": 0.123,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 0.17,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "particle 2 (-100 nC) now at (a, 0); particle 4 (-200 nC) now at (a, a)",
+      "the on-axis pull on particle 3 comes from -100 nC: 0.0719 N",
+      "the diagonal pull comes from -200 nC: 0.0719 N, x component 0.0509 N"
+    ],
+    "unchanged_from_original": [
+      "square of side 5.0 cm; particle 3 (+200 nC) at the origin; particle 1 (+100 nC) at (0, a)",
+      "particle 1 still pushes particle 3 straight down: no x component"
+    ],
+    "scene": [
+      "particle 3: +200 nC at (0, 0); particle 1: +100 nC at (0, a)",
+      "particle 2: -100 nC at (a, 0); particle 4: -200 nC at (a, a); a = 5.0 cm"
+    ],
+    "evolution": [
+      "particle 1: repulsion along -y, no x component",
+      "particle 2: attraction along +x, 0.0719 N",
+      "particle 4: attraction along the diagonal, 0.0719 N, x component 0.0509 N",
+      "net x component 0.123 N"
+    ]
+  },
+  {
+    "id": "104~v1",
+    "variant_of": "104",
+    "set": "image",
+    "target": "net force on the central Cl- with the two Cs+ ions of one edge missing",
+    "answer": {
+      "value": 3.14e-09,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 0.0,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "two Cs+ ions, at the two ends of one edge, are removed",
+      "the symmetry is broken: the six remaining ions' pulls no longer cancel",
+      "equivalently, the net force is the sum of the two missing ions' pulls, reversed"
+    ],
+    "unchanged_from_original": [
+      "cube edge 0.40 nm; Cl- (-e) at the centre",
+      "remaining Cs+ ions each +e",
+      "each corner is sqrt(3)/2 x 0.40 nm = 0.346 nm from the centre"
+    ],
+    "scene": [
+      "six Cs+ (+e) at the corners of a 0.40 nm cube; the two corners of one edge are empty",
+      "Cl- (-e) at the centre"
+    ],
+    "evolution": [
+      "a full cube gives zero; removing two ions leaves minus their contribution",
+      "each missing ion would pull with k e^2/(0.346 nm)^2 = 1.92e-9 N toward its corner",
+      "the two corner directions, (1,1,1)/sqrt3 and (-1,1,1)/sqrt3 from the corners, add to a vector of length 2 sqrt(2/3) = 1.633",
+      "net force 1.92e-9 x 1.633 = 3.14e-9 N, pointing away from the missing edge"
+    ],
+    "notes": "Deliberately not the textbook's own follow-up (one ion missing, 1.9e-9 N), which a model may have memorized."
+  },
+  {
+    "id": "119~v1",
+    "variant_of": "119",
+    "set": "image",
+    "target": "x component of the net force on particle 2 from particles 1 and 3",
+    "answer": {
+      "value": -2.25e-23,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 1.31e-22,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "a third particle, -4e, at the origin (on the floor below particle 1)",
+      "it attracts particle 2 along -x with 1.54e-22 N",
+      "the net x component turns negative"
+    ],
+    "unchanged_from_original": [
+      "particle 1: +4e at 2.00 mm above the floor, on the y axis",
+      "particle 2: +6e on the floor, 6.00 mm to the right",
+      "particle 1 still pushes particle 2 with x component +1.31e-22 N"
+    ],
+    "scene": [
+      "particle 1: +4e at (0, 2.00) mm; particle 2: +6e at (6.00, 0) mm",
+      "particle 3: -4e at (0, 0)"
+    ],
+    "evolution": [
+      "particle 1 on 2: repulsion, x component +1.31e-22 N",
+      "particle 3 on 2: attraction along -x, k(24e^2)/(6.00 mm)^2 = 1.54e-22 N",
+      "net x component -2.25e-23 N"
+    ]
+  },
+  {
+    "id": "121~v1",
+    "variant_of": "121",
+    "set": "image",
+    "target": "x in [0, 5.0 m] where the force on particle 3 is smallest, with particle 2 negative",
+    "answer": {
+      "value": 5.0,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 0.0,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "particle 2's charge: +3.20e-19 C becomes -3.20e-19 C",
+      "the x components now cancel and the y components add (the force points -y)",
+      "the force magnitude, 2 k q q3 d/(x^2 + d^2)^(3/2), falls monotonically with x"
+    ],
+    "unchanged_from_original": [
+      "particles 1 and 2 at y = +17.0 cm and -17.0 cm",
+      "particle 3: +6.40e-19 C, moved from x = 0 to 5.0 m"
+    ],
+    "scene": [
+      "q1 = +3.20e-19 C at (0, +17.0 cm); q2 = -3.20e-19 C at (0, -17.0 cm)",
+      "q3 = +6.40e-19 C on the x axis, 0 <= x <= 5.0 m"
+    ],
+    "evolution": [
+      "at x = 0 the force is largest: both contributions point -y",
+      "for every x the x components cancel; the y components add",
+      "magnitude decreases monotonically with x",
+      "minimum at the end of the range, x = 5.0 m"
+    ]
+  },
+  {
+    "id": "148~v1",
+    "variant_of": "148",
+    "set": "image",
+    "target": "magnitude of the net gravitational force on particle 1, particle 3 now on the +y axis",
+    "answer": {
+      "value": 5e-06,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 4.1e-06,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "particle 3: (-2a, 0) becomes (0, +2a)",
+      "both pulls now point along +y and add directly",
+      "net 5.00e-6 N along +y (was 4.1e-6 N at about 104 deg)"
+    ],
+    "unchanged_from_original": [
+      "masses 6.0, 4.0, 4.0 kg; a = 2.0 cm",
+      "particle 2 at (0, a); particle 1 at the origin",
+      "pull magnitudes 4.00e-6 N and 1.00e-6 N"
+    ],
+    "scene": [
+      "particle 1 (6.0 kg) at the origin; particle 2 (4.0 kg) at (0, 2.0 cm); particle 3 (4.0 kg) at (0, 4.0 cm)"
+    ],
+    "evolution": [
+      "pull from particle 2: 4.00e-6 N along +y",
+      "pull from particle 3: 1.00e-6 N along +y",
+      "net 5.00e-6 N along +y"
+    ]
+  }
+]

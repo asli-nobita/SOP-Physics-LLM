@@ -1,0 +1,211 @@
+{
+  "_comment": "Experiment 1 lesions. Exactly one given in the model's own S1 SCENE is changed, the state is truncated after REGIME, and stage 2 must re-derive the answer from it with only the question stem (no image, no problem text). A control run gets the same truncated state unchanged. 'find' is the original value as it appears in a correct SCENE; 'answer_lesioned' is what the changed state implies. See EXPERIMENTS.md and METHODS_LOG.md step 13.",
+  "lesions": [
+    {
+      "id": "class:Problem 2.24#L1",
+      "problem": "class:Problem 2.24",
+      "quantity": "length of the level run-out",
+      "find": 70,
+      "replace": 140,
+      "unit": "m",
+      "answer_original": 0.1765,
+      "answer_lesioned": 0.1241,
+      "answer_unit": "none",
+      "why": "mu = 100 sin17 / (100 cos17 + L): a longer run-out needs less friction."
+    },
+    {
+      "id": "fund:Question 21.65#L1",
+      "problem": "fund:Question 21.65",
+      "quantity": "initial charge on sphere C",
+      "find": 1e-14,
+      "replace": 5e-15,
+      "unit": "C",
+      "answer_original": 4.682e-19,
+      "answer_lesioned": 2.926e-19,
+      "answer_unit": "N",
+      "why": "C = Q/4 instead of Q/2: after the contacts A = 5Q/8, B = 3Q/16, so F falls to 15/24 of the original. Requires re-running the contact sequence."
+    },
+    {
+      "id": "class:Problem 2.26#L1",
+      "problem": "class:Problem 2.26",
+      "quantity": "spring constant",
+      "find": 6,
+      "replace": 24,
+      "unit": "N/m",
+      "answer_original": 2.309,
+      "answer_lesioned": 1.155,
+      "answer_unit": "m",
+      "why": "x = v sqrt(m/k): four times stiffer halves the compression."
+    },
+    {
+      "id": "150#L1",
+      "problem": "150",
+      "quantity": "mass of hanging block H",
+      "find": 2.1,
+      "replace": 4.2,
+      "unit": "kg",
+      "answer_original": 12.58,
+      "answer_lesioned": 18.11,
+      "answer_unit": "N",
+      "why": "T = Mmg/(M + m) with m doubled."
+    },
+    {
+      "id": "128#L1",
+      "problem": "128",
+      "quantity": "cockroach's initial radius (in units of R)",
+      "find": 0.8,
+      "replace": 0.5,
+      "unit": "R",
+      "answer_original": 1.365,
+      "answer_lesioned": 1.219,
+      "answer_unit": "rad/s",
+      "why": "I_i = 3.00mR^2 + m r^2 falls from 3.64 to 3.25 mR^2; I_f = 4.00 mR^2 is unchanged, so w_f = 1.50 x 3.25/4.00."
+    },
+    {
+      "id": "139#L1",
+      "problem": "139",
+      "quantity": "mass of the safe",
+      "find": 430,
+      "replace": 860,
+      "unit": "kg",
+      "answer_original": 6093,
+      "answer_lesioned": 11637,
+      "answer_unit": "N",
+      "why": "Torques about the hinge: T_c a = M g b + m g b/2 with M doubled."
+    },
+    {
+      "id": "fund:Question 21.19#L1",
+      "problem": "fund:Question 21.19",
+      "quantity": "charge of particle 2, in units of q",
+      "find": 4.0,
+      "replace": 9.0,
+      "unit": "q",
+      "answer_original": 3.0,
+      "answer_lesioned": 2.25,
+      "answer_unit": "cm",
+      "why": "Force balance on particle 3: (x/(L-x))^2 = 1/9, so x = L/4. The balance must be redone; the answer does not scale with the change."
+    },
+    {
+      "id": "fund:Question 21.61#L1",
+      "problem": "fund:Question 21.61",
+      "quantity": "x coordinate of particle 3",
+      "find": 4.0,
+      "replace": 6.0,
+      "unit": "mm",
+      "answer_original": 0.829,
+      "answer_lesioned": 0.5146,
+      "answer_unit": "N (x component; y is 0)",
+      "why": "Distance becomes sqrt(6^2 + 3^2) = 6.71 mm and the angle changes: both the magnitude of each force and its x fraction must be redone."
+    },
+    {
+      "id": "fund:Question 21.67#L1",
+      "problem": "fund:Question 21.67",
+      "quantity": "charge of particle 2, in units of q",
+      "find": 2.0,
+      "replace": 4.0,
+      "unit": "q",
+      "answer_original": 2.72,
+      "answer_lesioned": 9.472,
+      "answer_unit": "L",
+      "why": "5/x^2 = 4/(x - L)^2 gives x = 9.47 L: the balance point moves far out as the two magnitudes approach each other. Not a rescaling."
+    },
+    {
+      "id": "fund:Question 21.47#L1",
+      "problem": "fund:Question 21.47",
+      "quantity": "position of the -4.0 uC charge",
+      "find": 16.0,
+      "replace": 12.0,
+      "unit": "m",
+      "answer_original": -45.0,
+      "answer_lesioned": -38.0,
+      "answer_unit": "uC",
+      "why": "The -4.0 uC field at the origin grows from 4/256 to 4/144: Q = -576 (6/64 - 4/144) = -38 uC."
+    },
+    {
+      "id": "fund:Question 21.63#L1",
+      "problem": "fund:Question 21.63",
+      "quantity": "release position of the 42 uC particle",
+      "find": 28,
+      "replace": 50,
+      "unit": "cm",
+      "answer_original": 2.2e-06,
+      "answer_lesioned": 3.574e-06,
+      "answer_unit": "kg",
+      "why": "Distances become 0.50 m and 0.22 m: the attraction to -40 nC now dominates; both forces must be recomputed."
+    },
+    {
+      "id": "fund:Question 21.9#L1",
+      "problem": "fund:Question 21.9",
+      "quantity": "initial attractive force",
+      "find": 0.108,
+      "replace": 0.216,
+      "unit": "N",
+      "answer_original": -1.0,
+      "answer_lesioned": -1.647,
+      "answer_unit": "uC",
+      "why": "q1 q2 doubles in magnitude to -6.00e-12 C^2 while q1 + q2 stays 2.00 uC: the quadratic must be re-solved (roots +3.65 and -1.65 uC)."
+    },
+    {
+      "id": "82#L1",
+      "problem": "82",
+      "quantity": "charge of particle 1",
+      "find": 1.0,
+      "replace": 2.0,
+      "unit": "uC",
+      "answer_original": -14.0,
+      "answer_lesioned": -44.49,
+      "answer_unit": "cm",
+      "why": "2/d^2 = 3/(d + 10)^2 gives d = 44.5 cm: as the magnitudes approach each other the balance point moves far out. Not a rescaling."
+    },
+    {
+      "id": "101#L1",
+      "problem": "101",
+      "quantity": "charge of particle 4",
+      "find": -200,
+      "replace": -400,
+      "unit": "nC",
+      "answer_original": 0.17,
+      "answer_lesioned": 0.3131,
+      "answer_unit": "N",
+      "why": "Only particle 4's pull doubles (0.144 -> 0.288 N); particle 2's diagonal contribution (0.025 N) is unchanged, so the total does not double."
+    },
+    {
+      "id": "119#L1",
+      "problem": "119",
+      "quantity": "height d1 of particle 1 above the floor",
+      "find": 2.0,
+      "replace": 6.0,
+      "unit": "mm",
+      "answer_original": 1.31e-22,
+      "answer_lesioned": 5.438e-23,
+      "answer_unit": "N",
+      "why": "Separation becomes sqrt(72) = 8.49 mm and the line of action tilts to 45 deg: both the magnitude and the x fraction change."
+    },
+    {
+      "id": "148#L1",
+      "problem": "148",
+      "quantity": "distance a (particle 2 from particle 1)",
+      "find": 2.0,
+      "replace": 1.0,
+      "unit": "cm",
+      "answer_original": 4.1e-06,
+      "answer_lesioned": 1.604e-05,
+      "answer_unit": "N",
+      "why": "Particle 2's pull quadruples (4.0e-6 -> 1.6e-5 N) while particle 3's stays small. If the scene writes particle 3's distance as 2a, it moves too: 1.65e-5 N, within 3% of 1.60e-5, so either reading grades the same."
+    }
+  ],
+  "not_lesioned": [
+    {
+      "problem": "86",
+      "reason": "The only given is the relation L23 = L12; the scene holds no number whose change the runner can apply automatically."
+    },
+    {
+      "problem": "104",
+      "reason": "The answer (0) is fixed by symmetry: changing the edge length or the ion charges leaves it 0, so a lesion cannot separate 'tracked' from 'unchanged'."
+    },
+    {
+      "problem": "121",
+      "reason": "The answer (x = 0, where the force vanishes) is fixed by symmetry: no single numeric change moves it."
+    }
+  ]
+}

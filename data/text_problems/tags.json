@@ -1,0 +1,1874 @@
+[
+  {
+    "source": "fund",
+    "index": 0,
+    "problemid": "3.01",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "arrange three displacement vectors to maximize distance"
+  },
+  {
+    "source": "fund",
+    "index": 1,
+    "problemid": "4.06",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "velocity reverses over the turn; must picture the half-circle"
+  },
+  {
+    "source": "fund",
+    "index": 2,
+    "problemid": "1.01",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 3,
+    "problemid": "2.01",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 4,
+    "problemid": "1.02",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 5,
+    "problemid": "3.05",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 6,
+    "problemid": "7.03",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 7,
+    "problemid": "7.08",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 8,
+    "problemid": "Question 21.75",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 9,
+    "problemid": "Question 21.19",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "place a third charge on the axis so all three are in equilibrium"
+  },
+  {
+    "source": "fund",
+    "index": 10,
+    "problemid": "Question 22.11",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "locate zero-field point relative to two charges"
+  },
+  {
+    "source": "fund",
+    "index": 11,
+    "problemid": "Question 23.53",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 12,
+    "problemid": "Question 23.45",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "concentric shells; decide which charge is enclosed at r"
+  },
+  {
+    "source": "fund",
+    "index": 13,
+    "problemid": "Question 22.51",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "near/far-side induced charges at different distances from bee"
+  },
+  {
+    "source": "fund",
+    "index": 14,
+    "problemid": "Question 21.69",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 15,
+    "problemid": "Question 22.73",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "locate source from field directions at two points"
+  },
+  {
+    "source": "fund",
+    "index": 16,
+    "problemid": "Question 22.69",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "superpose fields at triangle vertex"
+  },
+  {
+    "source": "fund",
+    "index": 17,
+    "problemid": "Question 22.59",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "dipole orientation before/after 180 deg rotation"
+  },
+  {
+    "source": "fund",
+    "index": 18,
+    "problemid": "Question 21.57",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 19,
+    "problemid": "Question 21.3",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 20,
+    "problemid": "Question 21.61",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "superpose forces from charges at given coordinates"
+  },
+  {
+    "source": "fund",
+    "index": 21,
+    "problemid": "Question 22.77",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "place charge so fields cancel at a point"
+  },
+  {
+    "source": "fund",
+    "index": 22,
+    "problemid": "Question 22.43",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 23,
+    "problemid": "Question 22.3",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 24,
+    "problemid": "Question 21.21",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 25,
+    "problemid": "Question 23.41",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "electron decelerates to rest at the plate"
+  },
+  {
+    "source": "fund",
+    "index": 26,
+    "problemid": "Question 23.37",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 27,
+    "problemid": "Question 21.49",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 28,
+    "problemid": "Question 21.73",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 29,
+    "problemid": "Question 22.35",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 30,
+    "problemid": "Question 21.55",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 31,
+    "problemid": "Question 21.71",
+    "tag": "spatial",
+    "confidence": "low",
+    "reason": "point inside a charged shell; region reasoning"
+  },
+  {
+    "source": "fund",
+    "index": 32,
+    "problemid": "Question 21.5",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 33,
+    "problemid": "Question 22.5",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 34,
+    "problemid": "Question 22.39",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 35,
+    "problemid": "Question 21.15",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 36,
+    "problemid": "Question 22.45",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 37,
+    "problemid": "Question 21.31",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 38,
+    "problemid": "Question 22.81",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 39,
+    "problemid": "Question 21.9",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "charge redistribution across stages (connect, disconnect)"
+  },
+  {
+    "source": "fund",
+    "index": 40,
+    "problemid": "Question 22.55",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "electron accelerates across the gap"
+  },
+  {
+    "source": "fund",
+    "index": 41,
+    "problemid": "Question 21.63",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "net force from two fixed charges at a position"
+  },
+  {
+    "source": "fund",
+    "index": 42,
+    "problemid": "Question 21.67",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "zero-force location relative to two charges"
+  },
+  {
+    "source": "fund",
+    "index": 43,
+    "problemid": "Question 23.21",
+    "tag": "spatial",
+    "confidence": "low",
+    "reason": "charge on cavity wall vs outer surface"
+  },
+  {
+    "source": "fund",
+    "index": 44,
+    "problemid": "Question 21.47",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "arrange three charges so force at origin cancels"
+  },
+  {
+    "source": "fund",
+    "index": 45,
+    "problemid": "Question 23.13",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "flux through top/bottom faces of a cube with directions"
+  },
+  {
+    "source": "fund",
+    "index": 46,
+    "problemid": "Question 21.53",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 47,
+    "problemid": "Question 22.57",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 48,
+    "problemid": "Question 21.41",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 49,
+    "problemid": "Question 21.65",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "sequential touching of spheres changes charges"
+  },
+  {
+    "source": "fund",
+    "index": 50,
+    "problemid": "Question 22.49",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 51,
+    "problemid": "Question 23.31",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "concentric cylinders; enclosed charge at r"
+  },
+  {
+    "source": "fund",
+    "index": 52,
+    "problemid": "Question 23.7",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 53,
+    "problemid": "Question 23.23",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 54,
+    "problemid": "Question 22.63",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 55,
+    "problemid": "Question 21.25",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 56,
+    "problemid": "Question 23.47",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 57,
+    "problemid": "Question 23.19",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 58,
+    "problemid": "Question 22.71",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "rod bent into an arc; geometry of arc angle"
+  },
+  {
+    "source": "fund",
+    "index": 59,
+    "problemid": "Question 21.33",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 60,
+    "problemid": "Question 22.41",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 61,
+    "problemid": "Question 22.83",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 62,
+    "problemid": "Question 21.59",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 63,
+    "problemid": "Question 23.17",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 64,
+    "problemid": "Question 21.27",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 65,
+    "problemid": "Question 21.45",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 66,
+    "problemid": "Question 22.67",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "field from a finite line at an external point on its axis"
+  },
+  {
+    "source": "fund",
+    "index": 67,
+    "problemid": "Question 23.27",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "coaxial wire and shell; cancel external field"
+  },
+  {
+    "source": "fund",
+    "index": 68,
+    "problemid": "Question 22.47",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 69,
+    "problemid": "Question 23.25",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "fund",
+    "index": 70,
+    "problemid": "Question 21.51",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 0,
+    "problemid": "Problem 3.40",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "car driven over sinusoidal road; driven oscillation"
+  },
+  {
+    "source": "class",
+    "index": 1,
+    "problemid": "Problem 6.14",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "geodesic on a cone (unroll the surface)"
+  },
+  {
+    "source": "class",
+    "index": 2,
+    "problemid": "Problem 2.6",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "projectile from moving plane"
+  },
+  {
+    "source": "class",
+    "index": 3,
+    "problemid": "Problem 3.44",
+    "tag": "dynamic",
+    "confidence": "low",
+    "reason": "amplitude decay over cycles"
+  },
+  {
+    "source": "class",
+    "index": 4,
+    "problemid": "Problem 8.28",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 5,
+    "problemid": "Problem 9.60",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 6,
+    "problemid": "Problem 8.42",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "orbit transfer between circular orbits"
+  },
+  {
+    "source": "class",
+    "index": 7,
+    "problemid": "Problem 2.4",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "juggling cycle timing; each ball's flight"
+  },
+  {
+    "source": "class",
+    "index": 8,
+    "problemid": "Problem 9.22",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "elastic collision with lab scattering angle"
+  },
+  {
+    "source": "class",
+    "index": 9,
+    "problemid": "Problem 2.30",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "fall then sound travels back up"
+  },
+  {
+    "source": "class",
+    "index": 10,
+    "problemid": "Problem 9.42",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "oblique bounce with restitution"
+  },
+  {
+    "source": "class",
+    "index": 11,
+    "problemid": "Problem 2.26",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "block slides into spring and compresses it"
+  },
+  {
+    "source": "class",
+    "index": 12,
+    "problemid": "Problem 8.24",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "position on elliptical orbit 90 deg from perigee"
+  },
+  {
+    "source": "class",
+    "index": 13,
+    "problemid": "Problem 3.6",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 14,
+    "problemid": "Problem 8.38",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "Hohmann transfer Earth to Venus orbit"
+  },
+  {
+    "source": "class",
+    "index": 15,
+    "problemid": "Problem 2.54",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 16,
+    "problemid": "Problem 1.40",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 17,
+    "problemid": "Problem 10.22",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "Coriolis deflection of falling lead"
+  },
+  {
+    "source": "class",
+    "index": 18,
+    "problemid": "Problem 3.2",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 19,
+    "problemid": "Problem 4.14",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 20,
+    "problemid": "Problem 8.30",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 21,
+    "problemid": "Problem 1.38",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 22,
+    "problemid": "Problem 2.24",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "skier down incline then across level snow"
+  },
+  {
+    "source": "class",
+    "index": 23,
+    "problemid": "Problem 8.12",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 24,
+    "problemid": "Problem 10.18",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "Coriolis deflection of long-range shell"
+  },
+  {
+    "source": "class",
+    "index": 25,
+    "problemid": "Problem 8.46",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 26,
+    "problemid": "Problem 9.62",
+    "tag": "dynamic",
+    "confidence": "low",
+    "reason": "rocket hovering while mass decreases"
+  },
+  {
+    "source": "class",
+    "index": 27,
+    "problemid": "Problem 9.36",
+    "tag": "dynamic",
+    "confidence": "low",
+    "reason": "elastic collision; one mass ends at rest"
+  },
+  {
+    "source": "class",
+    "index": 28,
+    "problemid": "Problem 9.12",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "gas thrust, then tank throw; two stages"
+  },
+  {
+    "source": "class",
+    "index": 29,
+    "problemid": "9.22 B.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "collision kinematics; maximum scattering angle"
+  },
+  {
+    "source": "class",
+    "index": 30,
+    "problemid": "9.42 B.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "oblique bounce; outgoing angle"
+  },
+  {
+    "source": "class",
+    "index": 31,
+    "problemid": "13.6",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "struck string evolves; harmonic content"
+  },
+  {
+    "source": "class",
+    "index": 32,
+    "problemid": "2.6 B.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "projectile from moving plane; timing tolerance"
+  },
+  {
+    "source": "class",
+    "index": 33,
+    "problemid": "14.30",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 34,
+    "problemid": "9.64 C.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "rocket ascent with drag and variable g"
+  },
+  {
+    "source": "class",
+    "index": 35,
+    "problemid": "10.20",
+    "tag": "spatial",
+    "confidence": "low",
+    "reason": "effective g at pole; centrifugal geometry vs latitude"
+  },
+  {
+    "source": "class",
+    "index": 36,
+    "problemid": "14.32",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 37,
+    "problemid": "2.24 B.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "skier down incline; speed at bottom"
+  },
+  {
+    "source": "class",
+    "index": 38,
+    "problemid": "9.54",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 39,
+    "problemid": "1.10 B.",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 40,
+    "problemid": "8.24 (b)",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "position on elliptical orbit halfway perigee to apogee"
+  },
+  {
+    "source": "class",
+    "index": 41,
+    "problemid": "9.66 B.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "model rocket burn with drag"
+  },
+  {
+    "source": "class",
+    "index": 42,
+    "problemid": "9.22 A.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "elastic collision; neutron final speed"
+  },
+  {
+    "source": "class",
+    "index": 43,
+    "problemid": "9.64 B.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "rocket ascent with drag"
+  },
+  {
+    "source": "class",
+    "index": 44,
+    "problemid": "9.64 D.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "rocket ascent with drag, variable g and air density"
+  },
+  {
+    "source": "class",
+    "index": 45,
+    "problemid": "14.12",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 46,
+    "problemid": "9.34 B.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "billiard collision; second ball's angle"
+  },
+  {
+    "source": "class",
+    "index": 47,
+    "problemid": "10.20 B.",
+    "tag": "spatial",
+    "confidence": "low",
+    "reason": "effective g at equator; centrifugal geometry"
+  },
+  {
+    "source": "class",
+    "index": 48,
+    "problemid": "14.20",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 49,
+    "problemid": "9.66 A.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "model rocket burn with drag; burnout speed"
+  },
+  {
+    "source": "class",
+    "index": 50,
+    "problemid": "9.64 A.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "rocket burn then coast to max height"
+  },
+  {
+    "source": "class",
+    "index": 51,
+    "problemid": "10.12",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "class",
+    "index": 52,
+    "problemid": "2.54 B.",
+    "tag": "dynamic",
+    "confidence": "high",
+    "reason": "potato shot upward with linear drag"
+  },
+  {
+    "source": "thermo",
+    "index": 0,
+    "problemid": "11.9",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 1,
+    "problemid": "6.37",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 2,
+    "problemid": "1.1",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 3,
+    "problemid": "19.46",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 4,
+    "problemid": "5.4",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 5,
+    "problemid": "8.14",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 6,
+    "problemid": "15.22",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 7,
+    "problemid": "17.1",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 8,
+    "problemid": "4.15",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 9,
+    "problemid": "18.37",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 10,
+    "problemid": "17.21",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 11,
+    "problemid": "10.23",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 12,
+    "problemid": "2.13",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 13,
+    "problemid": "15.4",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 14,
+    "problemid": "2.10",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 15,
+    "problemid": "1.5",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 16,
+    "problemid": "1.6",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 17,
+    "problemid": "13.15",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 18,
+    "problemid": "5.14",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 19,
+    "problemid": "17.15",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 20,
+    "problemid": "18.39",
+    "tag": "dynamic",
+    "confidence": "low",
+    "reason": "track partial pressures as decomposition proceeds"
+  },
+  {
+    "source": "thermo",
+    "index": 21,
+    "problemid": "8.13",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 22,
+    "problemid": "14.6",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 23,
+    "problemid": "15.47",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 24,
+    "problemid": "8.39",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 25,
+    "problemid": "17.2",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 26,
+    "problemid": "1.8",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 27,
+    "problemid": "8.7",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 28,
+    "problemid": "3.6",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 29,
+    "problemid": "12.32",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 30,
+    "problemid": "9.8",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 31,
+    "problemid": "15.45",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 32,
+    "problemid": "6.12",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 33,
+    "problemid": "10.6",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 34,
+    "problemid": "8.43",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 35,
+    "problemid": "9.22",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 36,
+    "problemid": "16.15",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 37,
+    "problemid": "1.3",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 38,
+    "problemid": "8.25",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 39,
+    "problemid": "9.24",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 40,
+    "problemid": "5.42",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 41,
+    "problemid": "2.4",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 42,
+    "problemid": "6.30",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 43,
+    "problemid": "6.20",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 44,
+    "problemid": "16.30",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 45,
+    "problemid": "9.9",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 46,
+    "problemid": "9.7",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 47,
+    "problemid": "7.4",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 48,
+    "problemid": "5.33",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 49,
+    "problemid": "4.34",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 50,
+    "problemid": "18.14",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 51,
+    "problemid": "10.13",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 52,
+    "problemid": "5.17",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 53,
+    "problemid": "14.16",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 54,
+    "problemid": "15.2",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 55,
+    "problemid": "6.10",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 56,
+    "problemid": "2.5",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 57,
+    "problemid": "13.22",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 58,
+    "problemid": "5.5",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 59,
+    "problemid": "3.5",
+    "tag": "dynamic",
+    "confidence": "low",
+    "reason": "ice melts, then mixture equilibrates; staged process"
+  },
+  {
+    "source": "thermo",
+    "index": 60,
+    "problemid": "4.4",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 61,
+    "problemid": "13.27",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 62,
+    "problemid": "14.5",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 63,
+    "problemid": "11.25",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "thermo",
+    "index": 64,
+    "problemid": "9.5",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 0,
+    "problemid": "37.7(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 1,
+    "problemid": "55.4(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 2,
+    "problemid": "69.2(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 3,
+    "problemid": "69.3",
+    "tag": "spatial",
+    "confidence": "low",
+    "reason": "pressure at bottom of a mercury column"
+  },
+  {
+    "source": "matter",
+    "index": 4,
+    "problemid": "11.3(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 5,
+    "problemid": "66.5(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 6,
+    "problemid": "39.1(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 7,
+    "problemid": "37.1",
+    "tag": "spatial",
+    "confidence": "low",
+    "reason": "fcc unit cell contents"
+  },
+  {
+    "source": "matter",
+    "index": 8,
+    "problemid": "2.7(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 9,
+    "problemid": "5.1(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 10,
+    "problemid": "57.1",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 11,
+    "problemid": "9.3(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 12,
+    "problemid": "38.3",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "diamond lattice as close-packed spheres"
+  },
+  {
+    "source": "matter",
+    "index": 13,
+    "problemid": "40.7(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 14,
+    "problemid": "35.1(a)",
+    "tag": "spatial",
+    "confidence": "low",
+    "reason": "dipole orientation next to an ion"
+  },
+  {
+    "source": "matter",
+    "index": 15,
+    "problemid": "36.6(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 16,
+    "problemid": "48.2(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 17,
+    "problemid": "10.1(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 18,
+    "problemid": "81.11",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 19,
+    "problemid": "78.6(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 20,
+    "problemid": "73.4(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 21,
+    "problemid": "11.5",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 22,
+    "problemid": "4.8(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 23,
+    "problemid": "34.5",
+    "tag": "spatial",
+    "confidence": "high",
+    "reason": "complex geometry; charge centres on N and C"
+  },
+  {
+    "source": "matter",
+    "index": 24,
+    "problemid": "52.4(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 25,
+    "problemid": "66.1(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 26,
+    "problemid": "77.1(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 27,
+    "problemid": "78.11(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 28,
+    "problemid": "8.1(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 29,
+    "problemid": "50.1",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 30,
+    "problemid": "2.1(a)",
+    "tag": "dynamic",
+    "confidence": "low",
+    "reason": "free fall for 1 s"
+  },
+  {
+    "source": "matter",
+    "index": 31,
+    "problemid": "40.3",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 32,
+    "problemid": "17.2(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 33,
+    "problemid": "78.10(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 34,
+    "problemid": "52.10(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 35,
+    "problemid": "57.5",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 36,
+    "problemid": "70.8(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 37,
+    "problemid": "60.3",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 38,
+    "problemid": "49.1(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 39,
+    "problemid": "18.1",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 40,
+    "problemid": "64.5(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 41,
+    "problemid": "69.9(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 42,
+    "problemid": "51.4(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 43,
+    "problemid": "36.3(a)",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  },
+  {
+    "source": "matter",
+    "index": 44,
+    "problemid": "11.3",
+    "tag": "plug-in",
+    "confidence": "high",
+    "reason": "single formula / lookup; no configuration to construct"
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "class:Problem 2.24~v1",
+    "variant_of": "class:Problem 2.24",
+    "set": "text",
+    "change": "run-out after the hill is an uphill slope at 5.0 deg instead of level snow",
+    "problem_text": "A skier weighing $90 \\mathrm{~kg}$ starts from rest down a hill inclined at $17^{\\circ}$. He skis $100 \\mathrm{~m}$ down the hill and then coasts for $70 \\mathrm{~m}$ up a second slope, inclined at $5.0^{\\circ}$ above the horizontal and covered with the same snow, until he stops. Ignore any energy lost where the slope changes. Find the coefficient of kinetic friction between the skis and the snow.",
+    "answer_number": "0.140",
+    "unit": " ",
+    "question": "What is the coefficient of kinetic friction between the skis and the snow?"
+  },
+  {
+    "id": "fund:Question 21.65~v1",
+    "variant_of": "fund:Question 21.65",
+    "set": "text",
+    "change": "sphere C touches B first, then A (order of contacts reversed)",
+    "problem_text": "The initial charges on the three identical metal spheres are the following: sphere $A, Q$; sphere $B,-Q / 4$; and sphere $C, Q / 2$, where $Q=2.00 \\times 10^{-14}$ C. Spheres $A$ and $B$ are fixed in place, with a center-to-center separation of $d=1.20 \\mathrm{~m}$, which is much larger than the spheres. Sphere $C$ is touched first to sphere $B$ and then to sphere $A$ and is then removed. What then is the magnitude of the electrostatic force between spheres $A$ and $B$ ?",
+    "answer_number": "1.76",
+    "unit": " $10^{-19} \\mathrm{~N}$",
+    "question": "What is the magnitude of the electrostatic force between spheres A and B after sphere C has been removed?"
+  },
+  {
+    "id": "class:Problem 2.26~v1",
+    "variant_of": "class:Problem 2.26",
+    "set": "text",
+    "change": "spring's far end is attached to a free 2 kg block instead of a wall",
+    "problem_text": "A child slides a block of mass $2 \\mathrm{~kg}$ along a frictionless kitchen floor. If the initial speed is 4 $\\mathrm{m} / \\mathrm{s}$ and the block hits a massless spring with spring constant $6 \\mathrm{~N} / \\mathrm{m}$ whose other end is attached to a second block of mass $2 \\mathrm{~kg}$, initially at rest and free to slide on the same floor along the line of motion, what is the maximum compression of the spring?",
+    "answer_number": "1.63",
+    "unit": "$\\mathrm{~m}$ ",
+    "question": "What is the maximum compression of the spring?"
+  },
+  {
+    "id": "150~v1",
+    "variant_of": "150",
+    "set": "image",
+    "folder": "150",
+    "change": "a movable pulley is added under the hanging block",
+    "problem_text": "Figure shows a block $S$ (the sliding block) with mass $M=3.3 \\mathrm{~kg}$. The block is free to move along a horizontal frictionless surface and connected, by a cord that wraps over a frictionless pulley, to a second block $H$ (the hanging block), with mass $m=2.1 \\mathrm{~kg}$. The cord and pulley have negligible masses compared to the blocks (they are \"massless\"). The hanging block $H$ falls as the sliding block $S$ accelerates to the right. In this problem the arrangement differs from the figure: a second pulley is added. Block $H$ no longer hangs from the end of the cord. Instead, the cord runs from block $S$ over the fixed pulley, straight down, under a movable pulley from which block $H$ hangs, and straight up to a fixed support. Both cord segments on either side of the movable pulley are vertical, and the movable pulley is also massless and frictionless. Find the tension in the cord.",
+    "answer_number": "8.88",
+    "unit": " N",
+    "question": "What is the tension in the cord?"
+  },
+  {
+    "id": "128~v1",
+    "variant_of": "128",
+    "set": "image",
+    "folder": "128",
+    "change": "a second cockroach crawls from the rim to 0.800R (moment of inertia unchanged)",
+    "problem_text": "In Figure, a cockroach with mass $m$ rides on a disk of mass $6m$ and radius $R$. The disk rotates like a merry-go-round around its central axis at angular speed $\\omega_i=1.50 \\mathrm{rad} / \\mathrm{s}$. The cockroach is initially at radius $r=0.800 R$, but then it crawls out to the rim of the disk. A second cockroach, also of mass $m$ and not shown in the figure, starts at the rim. While the first cockroach crawls out to the rim, the second crawls in to radius $r=0.800 R$; both end at rest relative to the disk. Treat both cockroaches as particles. What then is the angular speed?",
+    "answer_number": "1.50",
+    "unit": " rad/s",
+    "question": "What is the disk's angular speed once both cockroaches have finished crawling?"
+  },
+  {
+    "id": "139~v1",
+    "variant_of": "139",
+    "set": "image",
+    "folder": "139",
+    "change": "cable anchored 1.0 m higher on the wall, so no longer horizontal",
+    "problem_text": "Figure shows a safe (mass $M=430 \\mathrm{~kg}$ ) hanging by a rope (negligible mass) from a boom $(a=1.9 \\mathrm{~m}$ and $b=$ $2.5 \\mathrm{~m})$ that consists of a uniform hinged beam $(m=85 \\mathrm{~kg})$ and a cable (negligible mass). Unlike in the figure, the cable is not horizontal: it runs from the top end of the beam to a point on the wall $2.9 \\mathrm{~m}$ above the hinge, $1.0 \\mathrm{~m}$ higher than shown.\r\nWhat is the tension $T_c$ in the cable? In other words, what is the magnitude of the force $\\vec{T}_c$ on the beam from the cable?",
+    "answer_number": "4299",
+    "unit": " N",
+    "question": "What is the tension T_c in the cable?"
+  },
+  {
+    "id": "fund:Question 21.19~v1",
+    "variant_of": "fund:Question 21.19",
+    "set": "text",
+    "change": "particle 2 is negative (-4.00q): particle 3 must sit outside the pair",
+    "problem_text": "Particle 1 of charge $+q$ and particle 2 of charge $-4.00 q$ are held at separation $L=9.00 \\mathrm{~cm}$ on an $x$ axis, with particle 1 at the origin and particle 2 at $x=+9.00 \\mathrm{~cm}$. If particle 3 of charge $q_3$ is to be located such that the three particles remain in place when released, what must be the $x$ coordinate of particle 3?",
+    "answer_number": "-9.00",
+    "unit": "$\\mathrm{~cm}$",
+    "question": "What must be the x coordinate of particle 3?"
+  },
+  {
+    "id": "fund:Question 21.61~v1",
+    "variant_of": "fund:Question 21.61",
+    "set": "text",
+    "change": "particle 2 moved from (0, -3.00 mm) to (0, -6.00 mm): the y components no longer cancel",
+    "problem_text": "Three charged particles form a triangle: particle 1 with charge $Q_1=80.0 \\mathrm{nC}$ is at $x y$ coordinates $(0,3.00 \\mathrm{~mm})$, particle 2 with charge $Q_2=80.0 \\mathrm{nC}$ is at $(0,-6.00 \\mathrm{~mm})$, and particle 3 with charge $q=18.0 \\mathrm{nC}$ is at $(4.00 \\mathrm{~mm}, 0)$. What is the magnitude of the net electrostatic force on particle 3 due to the other two particles?",
+    "answer_number": "0.562",
+    "unit": " $\\mathrm{~N}$",
+    "question": "What is the magnitude of the net electrostatic force on particle 3 due to the other two particles?"
+  },
+  {
+    "id": "fund:Question 21.67~v1",
+    "variant_of": "fund:Question 21.67",
+    "set": "text",
+    "change": "particle 2 is negative (-2.00q): both charges have the same sign, so particle 3 sits between them",
+    "problem_text": "In Fig. 21-26, particle 1 of charge $-5.00 q$ and particle 2 of charge $-2.00 q$ are held at separation $L$ on an $x$ axis. If particle 3 of unknown charge $q_3$ is to be located such that the net electrostatic force on it from particles 1 and 2 is zero, what must be the $x$ coordinate of particle 3?",
+    "answer_number": "0.613",
+    "unit": " $L$",
+    "question": "What must be the x coordinate of particle 3?"
+  },
+  {
+    "id": "fund:Question 21.47~v1",
+    "variant_of": "fund:Question 21.47",
+    "set": "text",
+    "change": "the field must vanish at x = 12 m (between the two charges), not at the origin",
+    "problem_text": "Point charges of $+6.0 \\mu \\mathrm{C}$ and $-4.0 \\mu \\mathrm{C}$ are placed on an $x$ axis, at $x=8.0 \\mathrm{~m}$ and $x=16 \\mathrm{~m}$, respectively. What charge must be placed at $x=24 \\mathrm{~m}$ so that any charge placed at $x=12 \\mathrm{~m}$ would experience no electrostatic force?",
+    "answer_number": "90.0",
+    "unit": " $\\mu \\mathrm{C}$",
+    "question": "What charge must be placed at x = 24 m so that any charge placed at x = 12 m would experience no electrostatic force?"
+  },
+  {
+    "id": "fund:Question 21.63~v1",
+    "variant_of": "fund:Question 21.63",
+    "set": "text",
+    "change": "the particle is released at x = -28 cm, outside the pair, where the two forces oppose",
+    "problem_text": "Two point charges of $30 \\mathrm{nC}$ and $-40 \\mathrm{nC}$ are held fixed on an $x$ axis, at the origin and at $x=72 \\mathrm{~cm}$, respectively. A particle with a charge of $42 \\mu \\mathrm{C}$ is released from rest at $x=-28 \\mathrm{~cm}$, to the left of the origin. If the initial acceleration of the particle has a magnitude of $100 \\mathrm{~km} / \\mathrm{s}^2$, what is the particle's mass?",
+    "answer_number": "1.29",
+    "unit": " $10^{-6} \\mathrm{~kg}$",
+    "question": "What is the particle's mass?"
+  },
+  {
+    "id": "fund:Question 21.9~v1",
+    "variant_of": "fund:Question 21.9",
+    "set": "text",
+    "change": "a third identical, uncharged sphere shares the charge before the wires are removed",
+    "problem_text": "Two identical conducting spheres, fixed in place, attract each other with an electrostatic force of $0.108 \\mathrm{~N}$ when their center-to-center separation is $50.0 \\mathrm{~cm}$. A third identical conducting sphere, initially uncharged, is then connected to both of them by thin conducting wires. The wires are removed and the third sphere is taken far away. The two original spheres, still $50.0 \\mathrm{~cm}$ apart, now repel each other with an electrostatic force of $0.0360 \\mathrm{~N}$. Of the initial charges on the two original spheres, with a positive net charge, what was the negative charge on one of them?",
+    "answer_number": "-0.792",
+    "unit": "$ \\mu \\mathrm{C}$",
+    "question": "Of the initial charges on the two original spheres, what was the negative charge on one of them?"
+  },
+  {
+    "id": "82~v1",
+    "variant_of": "82",
+    "set": "image",
+    "folder": "82",
+    "change": "a fourth fixed particle (+1.0 uC) at x = -10.0 cm; particle 3 between it and particle 1",
+    "problem_text": "In Fig. 21-26, particle 1 of charge $+1.0 \\mu \\mathrm{C}$ and particle 2 of charge $-3.0 \\mu \\mathrm{C}$ are held at separation $L=10.0 \\mathrm{~cm}$ on an $x$ axis. Unlike in the figure, a fourth particle of charge $+1.0 \\mu \\mathrm{C}$ is also held fixed on the $x$ axis, at distance $L$ to the left of particle 1. Particle 3, of unknown charge $q_3$, is to be placed on the $x$ axis between the fourth particle and particle 1 such that the net electrostatic force on it from the other three particles is zero. What must be the $x$ coordinate of particle 3?",
+    "answer_number": "-4.56",
+    "unit": " cm",
+    "question": "What must be the x coordinate of particle 3?"
+  },
+  {
+    "id": "86~v1",
+    "variant_of": "86",
+    "set": "image",
+    "folder": "86",
+    "change": "particle 3 lies between particles 1 and 2, twice as far from 1 as from 2",
+    "problem_text": "In Fig. 21-23, three charged particles lie on an $x$ axis. Particles 1 and 2 are fixed in place. Unlike in the figure, particle 3 lies between particles 1 and 2, and its distance from particle 1 is twice its distance from particle 2. Particle 3 is free to move, but the net electrostatic force on it from particles 1 and 2 happens to be zero. What is the ratio $q_1 / q_2$ ?",
+    "answer_number": "4.00",
+    "unit": " ",
+    "question": "What is the ratio q1/q2?"
+  },
+  {
+    "id": "101~v1",
+    "variant_of": "101",
+    "set": "image",
+    "folder": "101",
+    "change": "particles 2 and 4 swap places: -100 nC on the x axis, -200 nC on the diagonal",
+    "problem_text": "In Fig. 21-25, the particles have charges $q_1=-q_2=100 \\mathrm{nC}$ and $q_3=-q_4=200 \\mathrm{nC}$, and distance $a=5.0 \\mathrm{~cm}$. Unlike in the figure, particles 2 and 4 have swapped places: particle 2 is at the bottom right corner, on the $x$ axis, and particle 4 is at the top right corner. What is the $x$ component of the net electrostatic force on particle 3?",
+    "answer_number": "0.123",
+    "unit": " $\\mathrm{~N}$",
+    "question": "What is the x component of the net electrostatic force on particle 3?"
+  },
+  {
+    "id": "104~v1",
+    "variant_of": "104",
+    "set": "image",
+    "folder": "104",
+    "change": "the two Cs+ ions at the ends of one cube edge are missing",
+    "problem_text": "In crystals of the salt cesium chloride, cesium ions $\\mathrm{Cs}^{+}$ form the eight corners of a cube and a chlorine ion $\\mathrm{Cl}^{-}$ is at the cube's center (Fig. 21-36). The edge length of the cube is $0.40 \\mathrm{~nm}$. The $\\mathrm{Cs}^{+}$ ions each have a charge of $+e$, and the $\\mathrm{Cl}^{-}$ ion has a charge of $-e$. Suppose the crystal has a defect: the two $\\mathrm{Cs}^{+}$ ions at the two ends of one edge of the cube are missing. What is the magnitude of the net electrostatic force exerted on the $\\mathrm{Cl}^{-}$ ion by the six remaining $\\mathrm{Cs}^{+}$ ions?",
+    "answer_number": "3.14",
+    "unit": " $10^{-9} \\mathrm{~N}$",
+    "question": "What is the magnitude of the net electrostatic force exerted on the Cl- ion by the six remaining Cs+ ions?"
+  },
+  {
+    "id": "119~v1",
+    "variant_of": "119",
+    "set": "image",
+    "folder": "119",
+    "change": "a third particle (-4e) sits on the floor directly below particle 1",
+    "problem_text": "In Fig. 21-38, particle 1 of charge $+4 e$ is above a floor by distance $d_1=2.00 \\mathrm{~mm}$ and particle 2 of charge $+6 e$ is on the floor, at distance $d_2=6.00 \\mathrm{~mm}$ horizontally from particle 1. A third particle, not shown in the figure, of charge $-4 e$ sits on the floor directly below particle 1. What is the $x$ component of the net electrostatic force on particle 2 due to particles 1 and 3?",
+    "answer_number": "-2.25",
+    "unit": "$10^{-23} \\mathrm{~N}$",
+    "question": "What is the x component of the net electrostatic force on particle 2 due to particles 1 and 3?"
+  },
+  {
+    "id": "121~v1",
+    "variant_of": "121",
+    "set": "image",
+    "folder": "121",
+    "change": "particle 2 is negative: the x components cancel and the y components add",
+    "problem_text": "In Fig. 21-32, particles 1 and 2 are on a $y$ axis at distance $d=17.0 \\mathrm{~cm}$ from the origin, particle 1 above and particle 2 below. Particle 1 has charge $q_1=+3.20 \\times 10^{-19} \\mathrm{C}$ and particle 2 has charge $q_2=-3.20 \\times 10^{-19} \\mathrm{C}$. Particle 3 of charge $q_3=+6.40 \\times 10^{-19} \\mathrm{C}$ is moved gradually along the $x$ axis from $x=0$ to $x=+5.0 \\mathrm{~m}$. At what value of $x$ will the magnitude of the electrostatic force on the third particle from the other two particles be minimum?",
+    "answer_number": "5.00",
+    "unit": " $\\mathrm{~m}$",
+    "question": "At what value of x is the magnitude of the electrostatic force on the third particle from the other two a minimum?"
+  },
+  {
+    "id": "148~v1",
+    "variant_of": "148",
+    "set": "image",
+    "folder": "148",
+    "change": "particle 3 is on the +y axis beyond particle 2, at 2a from particle 1: the pulls are collinear",
+    "problem_text": "Figure shows an arrangement of three particles, particle 1 of mass $m_1=6.0 \\mathrm{~kg}$ and particles 2 and 3 of mass $m_2=m_3=4.0 \\mathrm{~kg}$, and distance $a=2.0 \\mathrm{~cm}$. Unlike in the figure, particle 3 is not on the $x$ axis: it is on the positive $y$ axis, beyond particle 2, at distance $2 a$ from particle 1. What is the magnitude of the net gravitational force on particle 1 due to the other particles?",
+    "answer_number": "5.00",
+    "unit": " $10^{-6} \\mathrm{~N}$",
+    "question": "What is the magnitude of the net gravitational force on particle 1 due to the other particles?"
+  }
+]

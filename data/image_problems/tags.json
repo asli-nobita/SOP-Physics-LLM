@@ -1,0 +1,444 @@
+[
+  {
+    "folder": "82",
+    "source": "fund",
+    "problemid": "Question 21.13",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "83",
+    "source": "fund",
+    "problemid": "Question 23.39",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "84",
+    "source": "fund",
+    "problemid": "Question 23.9",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "85",
+    "source": "fund",
+    "problemid": "Question 22.23",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "86",
+    "source": "fund",
+    "problemid": "Question 21.7",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "88",
+    "source": "fund",
+    "problemid": "Question 23.43",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "89",
+    "source": "fund",
+    "problemid": "Question 22.87",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "90",
+    "source": "fund",
+    "problemid": "Question 21.17",
+    "tag": "plug-in",
+    "image_needed": false
+  },
+  {
+    "folder": "91",
+    "source": "fund",
+    "problemid": "Question 22.25",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "92",
+    "source": "fund",
+    "problemid": "Question 22.9",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "93",
+    "source": "fund",
+    "problemid": "Question 23.11",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "94",
+    "source": "fund",
+    "problemid": "Question 23.51",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "95",
+    "source": "fund",
+    "problemid": "Question 23.5",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "96",
+    "source": "fund",
+    "problemid": "Question 22.7",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "97",
+    "source": "fund",
+    "problemid": "Question 23.29",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "99",
+    "source": "fund",
+    "problemid": "Question 22.27",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "100",
+    "source": "fund",
+    "problemid": "Question 23.35",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "101",
+    "source": "fund",
+    "problemid": "Question 21.11",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "102",
+    "source": "fund",
+    "problemid": "Question 22.37",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "103",
+    "source": "fund",
+    "problemid": "Question 23.1",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "104",
+    "source": "fund",
+    "problemid": "Question 21.35",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "105",
+    "source": "class",
+    "problemid": "Problem 9.4",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "106",
+    "source": "stat",
+    "problemid": "Problem 1.3.1",
+    "tag": "excluded",
+    "image_needed": true,
+    "reason": "probability question (ELISA table), not physics"
+  },
+  {
+    "folder": "107",
+    "source": "fund",
+    "problemid": "Question 22.75",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "108",
+    "source": "fund",
+    "problemid": "Question 22.31",
+    "tag": "plug-in",
+    "image_needed": false
+  },
+  {
+    "folder": "110",
+    "source": "fund",
+    "problemid": "Question 22.17",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "111",
+    "source": "fund",
+    "problemid": "Question 23.3",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "112",
+    "source": "fund",
+    "problemid": "Question 23.49",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "113",
+    "source": "class",
+    "problemid": "Problem 9.8",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "114",
+    "source": "fund",
+    "problemid": "Question 22.29",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "115",
+    "source": "fund",
+    "problemid": "Question 22.53",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "116",
+    "source": "fund",
+    "problemid": "Question 22.13",
+    "tag": "plug-in",
+    "image_needed": false
+  },
+  {
+    "folder": "117",
+    "source": "fund",
+    "problemid": "Question 22.65",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "118",
+    "source": "fund",
+    "problemid": "Question 22.15",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "119",
+    "source": "fund",
+    "problemid": "Question 21.39",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "121",
+    "source": "fund",
+    "problemid": "Question 21.23",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "122",
+    "source": "fund",
+    "problemid": "Question 22.19",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "123",
+    "source": "matter",
+    "problemid": "37.7",
+    "tag": "plug-in",
+    "image_needed": false
+  },
+  {
+    "folder": "124",
+    "source": "fund",
+    "problemid": "6.06",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "125",
+    "source": "fund",
+    "problemid": "8.06",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "126",
+    "source": "fund",
+    "problemid": "11.01",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "127",
+    "source": "fund",
+    "problemid": "8.01",
+    "tag": "dynamic",
+    "image_needed": true
+  },
+  {
+    "folder": "128",
+    "source": "fund",
+    "problemid": "11.06",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "129",
+    "source": "fund",
+    "problemid": "6.01",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "130",
+    "source": "fund",
+    "problemid": "13.04",
+    "tag": "plug-in",
+    "image_needed": false
+  },
+  {
+    "folder": "132",
+    "source": "fund",
+    "problemid": "9.07",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "133",
+    "source": "fund",
+    "problemid": "4.08",
+    "tag": "spatial",
+    "image_needed": false
+  },
+  {
+    "folder": "134",
+    "source": "fund",
+    "problemid": "6.02",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "135",
+    "source": "fund",
+    "problemid": "11.03",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "136",
+    "source": "fund",
+    "problemid": "13.06",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "137",
+    "source": "fund",
+    "problemid": "2.06",
+    "tag": "dynamic",
+    "image_needed": true
+  },
+  {
+    "folder": "138",
+    "source": "matter",
+    "problemid": "35.1",
+    "tag": "plug-in",
+    "image_needed": false
+  },
+  {
+    "folder": "139",
+    "source": "fund",
+    "problemid": "12.02",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "140",
+    "source": "fund",
+    "problemid": "4.05",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "141",
+    "source": "fund",
+    "problemid": "10.09",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "142",
+    "source": "fund",
+    "problemid": "4.07",
+    "tag": "plug-in",
+    "image_needed": false
+  },
+  {
+    "folder": "143",
+    "source": "fund",
+    "problemid": "9.04",
+    "tag": "dynamic",
+    "image_needed": true
+  },
+  {
+    "folder": "144",
+    "source": "fund",
+    "problemid": "6.03",
+    "tag": "plug-in",
+    "image_needed": false
+  },
+  {
+    "folder": "145",
+    "source": "fund",
+    "problemid": "6.05",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "146",
+    "source": "fund",
+    "problemid": "7.06",
+    "tag": "dynamic",
+    "image_needed": false
+  },
+  {
+    "folder": "148",
+    "source": "fund",
+    "problemid": "13.01",
+    "tag": "spatial",
+    "image_needed": true
+  },
+  {
+    "folder": "149",
+    "source": "fund",
+    "problemid": "4.04",
+    "tag": "dynamic",
+    "image_needed": true
+  },
+  {
+    "folder": "150",
+    "source": "fund",
+    "problemid": "5.03",
+    "tag": "dynamic",
+    "image_needed": false
+  }
+]

@@ -1,0 +1,224 @@
+% NAACL submission (ACL Rolling Review format).
+% "review" = anonymized, line-numbered submission. Use "final" for camera-ready, "preprint" for arXiv.
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+
+% Standard ACL template packages (Times for text, two-column layout from acl.sty)
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+
+% Additional packages
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage{enumitem}
+
+% Working name for the evaluation protocol; change here and it updates everywhere.
+\newcommand{\ours}{\textsc{PhysState}\xspace}
+% Placeholder for results and numbers that depend on experiments not yet run.
+\newcommand{\tbd}[1]{{\color{red}[#1]}}
+
+\title{Do Multimodal LLMs Picture the Physics? Testing Whether \\
+Intermediate Physical States Drive College-Level Problem Solving}
+
+\author{Anonymous Submission}
+
+\begin{document}
+\maketitle
+
+%==============================================================================
+\begin{abstract}
+Large Language Models (LLMs) now approach ceiling accuracy on many mathematical reasoning
+benchmarks, yet their performance on college-level physics remains substantially lower,
+particularly when the problem is posed with a figure. Unlike a typical mathematics problem, a
+physics problem requires the solver to first construct a representation of a physical
+situation: which bodies are present, how they are arranged, and how the configuration changes
+over time. Human solvers are thought to do this by mental simulation, imagining a sequence of
+intermediate states between the given configuration and the one asked about. In this work, we
+ask whether multimodal LLMs reason through physics problems in an analogous way, and, crucially,
+whether the intermediate states they produce determine their answers or merely narrate an answer
+reached by other means. Building on SciBench, we curate 130 problems from four undergraduate
+physics textbooks, 62 of which are posed with a figure, annotate each with gold scene and
+evolution facts, and introduce \ours, an evaluation protocol in which models externalize a
+structured, machine-editable physical state. \ours decomposes the question into four
+separately falsifiable criteria: the state must be \emph{accurate}, \emph{sufficient} to
+answer from alone, \emph{load-bearing} under targeted lesions of a single given, and must
+\emph{generalize} to physics-modified variants that cannot have been memorized. A
+verbosity-matched algebraic control separates the effect of constructing a state from that of
+generating more reasoning tokens. \tbd{Across N multimodal LLMs, we find that \ldots{}
+(headline result on state accuracy, the simulation effect, and lesion tracking).} Our error
+analysis further localizes each failure to perception, construal, choice of physical model, or
+evolution of the state. \tbd{We release the data, prompts and evaluation code at URL.}
+\end{abstract}
+
+%==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Recent advances in Large Language Models (LLMs) have produced striking gains in mathematical
+reasoning. On grade-school word problems \citep{cobbe2021gsm8k}, GPT-4 reaches 92.0\% accuracy
+with few-shot chain-of-thought prompting \citep{openai2023gpt4,wei2022cot}, and reasoning models
+trained with large-scale reinforcement learning \citep{openai2024o1,deepseek2025r1} now solve the
+large majority of competition-level problems from MATH \citep{hendrycks2021math}, with
+DeepSeek-R1 reporting 97.3\% on the MATH-500 subset \citep{deepseek2025r1,lightman2024verify}.
+Benchmarks that pair mathematical and scientific questions with images, such as MathVista
+\citep{lu2024mathvista} and MMMU \citep{yue2024mmmu}, have extended this line of evaluation to
+multimodal LLMs.
+
+Physics has proved considerably harder. On SciBench, a benchmark of college-level problems
+collected from textbooks in physics, chemistry and mathematics, the best configuration at the
+time of release achieved an overall score of only 43.22\%, and only 13.8\% on its multimodal
+subset, where the strongest system did not consume the figure directly but a caption and OCR
+text of it \citep{wang2024scibench}. Physics-specific benchmarks released since report the same
+pattern for newer models: the best of 31 LLMs evaluated on UGPhysics reaches 49.8\%
+\citep{xu2025ugphysics}, leading reasoning models score below 60\% on PhysReason
+\citep{zhang2025physreason}, and on PHYBench the best model attains 36.9\% against 61.9\% for
+human experts \citep{qiu2025phybench}. Olympiad and entrance-examination physics remains
+similarly challenging \citep{he2024olympiadbench,arora2023jeebench}. When the figure is
+essential, the gap widens: on SeePhys, where 75\% of problems are vision-essential, the strongest
+visual reasoning models stay below 60\% accuracy and show a persistent reliance on textual cues
+as shortcuts \citep{xiang2025seephys}.
+
+A physics problem differs from a mathematics problem in what must happen before any equation is
+written. The solver has to decide what the problem is about: which bodies are present, where
+they are, which interactions act on them, and how the configuration changes between the given
+state and the one asked about. Research on human problem solving locates much of physics
+expertise in this step. Experts categorize problems by the underlying physical principle rather
+than by surface features \citep{chi1981categorization}; diagrams aid reasoning because they make
+spatial relations available for direct inference \citep{larkin1987diagram}; and people reason
+about mechanical systems by mentally simulating them, inferring the motion of one component at a
+time \citep{hegarty2004mechanical}. Computational accounts model intuitive physical judgement as
+approximate simulation over a mental representation of the scene
+\citep{battaglia2013simulation}, in the tradition of mental models
+\citep{johnsonlaird1983mental}. On this view, a solver passes through a sequence of intermediate
+states, from the initial configuration through imagined intermediate configurations to the final
+one, and reads the answer off the last.
+
+Whether multimodal LLMs construct anything analogous remains an open question, and the current
+evidence points in different directions. On WM-ABench, which decomposes world modelling into
+atomic perception and prediction abilities, almost all of 15 evaluated vision-language models
+(VLMs) perform near chance when distinguishing motion trajectories, and some believe that blue
+objects move faster than green ones \citep{gao2025wmabench}. Probing analyses on intuitive-physics
+tasks find that vision encoders capture physical-plausibility cues that the language model then
+fails to use \citep{ballout2025pixels}; VLMs also fail at low-level visual judgements such as
+whether two lines intersect \citep{rahmanzadehgervi2024blind}; and on visual mathematics, models
+frequently deduce answers from the text without interpreting the diagram
+\citep{zhang2024mathverse}. On the other hand, sequence models can acquire internal
+representations of the state of their world \citep{li2023othello} and LLMs linearly represent
+space and time \citep{gurnee2024space}. Grounding reasoning in the output of a physics engine
+substantially improves physical reasoning \citep{liu2023mindseye}, and generating explicit
+visual intermediate steps, whether sketches \citep{hu2024sketchpad,menon2024whiteboard} or
+images \citep{li2025mvot}, helps on tasks where verbal chain-of-thought struggles. Most recently,
+\citet{wu2026visual} formulate a \emph{visual superiority hypothesis}, under which visual
+generation serves as a more natural world model than verbal reasoning for tasks grounded in the
+physical world, and show that interleaved visual--verbal chain-of-thought outperforms purely
+verbal chain-of-thought on such tasks.
+
+These lines of work leave a gap at the level of the problems on which physics benchmarks are
+scored. A correct final answer to a textbook problem is consistent with at least two processes:
+constructing and evolving a representation of the physical situation, or mapping the surface of
+the problem onto a familiar solution template. Final-answer accuracy cannot tell them apart, and
+two further obstacles stand in the way of doing so. First, an intermediate state written in a
+chain of thought \citep{wei2022cot,kojima2022zeroshot} need not be the cause of the answer that
+follows it: stated reasoning can be systematically unfaithful to the factors that drive a
+prediction \citep{turpin2023unfaithful}, and the extent to which answers depend on the reasoning
+that precedes them varies widely across tasks and models \citep{lanham2023faithfulness}. Second,
+textbook problems are public, and accuracy on familiar problems overstates accuracy on unfamiliar
+ones. LLMs degrade on counterfactual variants of standard tasks \citep{wu2024reasoning}, on
+re-instantiations of math word problems with altered values \citep{mirzadeh2025gsmsymbolic},
+and on newly written problems matched to an existing benchmark \citep{zhang2024gsm1k}, and
+benchmark instances can be recovered from model outputs \citep{golchin2024timetravel}.
+
+\begin{figure}[t]
+  \centering
+  % TODO: replace with the overview figure (e.g. figures/overview.pdf).
+  % Intended content: one SciBench problem with its figure -> the model's structured state
+  % (FRAME, SCENE, REGIME, STATES) -> answer; beside it, the two-stage S1 -> S2 pipeline,
+  % a lesion that changes one given in SCENE, and a physics-modified variant of the problem.
+  \fbox{\parbox[c][4.2cm][c]{0.92\columnwidth}{\centering\small
+    \tbd{Figure placeholder: overview of \ours.}}}
+  \caption{Overview of \ours. A model externalizes a structured physical state before
+  answering. The state is graded for accuracy against gold facts, tested for sufficiency by
+  answering from the state alone, tested for causal use by lesioning a single given, and tested
+  for generalization on a physics-modified variant of the problem.}
+  \label{fig:overview}
+\end{figure}
+
+In this paper, we ask: \emph{do multimodal LLMs solve physics problems by constructing
+intermediate physical states, and are those states what their answers are derived from?} We
+build on SciBench \citep{wang2024scibench} and introduce \ours, an evaluation protocol that makes
+this question testable (Figure~\ref{fig:overview}). From the physics textbooks in SciBench, we
+curate 130 problems: 62 that are posed with a figure, and 68 text-only problems that nonetheless
+require the solver to construct a spatial or temporal picture of the setup. The two sets probe
+different stages of the same process. With a figure, an incorrect scene is a failure of
+perception; without one, it is a failure of construal, since the model must build the scene from
+language alone. Each problem is tagged as \emph{dynamic} (the system evolves in time or through
+stages), \emph{spatial} (a fixed configuration must be assembled) or \emph{plug-in} (a single
+formula suffices), and is annotated with gold facts describing its scene and its evolution.
+Models are prompted to externalize their state in a structured, machine-editable format, consisting of a
+reference frame, the scene, the governing laws and idealizations, and a sequence of intermediate
+states, before answering.
+
+\ours treats the claim that a model ``simulates'' as four separately falsifiable criteria. The
+state is \emph{accurate} if it agrees with the gold facts, and each disagreement is localized to
+perception, construal, choice of physical model, or evolution. It is \emph{sufficient} if a
+second call to the same model recovers the answer from the state and a question stem stripped of
+every given, with neither the figure nor the problem text, so that the state is the only channel
+from the problem to the answer. It is \emph{load-bearing} if, when exactly one given in the state
+is changed, the answer moves to the value that the changed state implies, which we precompute for
+every such lesion. Finally, the capacity \emph{generalizes} if the model can build the state for
+physics-modified variants of the original problems, such as an added pulley, a reversed order of
+contacts, or a re-anchored cable, whose answers cannot have been memorized. Variants of figure
+problems keep the original figure and describe the change in text, so the model must edit the
+depicted scene rather than read a new one. A verbosity-matched control condition, which elicits
+long symbolic solutions while forbidding any description of the scene, separates the effect of
+constructing a state from that of generating more reasoning tokens. Our lesion test is related to
+interventions on free-form chains of thought \citep{lanham2023faithfulness}, but operates on a
+typed physical state with a known implied answer, which lets us distinguish a state that is used
+from one that is ignored and from one that is used incorrectly.
+
+\tbd{We evaluate N proprietary and open-weight multimodal LLMs under \ours. Summary of main
+findings: (i) state accuracy and where errors originate; (ii) the simulation effect relative to
+the verbosity-matched control, overall and on dynamic versus spatial problems; (iii) the
+fraction of lesions that are tracked; (iv) the accuracy drop from original problems to their
+variants.}
+
+\noindent In summary, our contributions are as follows:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+  \item We formulate the question of whether LLMs reason through physics problems by
+  constructing intermediate states as four separately testable criteria (accuracy,
+  sufficiency, causal use and generalization), and introduce \ours, a protocol built on a
+  structured state representation that makes each criterion measurable.
+  \item We release an evaluation set derived from SciBench: 130 physics problems (62 with
+  figures) with regime tags, gold scene and evolution facts, given-free question stems for
+  answering from the state alone, single-given lesions with precomputed implied answers, and
+  \tbd{N} physics-modified variants with script-verified answers.
+  \item We provide an error codebook that locates the first error in a solution at the scene,
+  physical-model, evolution, derivation or answer stage, separates perception from construal
+  errors, and refines the skill-based taxonomy of SciBench \citep{wang2024scibench} by
+  splitting spatial perception into geometry and direction errors.
+  \item \tbd{Empirical contribution: a short statement of the central finding.}
+\end{itemize}
+
+%==============================================================================
+% Remaining sections to be written after the experiments:
+% \section{Related Work}
+% \section{The \ours Protocol}       (state schema, conditions, two-stage pipeline, lesions)
+% \section{Dataset}                  (curation from SciBench, tags, gold facts, variants)
+% \section{Experimental Setup}
+% \section{Results}
+% \section{Error Analysis}
+% \section{Conclusion}
+% \section*{Limitations}             (mandatory for ARR; e.g. verbalized vs. internal state,
+%                                     the schema as a scaffold, uncontrolled hidden reasoning)
+%==============================================================================
+
+\bibliography{references}
+
+\end{document}

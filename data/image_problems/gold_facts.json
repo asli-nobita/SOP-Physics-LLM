@@ -1,0 +1,906 @@
+[
+  {
+    "folder": "82", "source": "fund", "problemid": "Question 21.13", "tag": "spatial", "image_needed": true,
+    "target": "x coordinate of particle 3 where its net force is zero",
+    "answer": {"value": -14, "unit": "cm"},
+    "scene": [
+      "particle 1 (+1.0 uC) is at the origin (figure: on the y axis)",
+      "particle 2 (-3.0 uC) is at x = +10.0 cm, to the right of particle 1",
+      "particle 3 has unknown charge and lies somewhere on the x axis"
+    ],
+    "evolution": [
+      "opposite charges: the forces cannot cancel between them, so particle 3 is outside the pair",
+      "it lies beyond the smaller-magnitude charge, on the left of particle 1 (x < 0)",
+      "1/d^2 = 3/(d + 10 cm)^2 gives d = 13.7 cm from particle 1",
+      "x = -14 cm"
+    ]
+  },
+  {
+    "folder": "83", "source": "fund", "problemid": "Question 23.39", "tag": "spatial", "image_needed": false,
+    "target": "surface charge density of the sheet",
+    "answer": {"value": 5.0e-9, "unit": "C/m^2"},
+    "scene": [
+      "vertical, uniformly charged nonconducting sheet (figure: marked positive)",
+      "ball of mass 1.0 mg and charge +2.0e-8 C hangs from a thread attached to the sheet",
+      "the thread makes 30 deg with the sheet; the ball is pushed away from it"
+    ],
+    "evolution": [
+      "three forces on the ball in equilibrium: weight (down), tension (along the thread), electric force (horizontal, away from the sheet)",
+      "the sheet's field is uniform: E = sigma/(2 eps0)",
+      "tan 30 deg = qE/mg",
+      "sigma = 2 eps0 mg tan 30 deg/q = 5.0e-9 C/m^2"
+    ]
+  },
+  {
+    "folder": "84", "source": "fund", "problemid": "Question 23.9", "tag": "spatial", "image_needed": true,
+    "target": "net flux through the cube",
+    "answer": {"value": 8.23, "unit": "N m^2/C"},
+    "scene": [
+      "cube of edge 1.40 m with one corner at the origin, extending along +x, +y and +z (figure)",
+      "field E = 3.00y j N/C: points along +y and grows with y"
+    ],
+    "evolution": [
+      "only the two faces perpendicular to y carry flux",
+      "the face at y = 0 has E = 0, so its flux is 0",
+      "the face at y = 1.40 m has E = 4.20 N/C outward, so its flux is 4.20 x 1.96 = 8.23 N m^2/C",
+      "net flux is 8.23 N m^2/C (the cube encloses positive charge)"
+    ]
+  },
+  {
+    "folder": "85", "source": "fund", "problemid": "Question 22.23", "tag": "spatial", "image_needed": true,
+    "target": "ratio q1/q2",
+    "answer": {"value": 0.506, "unit": "none"},
+    "scene": [
+      "two coaxial rings of radius R, 3.00R apart",
+      "point P is on the axis, between the rings, R from ring 1 and therefore 2R from ring 2"
+    ],
+    "evolution": [
+      "on-axis ring field: E = kqz/(z^2 + R^2)^(3/2)",
+      "ring 1 at z = R gives kq1/(2^(3/2) R^2); ring 2 at z = 2R gives 2kq2/(5^(3/2) R^2)",
+      "P is between the rings, so the fields oppose when q1 and q2 have the same sign",
+      "q1/q2 = 2 x 2^(3/2)/5^(3/2) = 0.506"
+    ]
+  },
+  {
+    "folder": "86", "source": "fund", "problemid": "Question 21.7", "tag": "spatial", "image_needed": true,
+    "target": "ratio q1/q2",
+    "answer": {"value": -4.0, "unit": "none"},
+    "scene": [
+      "three particles on the x axis in order 1, 2, 3 from left to right (figure)",
+      "L12 = L23, so particle 3 is 2L from particle 1 and L from particle 2"
+    ],
+    "evolution": [
+      "particles 1 and 2 are on the same side of particle 3, so their forces cancel only with opposite signs",
+      "|q1|/(2L)^2 = |q2|/L^2 gives |q1| = 4|q2|",
+      "q1/q2 = -4.00"
+    ]
+  },
+  {
+    "folder": "88", "source": "fund", "problemid": "Question 23.43", "tag": "spatial", "image_needed": false,
+    "target": "field magnitude at the slab's centre",
+    "answer": {"value": 0, "unit": "N/C"},
+    "scene": [
+      "very large slab of thickness 9.40 mm, uniform charge density 5.80 fC/m^3",
+      "x = 0 is the slab's central plane"
+    ],
+    "evolution": [
+      "by mirror symmetry, the charge on either side of x = 0 contributes equal and opposite fields",
+      "field at the centre is 0"
+    ]
+  },
+  {
+    "folder": "89", "source": "fund", "problemid": "Question 22.87", "tag": "spatial", "image_needed": true,
+    "target": "net field at point A in unit-vector notation",
+    "answer": {"value": -1.8, "unit": "N/C (along +x)"},
+    "scene": [
+      "q1 = +1.00 pC and q2 = -2.00 pC, 5.00 cm apart, with q1 on the left",
+      "point A is on the axis, d = 5.00 cm to the left of q1, i.e. 10.0 cm from q2 (figure)"
+    ],
+    "evolution": [
+      "q1 field at A: 3.60 N/C pointing away from q1, i.e. -x",
+      "q2 field at A: 1.80 N/C pointing toward q2, i.e. +x",
+      "net field is (-1.80 N/C) i"
+    ]
+  },
+  {
+    "folder": "90", "source": "fund", "problemid": "Question 21.17", "tag": "plug-in", "image_needed": false,
+    "target": "force magnitude on particle 1 due to particle 2 (Fig. 21-28a)",
+    "answer": {"value": 1.6, "unit": "N"},
+    "scene": [
+      "particles 1 and 2 each carry 20.0 uC",
+      "they are 1.50 m apart (the triangle in panel b is not used in this part)"
+    ],
+    "evolution": [
+      "F = k(20.0e-6 C)^2/(1.50 m)^2 = 1.60 N (repulsive)"
+    ]
+  },
+  {
+    "folder": "91", "source": "fund", "problemid": "Question 22.25", "tag": "spatial", "image_needed": true,
+    "target": "net field magnitude at the origin",
+    "answer": {"value": 1.62e6, "unit": "N/C"},
+    "scene": [
+      "three quarter-circle arcs centred on the origin, all in the second quadrant (from +y to -x) (figure)",
+      "arc radius R carries +Q; radius 2R carries -4Q; radius 3R carries +9Q",
+      "Q = 2.00 uC; R = 10.0 cm"
+    ],
+    "evolution": [
+      "field at the centre of a quarter arc is proportional to q/r^2, along the arc's bisector",
+      "the three arcs give +Q/R^2, -Q/R^2 and +Q/R^2: the -4Q arc cancels one of the others",
+      "net equals a single +Q arc of radius R: E = 2 sqrt(2) kQ/(pi R^2) = 1.62e6 N/C",
+      "points into the fourth quadrant (away from the positive arcs), at -45 deg"
+    ]
+  },
+  {
+    "folder": "92", "source": "fund", "problemid": "Question 22.9", "tag": "spatial", "image_needed": false,
+    "target": "net field magnitude at P",
+    "answer": {"value": 1.38e-10, "unit": "N/C"},
+    "scene": [
+      "-q at x = -3.00 m and +q at x = +3.00 m, with q = 3.20e-19 C",
+      "P is at (0, 4.00) m, 5.00 m from each charge"
+    ],
+    "evolution": [
+      "each charge gives 1.15e-10 N/C at P",
+      "+q's field points away from +q, along (-3, 4)/5; -q's field points toward -q, along (-3, -4)/5",
+      "the y components cancel; the x components add",
+      "net field is 1.38e-10 N/C in the -x direction"
+    ]
+  },
+  {
+    "folder": "93", "source": "fund", "problemid": "Question 23.11", "tag": "spatial", "image_needed": true,
+    "target": "net charge inside the cube",
+    "answer": {"value": -1.7e-9, "unit": "C"},
+    "scene": [
+      "cube of edge 2.00 m; the labelled corner x1 = 5.00 m, y1 = 4.00 m is its outer corner (figure)",
+      "the cube spans y = 2.00 m to 4.00 m",
+      "field E = -3.00 i - 4.00y^2 j + 3.00 k N/C"
+    ],
+    "evolution": [
+      "constant x and z components give equal and opposite flux on opposite faces: they cancel",
+      "face y = 4.00 m: flux -4(16)(4.00) = -256 N m^2/C",
+      "face y = 2.00 m (outward normal -y): flux +4(4)(4.00) = +64 N m^2/C",
+      "net flux is -192 N m^2/C; enclosed charge eps0 times flux = -1.70 nC"
+    ],
+    "notes": "Reading y1 = 4.00 m as the cube's near face (y = 4 to 6 m) gives -2.83 nC. This is a perception check."
+  },
+  {
+    "folder": "94", "source": "fund", "problemid": "Question 23.51", "tag": "spatial", "image_needed": false,
+    "target": "value of A that makes the field inside the shell uniform",
+    "answer": {"value": 1.79e-11, "unit": "C/m^2"},
+    "scene": [
+      "nonconducting shell, inner radius 2.00 cm, outer radius 2.40 cm",
+      "charge density in the shell is rho = A/r",
+      "point charge q = 45.0 fC at the centre"
+    ],
+    "evolution": [
+      "charge enclosed at radius r in the shell is q + 2 pi A (r^2 - a^2)",
+      "E = k[q + 2 pi A (r^2 - a^2)]/r^2 is independent of r only if q - 2 pi A a^2 = 0",
+      "A = q/(2 pi a^2) = 1.79e-11 C/m^2"
+    ]
+  },
+  {
+    "folder": "95", "source": "fund", "problemid": "Question 23.5", "tag": "spatial", "image_needed": false,
+    "target": "magnitude of the flux through the square",
+    "answer": {"value": 3.01e-9, "unit": "N m^2/C"},
+    "scene": [
+      "proton d/2 directly above the centre of a square of side d"
+    ],
+    "evolution": [
+      "the square is one face of a cube of edge d centred on the proton",
+      "by symmetry each of the six faces gets one sixth of the total flux q/eps0",
+      "flux through the square is e/(6 eps0) = 3.01e-9 N m^2/C"
+    ]
+  },
+  {
+    "folder": "96", "source": "fund", "problemid": "Question 22.7", "tag": "spatial", "image_needed": true,
+    "target": "net field at the square's centre in unit-vector notation",
+    "answer": {"value": 1.02e5, "unit": "N/C (along +y)"},
+    "scene": [
+      "square of side 5.00 cm (figure): q4 = -10 nC at the origin (bottom left), q3 = +20 nC at bottom right, q1 = +10 nC at top left, q2 = -20 nC at top right",
+      "the centre is a/sqrt(2) = 3.54 cm from each corner"
+    ],
+    "evolution": [
+      "+10 nC charge gives 7.19e4 N/C at the centre; each 20 nC charge gives 1.44e5 N/C",
+      "diagonal pair q1/q3: q1's field points away from q1 (down-right), q3's away from q3 (up-left)",
+      "diagonal pair q2/q4: both fields point toward the negative charges (up-right and down-left)",
+      "the x components cancel; the y components sum to 1.02e5 N/C",
+      "net field is (1.02e5 N/C) j"
+    ],
+    "notes": "Upstream SciBench stores 1.02 with unit 'N/C j' (the power of ten was lost); data/image_problems/problem/96/data.json was fixed to '10^5 N/C j'."
+  },
+  {
+    "folder": "97", "source": "fund", "problemid": "Question 23.29", "tag": "spatial", "image_needed": false,
+    "target": "field magnitude at r = 2.00 R2",
+    "answer": {"value": 0.214, "unit": "N/C"},
+    "scene": [
+      "conducting rod, radius 1.30 mm, length 11.00 m, charge +3.40e-12 C",
+      "coaxial thin conducting shell of radius 13.0 mm, charge -6.80e-12 C",
+      "field point is r = 26.0 mm, outside both"
+    ],
+    "evolution": [
+      "a Gaussian cylinder at r = 26 mm encloses -3.40e-12 C",
+      "line density is -3.09e-13 C/m",
+      "E = 2k|lambda|/r = 0.214 N/C, pointing radially inward"
+    ]
+  },
+  {
+    "folder": "99", "source": "fund", "problemid": "Question 22.27", "tag": "spatial", "image_needed": true,
+    "target": "field magnitude at the circle's centre",
+    "answer": {"value": 23.8, "unit": "N/C"},
+    "scene": [
+      "circle of radius 8.50 cm: the upper half is +q and the lower half -q, with q = 15.0 pC (figure)",
+      "the x axis passes through the two joins; P is the centre"
+    ],
+    "evolution": [
+      "a semicircle's field at its centre is 2kq/(pi R^2), along the symmetry axis",
+      "the upper (+q) half's field points away from it, i.e. -y",
+      "the lower (-q) half's field points toward it, also -y",
+      "they add: 4kq/(pi R^2) = 23.8 N/C in the -y direction"
+    ]
+  },
+  {
+    "folder": "100", "source": "fund", "problemid": "Question 23.35", "tag": "spatial", "image_needed": true,
+    "target": "ratio of sheet 3's charge density to sheet 2's",
+    "answer": {"value": -1.5, "unit": "none"},
+    "scene": [
+      "three large parallel sheets 1, 2, 3 left to right",
+      "graph of E_x: 0 left of sheet 1; 2.0e5 N/C between 1 and 2; 6.0e5 N/C (= E_s) between 2 and 3; 0 right of sheet 3"
+    ],
+    "evolution": [
+      "the jump in E_x across a sheet equals sigma/eps0",
+      "sheet 1 jump +2.0e5; sheet 2 jump +4.0e5; sheet 3 jump -6.0e5 (all in N/C)",
+      "sigma3/sigma2 = -6.0/4.0 = -1.5"
+    ]
+  },
+  {
+    "folder": "101", "source": "fund", "problemid": "Question 21.11", "tag": "spatial", "image_needed": true,
+    "target": "x component of the net force on particle 3",
+    "answer": {"value": 0.17, "unit": "N"},
+    "scene": [
+      "square of side 5.0 cm (figure): 3 at the origin (bottom left), 4 at bottom right, 1 at top left, 2 at top right",
+      "q1 = +100 nC, q2 = -100 nC, q3 = +200 nC, q4 = -200 nC"
+    ],
+    "evolution": [
+      "particle 1 repels 3 straight down (along -y): no x component",
+      "particle 4 attracts 3 toward +x: 0.144 N",
+      "particle 2 attracts 3 diagonally (toward top right): 0.036 N, with x component 0.025 N",
+      "net x component is 0.17 N"
+    ]
+  },
+  {
+    "folder": "102", "source": "fund", "problemid": "Question 22.37", "tag": "spatial", "image_needed": false,
+    "target": "percentage decrease of the field at P",
+    "answer": {"value": 28, "unit": "%"},
+    "scene": [
+      "point P on the central axis, 2.00R from the disk",
+      "the disk (radius R) is replaced by a ring of outer radius R and inner radius R/2, with the same sigma"
+    ],
+    "evolution": [
+      "disk on-axis field: (sigma/2 eps0)[1 - z/sqrt(z^2 + R^2)]",
+      "full disk at z = 2R gives 0.1056 (in units of sigma/2 eps0)",
+      "ring = full disk minus the inner disk of radius R/2, which gives 0.0299",
+      "ring field 0.0757 is 28% smaller"
+    ]
+  },
+  {
+    "folder": "103", "source": "fund", "problemid": "Question 23.1", "tag": "spatial", "image_needed": true,
+    "target": "flux through the square surface",
+    "answer": {"value": -0.015, "unit": "N m^2/C"},
+    "scene": [
+      "square 3.2 mm on a side, outward normal pointing up (figure)",
+      "uniform field 1800 N/C, field lines at 35 deg to the normal",
+      "field arrows point down into the surface, so the field is 145 deg from the outward normal"
+    ],
+    "evolution": [
+      "area is 1.02e-5 m^2",
+      "flux = EA cos 145 deg = -0.015 N m^2/C (negative: field enters the surface)"
+    ]
+  },
+  {
+    "folder": "104", "source": "fund", "problemid": "Question 21.35", "tag": "spatial", "image_needed": false,
+    "target": "net force on the Cl- ion",
+    "answer": {"value": 0, "unit": "N"},
+    "scene": [
+      "eight Cs+ ions at the corners of a cube of edge 0.40 nm",
+      "Cl- at the cube's centre"
+    ],
+    "evolution": [
+      "all eight corners are the same distance from the centre",
+      "opposite corners pull equally in opposite directions",
+      "net force is 0"
+    ]
+  },
+  {
+    "folder": "105", "source": "class", "problemid": "Problem 9.4", "tag": "spatial", "image_needed": true,
+    "target": "y coordinate of the wire's centre of mass",
+    "answer": {"value": 0, "unit": "length"},
+    "scene": [
+      "uniform wire bent into a circular arc of radius a centred on the origin",
+      "the arc subtends theta, split as theta/2 above and theta/2 below the +x axis (figure)"
+    ],
+    "evolution": [
+      "the arc is mirror-symmetric about the x axis",
+      "the contributions from y and -y cancel",
+      "y_cm = 0 (x_cm = 2a sin(theta/2)/theta, on the +x axis)"
+    ]
+  },
+  {
+    "folder": "107", "source": "fund", "problemid": "Question 22.75", "tag": "spatial", "image_needed": false,
+    "target": "charge Q at vertex 3 that makes the field at the centre vanish",
+    "answer": {"value": 1.0e-6, "unit": "C"},
+    "scene": [
+      "equilateral triangle: particles 1 (+1.00 uC) and 2 (+1.00 uC) at the base corners, particle 3 (Q) at the apex",
+      "the field point is the triangle's centre, equidistant from all three"
+    ],
+    "evolution": [
+      "fields from 1 and 2 point away from them, 120 deg apart",
+      "their sum has the same magnitude as one alone and points toward vertex 3",
+      "cancelling it needs a field pointing away from vertex 3 of equal size: Q = +1.00 uC"
+    ]
+  },
+  {
+    "folder": "108", "source": "fund", "problemid": "Question 22.31", "tag": "plug-in", "image_needed": false,
+    "target": "linear charge density of the rod",
+    "answer": {"value": -5.19e-14, "unit": "C/m"},
+    "scene": [
+      "rod of length 8.15 cm carrying -4.23 fC uniformly"
+    ],
+    "evolution": [
+      "lambda = -q/L = -5.19e-14 C/m"
+    ]
+  },
+  {
+    "folder": "110", "source": "fund", "problemid": "Question 22.17", "tag": "spatial", "image_needed": true,
+    "target": "angular position of bead 2",
+    "answer": {"value": -90, "unit": "deg"},
+    "scene": [
+      "ring of radius 60.0 cm centred on the origin; bead 1 moves from theta = 0 to 180 deg through quadrants I and II",
+      "graph b: E_x runs from -E_xs (theta = 0) through 0 (theta = 90 deg) to +E_xs (theta = 180 deg), with E_xs = 5.0e4 N/C",
+      "graph c: E_y is negative throughout, with its most negative value E_ys = -9.0e4 N/C at theta = 90 deg"
+    ],
+    "evolution": [
+      "E_x is antisymmetric about 90 deg, so bead 2 contributes no x component: bead 2 lies on the y axis",
+      "at theta = 0, E_x = -5.0e4 N/C points away from bead 1, so bead 1 is positive",
+      "bead 2 contributes a constant -4.0e4 N/C in y",
+      "bead 1 passes through +90 deg, so bead 2 cannot sit there; it is at -90 deg, and its downward-pointing field makes it negative"
+    ]
+  },
+  {
+    "folder": "111", "source": "fund", "problemid": "Question 23.3", "tag": "spatial", "image_needed": true,
+    "target": "flux through the right face",
+    "answer": {"value": 0, "unit": "N m^2/C"},
+    "scene": [
+      "cube of edge 1.40 m aligned with the axes (figure)",
+      "the right face is the face perpendicular to y, with outward normal +y",
+      "uniform field E = 6.00 i N/C"
+    ],
+    "evolution": [
+      "the field is parallel to the right face (perpendicular to its normal)",
+      "flux through the right face is 0"
+    ]
+  },
+  {
+    "folder": "112", "source": "fund", "problemid": "Question 23.49", "tag": "spatial", "image_needed": false,
+    "target": "field magnitude at r = 0",
+    "answer": {"value": 0, "unit": "N/C"},
+    "scene": [
+      "solid sphere of radius 2.00 cm with uniform charge +5.00 fC",
+      "concentric conducting shell, inner radius 4.00 cm, outer radius 4.80 cm, net charge -5.00 fC",
+      "the field point is the centre"
+    ],
+    "evolution": [
+      "a Gaussian sphere of zero radius encloses no charge",
+      "by symmetry the field at the centre is 0"
+    ]
+  },
+  {
+    "folder": "113", "source": "class", "problemid": "Problem 9.8", "tag": "spatial", "image_needed": true,
+    "target": "y coordinate of the triangle's centre of mass",
+    "answer": {"value": 0.2357022604, "unit": "a"},
+    "scene": [
+      "uniform isosceles right triangle with legs of length a (figure)",
+      "the hypotenuse lies on the x axis; the right-angle vertex is on the +y axis",
+      "height above the x axis is a/sqrt(2)"
+    ],
+    "evolution": [
+      "a uniform triangle's centroid is one third of the height above the base",
+      "y_cm = a/(3 sqrt(2)) = 0.2357a"
+    ]
+  },
+  {
+    "folder": "114", "source": "fund", "problemid": "Question 22.29", "tag": "spatial", "image_needed": false,
+    "target": "factor by which the field at P changes",
+    "answer": {"value": 1.57, "unit": "none"},
+    "scene": [
+      "panel a: charge +Q spread on a semicircle of radius R; P at its centre of curvature",
+      "panel b: the same +Q as a point charge at distance R from P"
+    ],
+    "evolution": [
+      "semicircle field at the centre: 2kQ/(pi R^2)",
+      "point charge field: kQ/R^2",
+      "ratio = pi/2 = 1.57"
+    ]
+  },
+  {
+    "folder": "115", "source": "fund", "problemid": "Question 22.53", "tag": "dynamic", "image_needed": false,
+    "target": "distance from the positive plate where they pass",
+    "answer": {"value": 2.7e-5, "unit": "m"},
+    "scene": [
+      "parallel plates 5.0 cm apart with a uniform field",
+      "proton starts from rest at the positive plate; electron starts from rest at the negative plate, at the same moment",
+      "they move toward each other; their mutual force is ignored"
+    ],
+    "evolution": [
+      "both feel the same force eE, so their accelerations are in the ratio m_p/m_e = 1836 (electron faster)",
+      "starting together from rest, distances covered are in the same ratio at every instant",
+      "proton distance = 5.0 cm x m_e/(m_e + m_p) = 27 um from the positive plate"
+    ]
+  },
+  {
+    "folder": "116", "source": "fund", "problemid": "Question 22.13", "tag": "plug-in", "image_needed": false,
+    "target": "magnitude of the field E_c from the central electron at the proton",
+    "answer": {"value": 3.6e-6, "unit": "N/C"},
+    "scene": [
+      "proton on the disk's central axis, z = R = 2.00 cm from the disk",
+      "electron e_c at the disk centre, directly below the proton"
+    ],
+    "evolution": [
+      "E_c = ke/z^2 = 3.60e-6 N/C, pointing toward e_c (along -z)"
+    ]
+  },
+  {
+    "folder": "117", "source": "fund", "problemid": "Question 22.65", "tag": "spatial", "image_needed": false,
+    "target": "arc angle theta for which E_arc = 0.500 E_part",
+    "answer": {"value": 217, "unit": "deg"},
+    "scene": [
+      "panel a: point charge +Q at distance R from P",
+      "panel b: the same +Q spread on a circular arc of radius R subtending theta, centred on P"
+    ],
+    "evolution": [
+      "arc field at the centre: 2kQ sin(theta/2)/(R^2 theta)",
+      "condition: sin(theta/2)/theta = 0.25",
+      "solved numerically: theta = 3.79 rad = 217 deg"
+    ]
+  },
+  {
+    "folder": "118", "source": "fund", "problemid": "Question 22.15", "tag": "spatial", "image_needed": true,
+    "target": "net field magnitude at P",
+    "answer": {"value": 160, "unit": "N/C"},
+    "scene": [
+      "q3 = +2e at the origin, q1 = +e at (0, a), q2 = +e at (a, 0), with a = 6.00 um (figure)",
+      "P is the midpoint of the line from q1 to q2, at (a/2, a/2)"
+    ],
+    "evolution": [
+      "q1 and q2 are equal and P is midway between them: their fields cancel",
+      "q3 is a/sqrt(2) from P: E = k(2e)/(a^2/2) = 160 N/C",
+      "net field points away from q3, along the diagonal (45 deg)"
+    ]
+  },
+  {
+    "folder": "119", "source": "fund", "problemid": "Question 21.39", "tag": "spatial", "image_needed": true,
+    "target": "x component of the force on particle 2 from particle 1",
+    "answer": {"value": 1.31e-22, "unit": "N"},
+    "scene": [
+      "particle 1 (+4e) on the y axis, 2.00 mm above the floor (figure)",
+      "particle 2 (+6e) on the floor (x axis), 6.00 mm to the right"
+    ],
+    "evolution": [
+      "separation is sqrt(40) mm = 6.32 mm",
+      "the force is repulsive, along the line from particle 1 to particle 2 (down and to the right): 1.38e-22 N",
+      "x component is 1.38e-22 x 6/6.32 = 1.31e-22 N"
+    ]
+  },
+  {
+    "folder": "121", "source": "fund", "problemid": "Question 21.23", "tag": "spatial", "image_needed": false,
+    "target": "x where the force on particle 3 is smallest",
+    "answer": {"value": 0, "unit": "m"},
+    "scene": [
+      "q1 = q2 = +3.20e-19 C on the y axis at y = +17.0 cm and y = -17.0 cm",
+      "q3 = +6.40e-19 C moves along the x axis from x = 0 to x = 5.0 m"
+    ],
+    "evolution": [
+      "the y components from q1 and q2 cancel for every x",
+      "the remaining x component is proportional to x/(x^2 + d^2)^(3/2): zero at x = 0, peaks near x = 12 cm, then falls off",
+      "the minimum (zero force) is at x = 0"
+    ]
+  },
+  {
+    "folder": "122", "source": "fund", "problemid": "Question 22.19", "tag": "spatial", "image_needed": true,
+    "target": "direction of the dipole field at P",
+    "answer": {"value": -90, "unit": "deg"},
+    "scene": [
+      "dipole: +q above, -q below, separated by d along y (figure)",
+      "P lies on the perpendicular bisector, distance r >> d along +x"
+    ],
+    "evolution": [
+      "the dipole moment points from -q to +q, along +y",
+      "on the bisector the x components from the two charges cancel; the y components add along -y",
+      "the field at P points along -y: -90 deg from +x"
+    ]
+  },
+  {
+    "folder": "123", "source": "matter", "problemid": "37.7", "tag": "plug-in", "image_needed": false,
+    "target": "number of monomer units per unit cell",
+    "answer": {"value": 4, "unit": "none"},
+    "scene": [
+      "primitive monoclinic cell: a = 1.0427 nm, b = 0.8876 nm, c = 1.3777 nm, beta = 93.254 deg",
+      "crystal density 2.024 g/cm^3; monomer [Cu(C7H9N5O2)(SO4).2H2O]"
+    ],
+    "evolution": [
+      "cell volume abc sin(beta) = 1.273 nm^3",
+      "monomer molar mass is about 391 g/mol",
+      "N = rho V N_A/M = 3.97, so 4 monomers per cell"
+    ],
+    "notes": "Physical chemistry; the figure is the ligand's structural formula, which the text already gives."
+  },
+  {
+    "folder": "124", "source": "fund", "problemid": "6.06", "tag": "dynamic", "image_needed": false,
+    "target": "bank angle that prevents sliding without friction",
+    "answer": {"value": 12, "unit": "deg"},
+    "scene": [
+      "car at constant 20 m/s on a circular track of radius 190 m",
+      "the track is banked at angle theta; friction is negligible"
+    ],
+    "evolution": [
+      "only gravity and the normal force act; the normal force tilts toward the centre",
+      "vertical: N cos(theta) = mg; horizontal (toward the centre): N sin(theta) = mv^2/R",
+      "tan(theta) = v^2/(gR) = 0.215, so theta = 12 deg"
+    ]
+  },
+  {
+    "folder": "125", "source": "fund", "problemid": "8.06", "tag": "dynamic", "image_needed": false,
+    "target": "sliding distance L on the ground-level track",
+    "answer": {"value": 69.3, "unit": "m"},
+    "scene": [
+      "200 kg glider launched by a spring (k = 3.20e3 N/m, compressed 5.00 m)",
+      "frictionless track from 35.0 m height down to the ground (shape irrelevant)",
+      "level ground track with mu_k = 0.800"
+    ],
+    "evolution": [
+      "stage 1: spring energy (1/2)kd^2 = 4.00e4 J",
+      "stage 2: frictionless descent adds mgh = 6.86e4 J, giving 1.086e5 J of kinetic energy at the bottom",
+      "stage 3: friction mu mg L removes it all",
+      "L = 1.086e5/(0.800 x 200 x 9.8) = 69.3 m"
+    ]
+  },
+  {
+    "folder": "126", "source": "fund", "problemid": "11.01", "tag": "dynamic", "image_needed": false,
+    "target": "ball's speed at the bottom of the ramp",
+    "answer": {"value": 4.1, "unit": "m/s"},
+    "scene": [
+      "uniform solid ball, mass 6.00 kg, rolls smoothly from rest",
+      "30.0 deg ramp; vertical drop 1.20 m"
+    ],
+    "evolution": [
+      "rolling without slipping: static friction does no work, so mechanical energy is conserved",
+      "kinetic energy splits between translation and rotation: (1/2)Mv^2 (1 + 2/5)",
+      "v = sqrt(10gh/7) = 4.10 m/s"
+    ]
+  },
+  {
+    "folder": "127", "source": "fund", "problemid": "8.01", "tag": "dynamic", "image_needed": true,
+    "target": "work done by gravity from a to b",
+    "answer": {"value": 15.7, "unit": "J"},
+    "scene": [
+      "2.0 kg block on a frictionless track from a to b",
+      "path length 2.0 m; b is 0.80 m lower than a (figure)",
+      "the track dips well below b and rises again before b"
+    ],
+    "evolution": [
+      "gravity is conservative: its work depends only on the net height change",
+      "W = mg(0.80 m) = +15.7 J (positive: net descent)"
+    ]
+  },
+  {
+    "folder": "128", "source": "fund", "problemid": "11.06", "tag": "dynamic", "image_needed": false,
+    "target": "final angular speed",
+    "answer": {"value": 1.37, "unit": "rad/s"},
+    "scene": [
+      "uniform disk of mass 6.00m and radius R spinning about its central axis at 1.50 rad/s",
+      "cockroach (mass m, a particle) starts at 0.800R and crawls to the rim"
+    ],
+    "evolution": [
+      "no external torque about the axis: angular momentum is conserved",
+      "initial I = 3.00mR^2 + 0.64mR^2 = 3.64mR^2",
+      "final I = 3.00mR^2 + 1.00mR^2 = 4.00mR^2",
+      "w_f = 1.50 x 3.64/4.00 = 1.37 rad/s (it slows)"
+    ]
+  },
+  {
+    "folder": "129", "source": "fund", "problemid": "6.01", "tag": "spatial", "image_needed": false,
+    "target": "magnitude of the friction force on the block",
+    "answer": {"value": 10.39, "unit": "N"},
+    "scene": [
+      "8.00 kg block on a horizontal floor",
+      "12.0 N force pushes on it at 30.0 deg below horizontal (down and to the right)",
+      "mu_s = 0.700, mu_k = 0.400"
+    ],
+    "evolution": [
+      "the force's downward component (6.0 N) increases the normal force to 84.4 N",
+      "maximum static friction is 0.700 x 84.4 = 59.1 N",
+      "the horizontal component (10.4 N) is below that, so the block stays at rest",
+      "static friction balances it: 10.4 N, opposite the push"
+    ]
+  },
+  {
+    "folder": "130", "source": "fund", "problemid": "13.04", "tag": "plug-in", "image_needed": false,
+    "target": "eccentricity of comet Halley's orbit",
+    "answer": {"value": 0.97, "unit": "none"},
+    "scene": [
+      "period 76 years; perihelion distance 8.9e10 m",
+      "the Sun is at one focus"
+    ],
+    "evolution": [
+      "Kepler's third law gives a semi-major axis of about 2.7e12 m",
+      "perihelion = a(1 - e)",
+      "e = 1 - 8.9e10/2.7e12 = 0.97"
+    ],
+    "notes": "The image is a table of planetary orbits; the text already gives everything needed."
+  },
+  {
+    "folder": "132", "source": "fund", "problemid": "9.07", "tag": "dynamic", "image_needed": false,
+    "target": "bullet's speed before impact",
+    "answer": {"value": 630, "unit": "m/s"},
+    "scene": [
+      "9.5 g bullet fired horizontally into a 5.4 kg block hanging from two cords",
+      "after impact, block plus bullet swing up so their centre of mass rises 6.3 cm"
+    ],
+    "evolution": [
+      "stage 1 (collision): perfectly inelastic, so momentum is conserved but kinetic energy is not",
+      "stage 2 (swing): mechanical energy is conserved, so V = sqrt(2gh) = 1.11 m/s just after impact",
+      "v = (M + m)/m x V = 630 m/s"
+    ]
+  },
+  {
+    "folder": "133", "source": "fund", "problemid": "4.08", "tag": "spatial", "image_needed": false,
+    "target": "plane's ground speed",
+    "answer": {"value": 228, "unit": "km/h"},
+    "scene": [
+      "plane's velocity relative to the air: 215 km/h at theta south of east",
+      "wind relative to the ground: 65.0 km/h at 20.0 deg east of north",
+      "ground velocity is due east"
+    ],
+    "evolution": [
+      "v_PG = v_PW + v_WG",
+      "north components cancel: 215 sin(theta) = 65.0 cos 20 deg, so theta = 16.5 deg",
+      "east component: 215 cos 16.5 deg + 65.0 sin 20 deg = 228 km/h"
+    ]
+  },
+  {
+    "folder": "134", "source": "fund", "problemid": "6.02", "tag": "dynamic", "image_needed": false,
+    "target": "stopping distance on the dry horizontal road",
+    "answer": {"value": 8.5, "unit": "m"},
+    "scene": [
+      "car sliding with locked wheels from 10.0 m/s on a horizontal road",
+      "mu_k = 0.60; air resistance ignored"
+    ],
+    "evolution": [
+      "kinetic friction is the only horizontal force: constant deceleration mu_k g = 5.9 m/s^2",
+      "the car slows uniformly to rest",
+      "d = v0^2/(2 mu_k g) = 8.50 m"
+    ]
+  },
+  {
+    "folder": "135", "source": "fund", "problemid": "11.03", "tag": "spatial", "image_needed": true,
+    "target": "magnitude of the net angular momentum about O",
+    "answer": {"value": 2.0, "unit": "kg m^2/s"},
+    "scene": [
+      "overhead view: particle 1 (p = 5.0 kg m/s) moves along a line passing 2.0 m from O, going leftward above O",
+      "particle 2 (p = 2.0 kg m/s) moves along a line passing 4.0 m from O, going upward to the left of O"
+    ],
+    "evolution": [
+      "magnitude for each particle is r_perp p: particle 1 gives 10 kg m^2/s, particle 2 gives 8.0 kg m^2/s",
+      "particle 1 circulates counterclockwise about O; particle 2 circulates clockwise",
+      "net = 10 - 8.0 = 2.0 kg m^2/s (counterclockwise, out of the page)"
+    ],
+    "notes": "Adding the magnitudes (18) is the perception error this item is designed to catch."
+  },
+  {
+    "folder": "136", "source": "fund", "problemid": "13.06", "tag": "dynamic", "image_needed": false,
+    "target": "period of the new elliptical orbit",
+    "answer": {"value": 6.356e3, "unit": "s"},
+    "scene": [
+      "4.50e3 kg ship in a circular orbit of radius 8.00e6 m, period 7.119e3 s",
+      "a forward thruster burn at P cuts the speed to 96.0% of the original"
+    ],
+    "evolution": [
+      "the burn point P becomes the apogee of the new, smaller ellipse",
+      "speed drops from 7.06 km/s to 6.78 km/s; specific energy becomes about -2.69e7 J/kg",
+      "new semi-major axis is about 7.42e6 m (smaller than r)",
+      "Kepler's third law: T = 7.119e3 s x (7.42/8.00)^(3/2) = 6.36e3 s"
+    ]
+  },
+  {
+    "folder": "137", "source": "fund", "problemid": "2.06", "tag": "dynamic", "image_needed": true,
+    "target": "torso speed when the head begins to accelerate",
+    "answer": {"value": 2.0, "unit": "m/s"},
+    "scene": [
+      "graph of acceleration against time; the torso starts at rest",
+      "torso: a = 0 until 40 ms, rises linearly to 50 m/s^2 at 100 ms, holds 50 m/s^2 until 120 ms",
+      "head: acceleration starts at 110 ms"
+    ],
+    "evolution": [
+      "speed change is the area under the a-t curve",
+      "40-100 ms: triangle (1/2)(0.060 s)(50 m/s^2) = 1.5 m/s",
+      "100-110 ms: rectangle (0.010 s)(50 m/s^2) = 0.5 m/s",
+      "torso speed at 110 ms is 2.0 m/s"
+    ]
+  },
+  {
+    "folder": "138", "source": "matter", "problemid": "35.1", "tag": "plug-in", "image_needed": false,
+    "target": "dipole-induced-dipole interaction energy",
+    "answer": {"value": -4.3e-28, "unit": "J"},
+    "scene": [
+      "peptide dipole moment 1.3 D, 4.0 nm from a phenyl group (treated as benzene)",
+      "benzene polarizability volume 1.04e-29 m^3"
+    ],
+    "evolution": [
+      "V = -mu^2 alpha'/(4 pi eps0 r^6) (attractive, falls off as r^-6)",
+      "V = -4.3e-28 J"
+    ],
+    "notes": "Physical chemistry; the figure is phenylalanine's structural formula, which the problem does not need."
+  },
+  {
+    "folder": "139", "source": "fund", "problemid": "12.02", "tag": "spatial", "image_needed": true,
+    "target": "tension in the horizontal cable",
+    "answer": {"value": 6093, "unit": "N"},
+    "scene": [
+      "beam hinged at the wall at its lower end, rising to the upper right (figure)",
+      "horizontal cable from the wall to the beam's top end, a = 1.9 m above the hinge",
+      "the top end is b = 2.5 m horizontally from the wall; a 430 kg safe hangs from it by a rope",
+      "uniform beam of 85 kg, centre of mass at its midpoint (b/2 horizontally from the hinge)"
+    ],
+    "evolution": [
+      "take torques about the hinge so the unknown hinge force drops out",
+      "the cable's lever arm is a (vertical); the safe's lever arm is b; the beam weight's lever arm is b/2",
+      "T_c a = Mg b + mg b/2",
+      "T_c = 6.09e3 N"
+    ]
+  },
+  {
+    "folder": "140", "source": "fund", "problemid": "4.05", "tag": "dynamic", "image_needed": false,
+    "target": "launch speed",
+    "answer": {"value": 10.44, "unit": "m/s"},
+    "scene": [
+      "projectile launched at 40.0 deg above horizontal from the origin",
+      "horizontal flight distance 20.0 m; flight time 2.50 s",
+      "the landing point (pool) is lower than the launch point"
+    ],
+    "evolution": [
+      "horizontal velocity is constant: 20.0/2.50 = 8.00 m/s",
+      "launch speed is 8.00/cos 40 deg = 10.44 m/s (vertical component 6.71 m/s)",
+      "at landing, v_y = 6.71 - 9.8 x 2.50 = -17.8 m/s, speed about 19.5 m/s, about 13.8 m below launch"
+    ]
+  },
+  {
+    "folder": "141", "source": "fund", "problemid": "10.09", "tag": "dynamic", "image_needed": false,
+    "target": "tension in the cord",
+    "answer": {"value": 6.0, "unit": "N"},
+    "scene": [
+      "uniform disk (2.5 kg, R = 20 cm) on a fixed, frictionless horizontal axle",
+      "1.2 kg block hangs from a cord wrapped around the rim; no slipping"
+    ],
+    "evolution": [
+      "block: mg - T = ma; disk: TR = (1/2)MR^2 alpha, with a = alpha R",
+      "a = mg/(m + M/2) = 4.8 m/s^2 (block accelerates down; disk spins up)",
+      "T = (1/2)Ma = 6.0 N"
+    ]
+  },
+  {
+    "folder": "142", "source": "fund", "problemid": "4.07", "tag": "plug-in", "image_needed": false,
+    "target": "velocity of car P measured by Barbara",
+    "answer": {"value": -130, "unit": "km/h"},
+    "scene": [
+      "frame B (Barbara) moves at +52 km/h relative to frame A (Alex) along x",
+      "Alex measures car P at -78 km/h"
+    ],
+    "evolution": [
+      "v_PA = v_PB + v_BA",
+      "v_PB = -78 - 52 = -130 km/h"
+    ]
+  },
+  {
+    "folder": "143", "source": "fund", "problemid": "9.04", "tag": "dynamic", "image_needed": true,
+    "target": "magnitude of the average force on the driver",
+    "answer": {"value": 2.583e5, "unit": "N"},
+    "scene": [
+      "wall along the x axis, with the car approaching from below (figure)",
+      "before: 70 m/s toward the wall, 30 deg from it (moving +x and +y)",
+      "after: 50 m/s away from the wall, 10 deg from it (moving +x and -y)",
+      "80 kg driver; collision lasts 14 ms"
+    ],
+    "evolution": [
+      "initial momentum (4850, 2800) kg m/s; final (3939, -695) kg m/s",
+      "impulse is (-910, -3495) N s, magnitude 3.61e3 N s, mostly away from the wall",
+      "average force = 3.61e3/0.014 = 2.58e5 N"
+    ]
+  },
+  {
+    "folder": "144", "source": "fund", "problemid": "6.03", "tag": "plug-in", "image_needed": false,
+    "target": "raindrop's terminal speed",
+    "answer": {"value": 7.4, "unit": "m/s"},
+    "scene": [
+      "spherical raindrop, radius 1.5 mm, water density 1000 kg/m^3",
+      "drag coefficient 0.60; air density 1.2 kg/m^3"
+    ],
+    "evolution": [
+      "terminal speed when drag (1/2)C rho_a A v^2 balances weight",
+      "v_t = sqrt(8R rho_w g/(3C rho_a)) = 7.4 m/s"
+    ],
+    "notes": "The image is a table of terminal speeds; the text already gives everything needed. The 1200 m fall height is irrelevant."
+  },
+  {
+    "folder": "145", "source": "fund", "problemid": "6.05", "tag": "dynamic", "image_needed": false,
+    "target": "magnitude of the negative lift",
+    "answer": {"value": 663.7, "unit": "N"},
+    "scene": [
+      "600 kg car on a flat circular track of radius 100 m, at 28.6 m/s",
+      "negative lift F_L pushes it down; mu_s = 0.75",
+      "the car is on the verge of sliding outward"
+    ],
+    "evolution": [
+      "static friction (toward the centre) provides all the centripetal force",
+      "the normal force is mg + F_L, so maximum friction is mu_s(mg + F_L)",
+      "mu_s(mg + F_L) = mv^2/R = 4908 N",
+      "F_L = 6544 - 5880 = 664 N"
+    ]
+  },
+  {
+    "folder": "146", "source": "fund", "problemid": "7.06", "tag": "dynamic", "image_needed": false,
+    "target": "maximum spring compression",
+    "answer": {"value": 1.2e-2, "unit": "m"},
+    "scene": [
+      "0.40 kg canister sliding at 0.50 m/s on a frictionless counter",
+      "it hits a spring with k = 750 N/m"
+    ],
+    "evolution": [
+      "the spring does negative work until the canister stops",
+      "(1/2)mv^2 = 0.050 J = (1/2)kd^2",
+      "d = 1.2e-2 m"
+    ]
+  },
+  {
+    "folder": "148", "source": "fund", "problemid": "13.01", "tag": "spatial", "image_needed": true,
+    "target": "net gravitational force on particle 1",
+    "answer": {"value": 4.1e-6, "unit": "N"},
+    "scene": [
+      "particle 1 (6.0 kg) at the origin (figure)",
+      "particle 2 (4.0 kg) on the +y axis at distance a = 2.0 cm",
+      "particle 3 (4.0 kg) on the -x axis at distance 2a = 4.0 cm"
+    ],
+    "evolution": [
+      "gravity attracts particle 1 toward each of the others",
+      "pull from particle 2: 4.00e-6 N along +y",
+      "pull from particle 3: 1.00e-6 N along -x",
+      "net 4.1e-6 N, at about 104 deg from +x"
+    ]
+  },
+  {
+    "folder": "149", "source": "fund", "problemid": "4.04", "tag": "dynamic", "image_needed": true,
+    "target": "line-of-sight angle phi at release",
+    "answer": {"value": 48.0, "unit": "deg"},
+    "scene": [
+      "plane flies horizontally at 55.0 m/s, 500 m above the water",
+      "the capsule leaves with the plane's velocity",
+      "phi is measured from the vertical (straight down) to the line of sight (figure)"
+    ],
+    "evolution": [
+      "fall time is sqrt(2h/g) = 10.1 s",
+      "horizontal travel is 55.0 x 10.1 = 556 m",
+      "tan(phi) = 556/500, so phi = 48.0 deg"
+    ]
+  },
+  {
+    "folder": "150", "source": "fund", "problemid": "5.03", "tag": "dynamic", "image_needed": false,
+    "target": "tension in the cord",
+    "answer": {"value": 13, "unit": "N"},
+    "scene": [
+      "block S (3.3 kg) on a frictionless horizontal surface",
+      "cord over a massless, frictionless pulley at the edge to a hanging block H (2.1 kg)"
+    ],
+    "evolution": [
+      "both blocks share one acceleration magnitude: S moves right while H falls",
+      "a = mg/(M + m) = 3.8 m/s^2",
+      "T = Ma = 13 N (less than H's weight of 20.6 N)"
+    ]
+  }
+]
