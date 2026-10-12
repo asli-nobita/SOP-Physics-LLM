@@ -652,5 +652,3140 @@
       "pull from particle 3: 1.00e-6 N along +y",
       "net 5.00e-6 N along +y"
     ]
+  },
+  {
+    "id": "fund:Question 22.11~v1",
+    "variant_of": "fund:Question 22.11",
+    "set": "text",
+    "target": "x < 20 cm where the field of the three particles vanishes",
+    "answer": {
+      "value": -36.8,
+      "unit": "cm"
+    },
+    "original_answer": {
+      "value": -30.0,
+      "unit": "cm"
+    },
+    "changed_from_original": [
+      "a third particle, +q1, at x = 120 cm",
+      "three contributions must cancel at the zero",
+      "the zero left of particle 1 moves from -30 cm to -36.8 cm"
+    ],
+    "unchanged_from_original": [
+      "q1 = +2.1e-8 C at x = 20 cm; q2 = -4.00 q1 at x = 70 cm"
+    ],
+    "scene": [
+      "q1 = +2.1e-8 C at 20 cm; q2 = -8.4e-8 C at 70 cm; q3 = +2.1e-8 C at 120 cm"
+    ],
+    "evolution": [
+      "left of particle 1: q1 and q3 give fields along -x, q2 along +x",
+      "balance: -1/(20 - x)^2 + 4/(70 - x)^2 - 1/(120 - x)^2 = 0 (x in cm)",
+      "x = -36.8 cm; the other zero, at x = 177 cm, is excluded by the question"
+    ]
+  },
+  {
+    "id": "fund:Question 22.51~v1",
+    "variant_of": "fund:Question 22.51",
+    "set": "text",
+    "target": "net force on the grain held 0.500 cm from the bee's surface",
+    "answer": {
+      "value": 3.22e-11,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 2.6e-10,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "near-side charge: 0.500 cm from the bee's centre becomes 1.000 cm",
+      "far-side charge: 0.504 cm becomes 1.004 cm",
+      "the difference of the two inverse squares shrinks about 8x"
+    ],
+    "unchanged_from_original": [
+      "bee: radius 0.500 cm, +45.0 pC on its surface (acts as a point charge outside)",
+      "grain diameter 40.0 um; induced -1.00 pC near side, +1.00 pC far side"
+    ],
+    "scene": [
+      "bee: sphere of radius 0.500 cm, +45.0 pC",
+      "grain's near side 0.500 cm from the bee's surface",
+      "-1.00 pC at 1.000 cm and +1.00 pC at 1.004 cm from the bee's centre"
+    ],
+    "evolution": [
+      "outside the bee its field is that of a point charge at its centre",
+      "attraction k(45.0 pC)(1.00 pC)/(1.000 cm)^2 minus repulsion at 1.004 cm",
+      "net 3.22e-11 N toward the bee"
+    ]
+  },
+  {
+    "id": "fund:Question 22.73~v1",
+    "variant_of": "fund:Question 22.73",
+    "set": "text",
+    "target": "x coordinate of a negative point charge from its field at two points",
+    "answer": {
+      "value": 7.0,
+      "unit": "cm"
+    },
+    "original_answer": {
+      "value": -1.0,
+      "unit": "cm"
+    },
+    "changed_from_original": [
+      "the particle is negative: its field points toward it, not away",
+      "field at (3.0, 3.0) cm: direction (4, -3) instead of (4, 3)",
+      "second point (5.0, 0) cm with field 225 N/C along +x"
+    ],
+    "unchanged_from_original": [
+      "a single point charge in the xy plane",
+      "field at (3.0, 3.0) cm has magnitude 36 N/C"
+    ],
+    "scene": [
+      "single negative point charge at an unknown position",
+      "E(3.0, 3.0 cm) = 7.2(4.0, -3.0) N/C; E(5.0, 0) = 225 N/C along +x"
+    ],
+    "evolution": [
+      "a negative charge's field points toward it",
+      "the field at (5.0, 0) is along +x, so the charge is on the x axis at x > 5.0 cm",
+      "following (4, -3) from (3.0, 3.0) cm reaches y = 0 at x = 7.0 cm",
+      "check: 36 N/C at 5.0 cm and 225 N/C at 2.0 cm both scale as 1/r^2"
+    ]
+  },
+  {
+    "id": "fund:Question 22.69~v1",
+    "variant_of": "fund:Question 22.69",
+    "set": "text",
+    "target": "field magnitude at the centre of the triangle",
+    "answer": {
+      "value": 80.9,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 47.0,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "field point: third vertex becomes the centre",
+      "distance to each charge: 2.0 m becomes 1.15 m",
+      "angle between the two fields: 60 deg becomes 120 deg"
+    ],
+    "unchanged_from_original": [
+      "two +12 nC charges at two vertices",
+      "edge length 2.0 m"
+    ],
+    "scene": [
+      "equilateral triangle, edge 2.0 m; +12 nC at two vertices",
+      "field point at the centre, 2.0/sqrt(3) = 1.15 m from each charge"
+    ],
+    "evolution": [
+      "each charge gives 80.9 N/C at the centre, pointing away from it",
+      "the two fields are 120 deg apart; their sum has the same magnitude as each",
+      "net 80.9 N/C, pointing toward the empty vertex"
+    ]
+  },
+  {
+    "id": "fund:Question 22.77~v1",
+    "variant_of": "fund:Question 22.77",
+    "set": "text",
+    "target": "position of -4q1 so that E(2.0 mm) = 0 with +q1 at the origin",
+    "answer": {
+      "value": -2.0,
+      "unit": "mm"
+    },
+    "original_answer": {
+      "value": 6.0,
+      "unit": "mm"
+    },
+    "changed_from_original": [
+      "charge at the origin: -q1 becomes +q1",
+      "at x = 2.0 mm the +q1 field points +x, so the -4q1 field must point -x: toward a charge on the left",
+      "the second particle moves from x = 6.0 mm to x = -2.0 mm"
+    ],
+    "unchanged_from_original": [
+      "second particle -4q1",
+      "zero point at x = 2.0 mm",
+      "distance ratio 2 : 1 (4.0 mm vs 2.0 mm from the zero point)"
+    ],
+    "scene": [
+      "+q1 at the origin; -4q1 at an unknown x; E = 0 at x = 2.0 mm"
+    ],
+    "evolution": [
+      "+q1 field at 2.0 mm: along +x",
+      "-4q1 field points toward it, so it must lie left of 2.0 mm",
+      "equal magnitudes: 4.0 mm from the zero point, so x = -2.0 mm"
+    ]
+  },
+  {
+    "id": "fund:Question 22.71~v1",
+    "variant_of": "fund:Question 22.71",
+    "set": "text",
+    "target": "field at the centre of an arc whose halves carry opposite charges",
+    "answer": {
+      "value": 20.7,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 38.0,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "one half of the arc is negative: +10 nC and -10 nC instead of 20 nC total",
+      "the components along the arc's bisector now cancel",
+      "the components perpendicular to the bisector add"
+    ],
+    "unchanged_from_original": [
+      "rod length 4.0 m, arc radius 2.0 m, so the arc subtends 2.0 rad",
+      "|lambda| = 5.0 nC/m on both halves"
+    ],
+    "scene": [
+      "arc of radius 2.0 m subtending 2.0 rad",
+      "one half +10 nC, the other -10 nC, each uniform"
+    ],
+    "evolution": [
+      "each half spans 1.0 rad on one side of the bisector",
+      "perpendicular component per half: (k lambda/R)(1 - cos 1.0 rad)",
+      "both halves push it the same way: E = 2(k lambda/R)(1 - cos 1.0) = 20.7 N/C"
+    ]
+  },
+  {
+    "id": "fund:Question 22.67~v1",
+    "variant_of": "fund:Question 22.67",
+    "set": "text",
+    "target": "field magnitude at (1.5, 2.0) m, on the perpendicular bisector of the line",
+    "answer": {
+      "value": 48.5,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 61.0,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "field point: (4.0, 0) on the axis becomes (1.5, 2.0) m, above the middle",
+      "the x components of the elements now cancel in pairs; only y survives"
+    ],
+    "unchanged_from_original": [
+      "9.0 nC/m from x = 0 to 3.0 m"
+    ],
+    "scene": [
+      "line charge 9.0 nC/m on the x axis from 0 to 3.0 m",
+      "field point 2.0 m above the line's midpoint"
+    ],
+    "evolution": [
+      "by symmetry the field points along +y",
+      "E = (2 k lambda/d) sin(alpha), with d = 2.0 m and sin(alpha) = 1.5/2.5",
+      "E = 48.5 N/C"
+    ]
+  },
+  {
+    "id": "fund:Question 22.59~v1",
+    "variant_of": "fund:Question 22.59",
+    "set": "text",
+    "target": "work to turn the dipole from 64 deg to 154 deg",
+    "answer": {
+      "value": 1.86e-23,
+      "unit": "J"
+    },
+    "original_answer": {
+      "value": 1.22e-23,
+      "unit": "J"
+    },
+    "changed_from_original": [
+      "rotation 180 deg becomes 90 deg; final angle 244 deg becomes 154 deg",
+      "the two end energies are no longer equal and opposite"
+    ],
+    "unchanged_from_original": [
+      "p = 3.02e-25 C m; E = 46.0 N/C; initial angle 64 deg",
+      "U = -pE cos(theta)"
+    ],
+    "scene": [
+      "p = 3.02e-25 C m in E = 46.0 N/C",
+      "turned from 64 deg to 154 deg"
+    ],
+    "evolution": [
+      "U(64 deg) = -6.09e-24 J",
+      "U(154 deg) = +1.25e-23 J",
+      "W = U_f - U_i = 1.86e-23 J"
+    ]
+  },
+  {
+    "id": "85~v1",
+    "variant_of": "85",
+    "set": "image",
+    "target": "q1/q2 with ring 2 of radius 2.00R",
+    "answer": {
+      "value": 0.25,
+      "unit": "none"
+    },
+    "original_answer": {
+      "value": 0.506,
+      "unit": "none"
+    },
+    "changed_from_original": [
+      "ring 2 radius: R becomes 2.00R",
+      "ring 2's field at P: z/(z^2 + (2R)^2)^(3/2) with z = 2R"
+    ],
+    "unchanged_from_original": [
+      "separation 3.00R; P between the rings, R from ring 1 and 2R from ring 2",
+      "the fields oppose for same-sign charges"
+    ],
+    "scene": [
+      "ring 1: radius R; ring 2: radius 2.00R; coaxial, 3.00R apart",
+      "P on the axis, R from ring 1"
+    ],
+    "evolution": [
+      "ring 1 at z = R: q1/(2^(3/2) R^2)",
+      "ring 2 at z = 2R with radius 2R: 2 q2/(8^(3/2) R^2)",
+      "q1/q2 = 0.0884/0.354 = 0.250"
+    ]
+  },
+  {
+    "id": "89~v1",
+    "variant_of": "89",
+    "set": "image",
+    "target": "net field at point C, d to the right of particle 2",
+    "answer": {
+      "value": -6.29,
+      "unit": "N/C (x component)"
+    },
+    "original_answer": {
+      "value": -1.8,
+      "unit": "N/C (x component)"
+    },
+    "changed_from_original": [
+      "field point: A (d left of q1) becomes C (d right of q2)",
+      "now q2 is the nearer charge, at 5.00 cm; q1 is 10.0 cm away"
+    ],
+    "unchanged_from_original": [
+      "q1 = +1.00 pC, q2 = -2.00 pC, 5.00 cm apart, q1 on the left"
+    ],
+    "scene": [
+      "q1 = +1.00 pC at x = 0; q2 = -2.00 pC at x = 5.00 cm",
+      "C at x = 10.0 cm (figure)"
+    ],
+    "evolution": [
+      "q1 at C: 0.899 N/C along +x (away from q1)",
+      "q2 at C: 7.19 N/C along -x (toward q2)",
+      "net (-6.29 N/C) i"
+    ]
+  },
+  {
+    "id": "91~v1",
+    "variant_of": "91",
+    "set": "image",
+    "target": "net field at the origin with the -4Q arc moved to the first quadrant",
+    "answer": {
+      "value": 3620000.0,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 1620000.0,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "middle arc: quadrant II becomes quadrant I",
+      "its field (toward it, magnitude one unit) now points along +45 deg",
+      "it no longer cancels the inner arc; the fields are perpendicular"
+    ],
+    "unchanged_from_original": [
+      "inner arc +Q (R) and outer arc +9Q (3R) in quadrant II",
+      "each arc contributes one unit 2 sqrt(2) kQ/(pi R^2) = 1.62e6 N/C"
+    ],
+    "scene": [
+      "+Q on radius R and +9Q on radius 3R, quadrant II",
+      "-4Q on radius 2R, quadrant I"
+    ],
+    "evolution": [
+      "quadrant II arcs: 2 units along -45 deg (away from them)",
+      "quadrant I arc (negative): 1 unit along +45 deg (toward it)",
+      "perpendicular: net sqrt(5) units = 3.62e6 N/C"
+    ]
+  },
+  {
+    "id": "92~v1",
+    "variant_of": "92",
+    "set": "image",
+    "target": "net field at P with a third charge +q at the origin",
+    "answer": {
+      "value": 2.27e-10,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 1.38e-10,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "third particle +q at the origin, 4.00 m below P",
+      "it adds 1.80e-10 N/C along +y, perpendicular to the original net field"
+    ],
+    "unchanged_from_original": [
+      "-q at x = -3.00 m and +q at x = +3.00 m; P at (0, 4.00) m",
+      "their net at P: 1.38e-10 N/C along -x"
+    ],
+    "scene": [
+      "-q at (-3.00, 0) m, +q at (3.00, 0) m, +q at (0, 0); q = 3.20e-19 C",
+      "P at (0, 4.00) m"
+    ],
+    "evolution": [
+      "the pair gives 1.38e-10 N/C along -x",
+      "the origin charge gives kq/(4.00 m)^2 = 1.80e-10 N/C along +y",
+      "net sqrt(1.38^2 + 1.80^2) e-10 = 2.27e-10 N/C"
+    ]
+  },
+  {
+    "id": "96~v1",
+    "variant_of": "96",
+    "set": "image",
+    "target": "net field at the centre after particles 2 and 3 swap corners",
+    "answer": {
+      "value": -305000.0,
+      "unit": "N/C (y component)"
+    },
+    "original_answer": {
+      "value": 102000.0,
+      "unit": "N/C (y component)"
+    },
+    "changed_from_original": [
+      "q2 (-20 nC) now at the bottom right, q3 (+20 nC) at the top right",
+      "the 20 nC charges' fields now point down (away from +20 above, toward -20 below)",
+      "the net field reverses and grows: along -y"
+    ],
+    "unchanged_from_original": [
+      "square of side 5.00 cm; q1 +10 nC top left, q4 -10 nC bottom left",
+      "each corner 3.54 cm from the centre"
+    ],
+    "scene": [
+      "q1 +10 nC (top left), q3 +20 nC (top right), q2 -20 nC (bottom right), q4 -10 nC (bottom left)"
+    ],
+    "evolution": [
+      "10 nC charges: 7.19e4 N/C each; 20 nC: 1.44e5 N/C each",
+      "x components still cancel",
+      "y components: q1 -5.08e4, q3 -1.02e5 (away from both), q2 -1.02e5, q4 -5.08e4 (toward both)",
+      "net (-3.05e5 N/C) j"
+    ]
+  },
+  {
+    "id": "99~v1",
+    "variant_of": "99",
+    "set": "image",
+    "target": "field at the centre from +q and -q quarter arcs in opposite quadrants",
+    "answer": {
+      "value": 33.6,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 23.8,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "each rod: a semicircle becomes a quarter circle (charge density doubles)",
+      "+q in quadrant II, -q in quadrant IV: diametrically opposite",
+      "both fields point along -45 deg and add"
+    ],
+    "unchanged_from_original": [
+      "R = 8.50 cm; q = 15.0 pC on each rod",
+      "a +q arc's field points away from it, a -q arc's toward it"
+    ],
+    "scene": [
+      "+15.0 pC on the quadrant II arc, -15.0 pC on the quadrant IV arc, radius 8.50 cm"
+    ],
+    "evolution": [
+      "quarter arc at its centre: 2 sqrt(2) k q/(pi R^2) = 16.8 N/C along its bisector",
+      "+q (quadrant II): field toward quadrant IV; -q (quadrant IV): field toward it, also quadrant IV",
+      "net 33.6 N/C along -45 deg"
+    ]
+  },
+  {
+    "id": "102~v1",
+    "variant_of": "102",
+    "set": "image",
+    "target": "percentage drop at P when the ring keeps the disk's total charge",
+    "answer": {
+      "value": 4.38,
+      "unit": "%"
+    },
+    "original_answer": {
+      "value": 28.0,
+      "unit": "%"
+    },
+    "changed_from_original": [
+      "the ring keeps the total charge: sigma rises by 4/3 (area falls to 3/4)",
+      "ring field = (4/3)(disk field - inner-disk field)"
+    ],
+    "unchanged_from_original": [
+      "P at 2.00R on the axis; ring inner radius R/2, outer R",
+      "disk axial field (sigma/2 eps0)[1 - z/sqrt(z^2 + R^2)]"
+    ],
+    "scene": [
+      "disk of radius R vs ring R/2 to R, same total charge",
+      "P on the axis at 2.00R"
+    ],
+    "evolution": [
+      "disk: 0.1056 (units of sigma/2 eps0)",
+      "inner disk: 0.0299; same-sigma ring 0.0757",
+      "scaled by 4/3: 0.1009",
+      "decrease 4.4%"
+    ]
+  },
+  {
+    "id": "107~v1",
+    "variant_of": "107",
+    "set": "image",
+    "target": "Q that zeroes the field halfway between the centre and particle 3",
+    "answer": {
+      "value": 0.216,
+      "unit": "uC"
+    },
+    "original_answer": {
+      "value": 1.0,
+      "unit": "uC"
+    },
+    "changed_from_original": [
+      "field point: the centre becomes the midpoint between the centre and particle 3",
+      "particles 1 and 2 are now farther away, at a steeper angle; particle 3 is closer"
+    ],
+    "unchanged_from_original": [
+      "equilateral triangle of edge a; +1.00 uC at the two base corners; Q at the apex",
+      "the answer does not depend on a"
+    ],
+    "scene": [
+      "+1.00 uC at the base corners, Q at the apex",
+      "field point on the symmetry axis, a/sqrt(3) above the base"
+    ],
+    "evolution": [
+      "base charges: their x components cancel; the y sum is 2.59 k(1 uC)/a^2 toward particle 3",
+      "particle 3, a/(2 sqrt(3)) away, must push back: Q > 0",
+      "12 kQ/a^2 = 2.59 k(1 uC)/a^2: Q = +0.216 uC"
+    ]
+  },
+  {
+    "id": "110~v1",
+    "variant_of": "110",
+    "set": "image",
+    "target": "net field at the origin with bead 2 moved to -45 deg and bead 1 at 90 deg",
+    "answer": {
+      "value": 83200.0,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": -90.0,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "bead 2: -90 deg becomes -45 deg (charge unchanged)",
+      "the target is a field magnitude, not bead 2's angle"
+    ],
+    "unchanged_from_original": [
+      "graphs b and c, read for the original positions",
+      "bead 1 positive, 5.0e4 N/C at the origin; bead 2 negative, 4.0e4 N/C"
+    ],
+    "scene": [
+      "ring R = 60.0 cm; graphs give E_xs = 5.0e4 N/C and E_ys = -9.0e4 N/C",
+      "bead 1 at 90 deg; bead 2 now at -45 deg"
+    ],
+    "evolution": [
+      "from the graphs: bead 1 is positive (5.0e4 N/C); bead 2 at -90 deg is negative (4.0e4 N/C)",
+      "bead 1 at 90 deg: (0, -5.0e4) N/C",
+      "bead 2 at -45 deg, field toward it: (2.83e4, -2.83e4) N/C",
+      "net (2.83e4, -7.83e4), magnitude 8.32e4 N/C"
+    ]
+  },
+  {
+    "id": "114~v1",
+    "variant_of": "114",
+    "set": "image",
+    "target": "E_point/E_arc for a quarter-circle arc",
+    "answer": {
+      "value": 1.11,
+      "unit": "none"
+    },
+    "original_answer": {
+      "value": 1.57,
+      "unit": "none"
+    },
+    "changed_from_original": [
+      "arc angle: pi becomes pi/2",
+      "E_arc = 2kQ sin(pi/4)/(R^2 pi/2)"
+    ],
+    "unchanged_from_original": [
+      "charge +Q, radius R; the collapsed charge is at distance R"
+    ],
+    "scene": [
+      "+Q on a quarter-circle arc of radius R, P at its centre",
+      "the same +Q as a point at R"
+    ],
+    "evolution": [
+      "E_arc = 2kQ sin(theta/2)/(theta R^2) = 0.900 kQ/R^2",
+      "E_point = kQ/R^2",
+      "factor 1/0.900 = 1.11"
+    ]
+  },
+  {
+    "id": "117~v1",
+    "variant_of": "117",
+    "set": "image",
+    "target": "arc angle with E_arc = 0.500 E_part, the particle at 2.00R",
+    "answer": {
+      "value": 319.0,
+      "unit": "deg"
+    },
+    "original_answer": {
+      "value": 217.0,
+      "unit": "deg"
+    },
+    "changed_from_original": [
+      "particle distance: R becomes 2.00R, so E_part falls to kQ/(4R^2)",
+      "condition: sin(theta/2)/theta = 0.0625"
+    ],
+    "unchanged_from_original": [
+      "arc of radius R carrying +Q; field at its centre 2kQ sin(theta/2)/(R^2 theta)",
+      "required ratio 0.500"
+    ],
+    "scene": [
+      "point charge +Q at 2.00R from P",
+      "arc of radius R, angle theta, charge +Q, centred on P"
+    ],
+    "evolution": [
+      "E_arc/E_part = 8 sin(theta/2)/theta = 0.500",
+      "sin(theta/2)/theta = 0.0625",
+      "solved numerically: theta = 5.57 rad = 319 deg"
+    ]
+  },
+  {
+    "id": "118~v1",
+    "variant_of": "118",
+    "set": "image",
+    "target": "net field at P with q2 = -e",
+    "answer": {
+      "value": 226.0,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 160.0,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "q2: +e becomes -e",
+      "at P the fields of q1 (away) and q2 (toward) both point from q1 to q2: they add, 160 N/C",
+      "that sum is perpendicular to q3's field"
+    ],
+    "unchanged_from_original": [
+      "q3 = +2e at the origin; q1 at (0, a), q2 at (a, 0); a = 6.00 um",
+      "P at (a/2, a/2); q3 gives 160 N/C along the diagonal"
+    ],
+    "scene": [
+      "q3 = +2e at (0, 0); q1 = +e at (0, a); q2 = -e at (a, 0); a = 6.00 um",
+      "P at (a/2, a/2)"
+    ],
+    "evolution": [
+      "q1 and q2: 80 N/C each, both along (1, -1)/sqrt2: 160 N/C",
+      "q3: 160 N/C along (1, 1)/sqrt2",
+      "perpendicular: net 160 sqrt2 = 226 N/C"
+    ]
+  },
+  {
+    "id": "122~v1",
+    "variant_of": "122",
+    "set": "image",
+    "target": "direction of the far field of a +y dipole at 45 deg above +x",
+    "answer": {
+      "value": 18.4,
+      "unit": "deg"
+    },
+    "original_answer": {
+      "value": -90.0,
+      "unit": "deg"
+    },
+    "changed_from_original": [
+      "P moves off the bisector to 45 deg above +x",
+      "the field now has a radial part 2kp cos(45)/r^3 as well as the transverse part kp sin(45)/r^3"
+    ],
+    "unchanged_from_original": [
+      "dipole: +q above, -q below; p along +y",
+      "r >> d"
+    ],
+    "scene": [
+      "dipole moment along +y at the origin",
+      "P at distance r along 45 deg"
+    ],
+    "evolution": [
+      "polar angle from the dipole axis: 45 deg",
+      "E_r = 2kp cos45/r^3, E_theta = kp sin45/r^3",
+      "E = (kp/r^3)(3 sin45 cos45, 3 sin^2 45 - 1) = (1.5, 0.5) kp/r^3",
+      "direction atan(0.5/1.5) = 18.4 deg"
+    ]
+  },
+  {
+    "id": "fund:Question 23.45~v1",
+    "variant_of": "fund:Question 23.45",
+    "set": "text",
+    "target": "field magnitude at 20.0 cm, outside both shells, outer shell negative",
+    "answer": {
+      "value": 4490.0,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 25000.0,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "outer shell charge: +2.00e-8 C becomes -6.00e-8 C",
+      "field point: 12.0 cm (between the shells) becomes 20.0 cm (outside both)",
+      "the Gaussian sphere now encloses both shells: net -2.00e-8 C, field points inward"
+    ],
+    "unchanged_from_original": [
+      "shell radii 10.0 cm and 15.0 cm",
+      "inner shell +4.00e-8 C"
+    ],
+    "scene": [
+      "concentric shells: 10.0 cm (+4.00e-8 C) and 15.0 cm (-6.00e-8 C)",
+      "field point r = 20.0 cm"
+    ],
+    "evolution": [
+      "Gaussian sphere at 20.0 cm encloses -2.00e-8 C",
+      "E = k(2.00e-8 C)/(0.200 m)^2 = 4.50e3 N/C, radially inward"
+    ]
+  },
+  {
+    "id": "fund:Question 23.21~v1",
+    "variant_of": "fund:Question 23.21",
+    "set": "text",
+    "target": "charge on the conductor's outer surface with a -3.0 uC cavity charge",
+    "answer": {
+      "value": 7e-06,
+      "unit": "C"
+    },
+    "original_answer": {
+      "value": -3e-06,
+      "unit": "C"
+    },
+    "changed_from_original": [
+      "cavity charge: +3.0 uC becomes -3.0 uC",
+      "the cavity wall carries +3.0 uC",
+      "asked: the outer surface, not the wall"
+    ],
+    "unchanged_from_original": [
+      "conductor net charge +10 uC",
+      "zero field in the conductor's material"
+    ],
+    "scene": [
+      "isolated conductor, net +10 uC",
+      "cavity with a -3.0 uC particle"
+    ],
+    "evolution": [
+      "Gaussian surface in the metal around the cavity encloses zero: wall = +3.0 uC",
+      "outer surface = net - wall = 10 - 3.0 = +7.0 uC"
+    ]
+  },
+  {
+    "id": "fund:Question 23.13~v1",
+    "variant_of": "fund:Question 23.13",
+    "set": "text",
+    "target": "charge in the cube when the field reverses between 300 m and 200 m",
+    "answer": {
+      "value": -14.2,
+      "unit": "uC"
+    },
+    "original_answer": {
+      "value": 3.54,
+      "unit": "uC"
+    },
+    "changed_from_original": [
+      "field at 200 m: down becomes up",
+      "bottom-face flux: +1.0e6 becomes -1.0e6 N m^2/C (field now enters through it)",
+      "both faces have inward flux: the cube holds negative charge"
+    ],
+    "unchanged_from_original": [
+      "magnitudes 60.0 N/C at 300 m and 100 N/C at 200 m",
+      "cube edge 100 m; side faces carry no flux"
+    ],
+    "scene": [
+      "vertical field: 60.0 N/C down at 300 m; 100 N/C up at 200 m",
+      "cube of edge 100 m between 200 m and 300 m"
+    ],
+    "evolution": [
+      "top face: -6.0e5 N m^2/C",
+      "bottom face (outward normal down, field up): -1.0e6 N m^2/C",
+      "net -1.6e6 N m^2/C; q = eps0 x flux = -14.2 uC"
+    ]
+  },
+  {
+    "id": "fund:Question 23.31~v1",
+    "variant_of": "fund:Question 23.31",
+    "set": "text",
+    "target": "field magnitude at 8.0 cm, outside both cylinders",
+    "answer": {
+      "value": 449000.0,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 2300000.0,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "field point: 4.0 cm (between) becomes 8.0 cm (outside both)",
+      "enclosed line charge: +5.0 becomes -2.0 uC/m; the field points inward"
+    ],
+    "unchanged_from_original": [
+      "radii 3.0 and 6.0 cm; +5.0 uC/m inner, -7.0 uC/m outer"
+    ],
+    "scene": [
+      "coaxial cylinders: 3.0 cm (+5.0 uC/m), 6.0 cm (-7.0 uC/m)",
+      "field point r = 8.0 cm"
+    ],
+    "evolution": [
+      "Gaussian cylinder at 8.0 cm encloses -2.0 uC/m",
+      "E = 2k(2.0e-6)/0.080 = 4.5e5 N/C, radially inward"
+    ]
+  },
+  {
+    "id": "fund:Question 23.27~v1",
+    "variant_of": "fund:Question 23.27",
+    "set": "text",
+    "target": "sigma on the outer shell with an inner +1.2 nC/m shell present",
+    "answer": {
+      "value": 2.55e-08,
+      "unit": "C/m^2"
+    },
+    "original_answer": {
+      "value": 3.8e-08,
+      "unit": "C/m^2"
+    },
+    "changed_from_original": [
+      "an inner shell (0.75 cm, +1.2 nC/m) between the wire and the outer shell",
+      "the outer shell must cancel only -3.6 + 1.2 = -2.4 nC/m"
+    ],
+    "unchanged_from_original": [
+      "wire -3.6 nC/m; outer shell radius 1.5 cm",
+      "zero external field means zero net enclosed charge"
+    ],
+    "scene": [
+      "wire -3.6 nC/m; shell at 0.75 cm, +1.2 nC/m; outer shell at 1.5 cm, sigma unknown"
+    ],
+    "evolution": [
+      "net inside the outer shell: -2.4 nC/m",
+      "sigma (2 pi 0.015 m) = 2.4 nC/m",
+      "sigma = 2.55e-8 C/m^2"
+    ]
+  },
+  {
+    "id": "fund:Question 21.71~v1",
+    "variant_of": "fund:Question 21.71",
+    "set": "text",
+    "target": "electron's acceleration at r = 3.00R, outside the shell",
+    "answer": {
+      "value": 1520000000.0,
+      "unit": "m/s^2"
+    },
+    "original_answer": {
+      "value": 0.0,
+      "unit": "m/s^2"
+    },
+    "changed_from_original": [
+      "field point: 0.500R (inside) becomes 3.00R (outside)",
+      "outside, the shell acts as a point charge 4 pi R^2 sigma at the centre"
+    ],
+    "unchanged_from_original": [
+      "shell radius R; sigma = -6.90e-13 C/m^2",
+      "electron charge and mass"
+    ],
+    "scene": [
+      "negatively charged shell, sigma = 6.90e-13 C/m^2, radius R",
+      "electron at r = 3.00R"
+    ],
+    "evolution": [
+      "E = sigma R^2/(eps0 r^2) = sigma/(9 eps0) = 8.66e-3 N/C; R cancels",
+      "a = eE/m = 1.52e9 m/s^2, directed away from the shell (repulsion)"
+    ],
+    "notes": "Not r = 2.00R, the textbook's own follow-up part."
+  },
+  {
+    "id": "83~v1",
+    "variant_of": "83",
+    "set": "image",
+    "target": "sigma when a parallel -sigma sheet stands beyond the ball",
+    "answer": {
+      "value": 2.5,
+      "unit": "nC/m^2"
+    },
+    "original_answer": {
+      "value": 5.0,
+      "unit": "nC/m^2"
+    },
+    "changed_from_original": [
+      "a second sheet, -sigma, on the far side of the ball",
+      "between the sheets the two fields add: E = sigma/eps0, twice a single sheet's"
+    ],
+    "unchanged_from_original": [
+      "ball 1.0 mg, +2.0e-8 C; thread at 30 deg to the first sheet",
+      "equilibrium: tan 30 deg = qE/mg"
+    ],
+    "scene": [
+      "sheet +sigma (thread attached) and parallel sheet -sigma beyond the ball",
+      "ball 1.0 mg, 2.0e-8 C, thread at 30 deg"
+    ],
+    "evolution": [
+      "qE = mg tan 30 deg = 5.66e-6 N",
+      "E = sigma/eps0 between the sheets",
+      "sigma = eps0 mg tan 30/q = 2.5 nC/m^2"
+    ]
+  },
+  {
+    "id": "84~v1",
+    "variant_of": "84",
+    "set": "image",
+    "target": "net flux through the cube with E = 2.00 x^2 i + 3.00 y j",
+    "answer": {
+      "value": 15.9,
+      "unit": "N m^2/C"
+    },
+    "original_answer": {
+      "value": 8.23,
+      "unit": "N m^2/C"
+    },
+    "changed_from_original": [
+      "field gains 2.00 x^2 i",
+      "face x = 1.40 m now carries 2.00(1.96)(1.96) = 7.68 N m^2/C"
+    ],
+    "unchanged_from_original": [
+      "cube edge 1.40 m, corner at the origin, along +x, +y, +z (figure)",
+      "y faces: 8.23 N m^2/C"
+    ],
+    "scene": [
+      "cube from the origin to (1.40, 1.40, 1.40) m",
+      "E = 2.00 x^2 i + 3.00 y j N/C"
+    ],
+    "evolution": [
+      "faces x = 0 and y = 0: E normal component 0",
+      "y = 1.40 m: 4.20 x 1.96 = 8.23",
+      "x = 1.40 m: 3.92 x 1.96 = 7.68",
+      "net 15.9 N m^2/C"
+    ]
+  },
+  {
+    "id": "88~v1",
+    "variant_of": "88",
+    "set": "image",
+    "target": "field at the centre of a slab whose halves carry +rho and -rho",
+    "answer": {
+      "value": 3.08e-06,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 0.0,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "right half: +rho becomes -rho",
+      "the mirror symmetry that made E(0) = 0 is gone",
+      "net charge is zero, so E = 0 outside the slab"
+    ],
+    "unchanged_from_original": [
+      "thickness 9.40 mm; |rho| = 5.80 fC/m^3"
+    ],
+    "scene": [
+      "slab from -4.70 mm to +4.70 mm; rho = +5.80 fC/m^3 for x < 0, -5.80 fC/m^3 for x > 0"
+    ],
+    "evolution": [
+      "outside, E = 0 (zero net charge, by symmetry of the sheets)",
+      "integrating from the left face: E(0) = rho (d/2)/eps0",
+      "E(0) = 5.80e-15 x 4.70e-3/8.854e-12 = 3.08e-6 N/C, along +x"
+    ]
+  },
+  {
+    "id": "93~v1",
+    "variant_of": "93",
+    "set": "image",
+    "target": "charge in the cube with E_x = -3.00x",
+    "answer": {
+      "value": -1.91,
+      "unit": "nC"
+    },
+    "original_answer": {
+      "value": -1.7,
+      "unit": "nC"
+    },
+    "changed_from_original": [
+      "E_x: -3.00 becomes -3.00x",
+      "x faces: flux -3(5)(4) + 3(3)(4) = -24 N m^2/C instead of 0"
+    ],
+    "unchanged_from_original": [
+      "cube edge 2.00 m, spanning x = 3 to 5 m and y = 2 to 4 m (figure)",
+      "y faces: -192 N m^2/C",
+      "z faces still cancel"
+    ],
+    "scene": [
+      "cube: x from 3.00 to 5.00 m, y from 2.00 to 4.00 m (figure)",
+      "E = -3.00x i - 4.00y^2 j + 3.00 k N/C"
+    ],
+    "evolution": [
+      "y faces: -256 + 64 = -192",
+      "x faces: -60 + 36 = -24",
+      "net -216 N m^2/C",
+      "q = eps0 x flux = -1.91 nC"
+    ]
+  },
+  {
+    "id": "94~v1",
+    "variant_of": "94",
+    "set": "image",
+    "target": "A for a uniform field in the shell, with a -15.0 fC shell around the ball",
+    "answer": {
+      "value": 1.19e-11,
+      "unit": "C/m^2"
+    },
+    "original_answer": {
+      "value": 1.79e-11,
+      "unit": "C/m^2"
+    },
+    "changed_from_original": [
+      "a thin -15.0 fC shell at 1.00 cm",
+      "charge enclosed inside a: 45.0 becomes 30.0 fC"
+    ],
+    "unchanged_from_original": [
+      "thick shell a = 2.00 cm, b = 2.40 cm, rho = A/r",
+      "uniformity condition: q_inside = 2 pi A a^2"
+    ],
+    "scene": [
+      "+45.0 fC at the centre; -15.0 fC shell at 1.00 cm; thick shell 2.00-2.40 cm with rho = A/r"
+    ],
+    "evolution": [
+      "enclosed at r in the thick shell: 30.0 fC + 2 pi A (r^2 - a^2)",
+      "E independent of r requires 30.0 fC = 2 pi A a^2",
+      "A = 1.19e-11 C/m^2"
+    ]
+  },
+  {
+    "id": "95~v1",
+    "variant_of": "95",
+    "set": "image",
+    "target": "flux through a square of side d from a proton d/2 above one corner",
+    "answer": {
+      "value": 1.34,
+      "unit": "nN m^2/C (1e-9 N m^2/C)"
+    },
+    "original_answer": {
+      "value": 3.01,
+      "unit": "nN m^2/C (1e-9 N m^2/C)"
+    },
+    "changed_from_original": [
+      "proton above a corner instead of the centre",
+      "the cube-face symmetry argument no longer applies; the solid angle must be computed"
+    ],
+    "unchanged_from_original": [
+      "square of side d; proton at height d/2; charge e"
+    ],
+    "scene": [
+      "square of side d",
+      "proton at height d/2 above one corner"
+    ],
+    "evolution": [
+      "flux = e Omega/(4 pi eps0), Omega = solid angle of the square seen from the proton",
+      "rectangle a x b from height h above a corner: Omega = atan(ab/(h sqrt(a^2 + b^2 + h^2))) = atan(4/3) = 0.927 sr",
+      "flux = 1.34e-9 N m^2/C"
+    ]
+  },
+  {
+    "id": "97~v1",
+    "variant_of": "97",
+    "set": "image",
+    "target": "field magnitude between the rod and the shell, at 3.00 R1",
+    "answer": {
+      "value": 1.42,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 0.214,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "field point: 2.00 R2 (outside both) becomes 3.00 R1 (between them)",
+      "only the rod's charge is enclosed; the field points outward"
+    ],
+    "unchanged_from_original": [
+      "rod R1 = 1.30 mm, Q1 = +3.40e-12 C; shell R2 = 13.0 mm, Q2 = -6.80e-12 C; L = 11.00 m"
+    ],
+    "scene": [
+      "rod (1.30 mm, +3.40e-12 C) inside a shell (13.0 mm, -6.80e-12 C), both 11.00 m long",
+      "field point r = 3.90 mm"
+    ],
+    "evolution": [
+      "Gaussian cylinder at 3.90 mm encloses only the rod: lambda = 3.09e-13 C/m",
+      "E = 2k lambda/r = 1.43 N/C, radially outward"
+    ],
+    "notes": "Not 5.00 R1, the textbook's own follow-up part."
+  },
+  {
+    "id": "100~v1",
+    "variant_of": "100",
+    "set": "image",
+    "target": "E_x between sheets 2 and 3 after sheet 2's charge is reversed",
+    "answer": {
+      "value": 200000.0,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": -1.5,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "sigma2 reversed: +4.0e5 eps0 becomes -4.0e5 eps0 (in N/C x eps0)",
+      "the field must be rebuilt from the three sheets, not read off the graph"
+    ],
+    "unchanged_from_original": [
+      "sheets 1 and 3: sigma1/eps0 = +2.0e5, sigma3/eps0 = -6.0e5 N/C (from the graph's jumps)"
+    ],
+    "scene": [
+      "graph: E_x = 0, 2.0e5, 6.0e5, 0 N/C across the four regions",
+      "sheet 2's charge then reversed"
+    ],
+    "evolution": [
+      "jumps give sigma/eps0 = +2.0, +4.0, -6.0 (x 1e5 N/C)",
+      "between 2 and 3: E = (s1 + s2 - s3)/2 with s2 = -4.0",
+      "E = (2.0 - 4.0 + 6.0)/2 = 2.0e5 N/C"
+    ]
+  },
+  {
+    "id": "103~v1",
+    "variant_of": "103",
+    "set": "image",
+    "target": "flux with the field at 35 deg to the surface's plane",
+    "answer": {
+      "value": -0.0106,
+      "unit": "N m^2/C"
+    },
+    "original_answer": {
+      "value": -0.015,
+      "unit": "N m^2/C"
+    },
+    "changed_from_original": [
+      "angle with the normal: 35 deg becomes 55 deg",
+      "flux EA cos(180 - 55 deg)"
+    ],
+    "unchanged_from_original": [
+      "square 3.2 mm on a side; E = 1800 N/C; field enters the surface; outward normal up"
+    ],
+    "scene": [
+      "square of 3.2 mm, outward normal up",
+      "E = 1800 N/C pointing down, 35 deg from the plane"
+    ],
+    "evolution": [
+      "angle to the outward normal: 180 - 55 = 125 deg",
+      "A = 1.02e-5 m^2",
+      "flux = 1800 x 1.02e-5 x cos 125 deg = -0.0106 N m^2/C"
+    ]
+  },
+  {
+    "id": "111~v1",
+    "variant_of": "111",
+    "set": "image",
+    "target": "flux through the right face with E = 6.00 i + 2.50 j",
+    "answer": {
+      "value": 4.9,
+      "unit": "N m^2/C"
+    },
+    "original_answer": {
+      "value": 0.0,
+      "unit": "N m^2/C"
+    },
+    "changed_from_original": [
+      "field gains 2.50 j",
+      "the right face (normal +y) now has a normal field component"
+    ],
+    "unchanged_from_original": [
+      "cube edge 1.40 m; right face has outward normal +y (figure)",
+      "the i component is still parallel to it"
+    ],
+    "scene": [
+      "cube of edge 1.40 m aligned with the axes",
+      "right face: outward normal +y",
+      "E = 6.00 i + 2.50 j N/C"
+    ],
+    "evolution": [
+      "only E_y crosses the right face",
+      "flux = 2.50 x 1.96 = 4.90 N m^2/C"
+    ]
+  },
+  {
+    "id": "112~v1",
+    "variant_of": "112",
+    "set": "image",
+    "target": "field magnitude at r = 3.00a with the shell carrying +q1",
+    "answer": {
+      "value": 0.025,
+      "unit": "N/C"
+    },
+    "original_answer": {
+      "value": 0.0,
+      "unit": "N/C"
+    },
+    "changed_from_original": [
+      "shell charge: -q1 becomes +q1",
+      "field point: the centre becomes r = 3.00a = 6.00 cm, outside the shell"
+    ],
+    "unchanged_from_original": [
+      "sphere a = 2.00 cm, +5.00 fC; shell b = 4.00 cm, c = 4.80 cm"
+    ],
+    "scene": [
+      "sphere 2.00 cm, +5.00 fC; conducting shell 4.00-4.80 cm, +5.00 fC",
+      "field point 6.00 cm"
+    ],
+    "evolution": [
+      "Gaussian sphere at 6.00 cm encloses +10.0 fC",
+      "E = k(10.0e-15)/(0.0600)^2 = 2.50e-2 N/C, outward"
+    ]
+  },
+  {
+    "id": "fund:3.01~v1",
+    "variant_of": "fund:3.01",
+    "set": "text",
+    "target": "greatest distance from camp with move c due north",
+    "answer": {
+      "value": 4.23,
+      "unit": "km"
+    },
+    "original_answer": {
+      "value": 4.8,
+      "unit": "km"
+    },
+    "changed_from_original": [
+      "move c: 1.0 km due west becomes 1.0 km due north",
+      "c and -c no longer change the east component; they add or remove 1.0 km north"
+    ],
+    "unchanged_from_original": [
+      "a: 2.0 km east; b: 2.0 km at 30 deg north of east; -b allowed",
+      "each move used once; order free"
+    ],
+    "scene": [
+      "a = (2.0, 0) km; b = (1.73, 1.00) km or -b; c = (0, 1.0) km or -c"
+    ],
+    "evolution": [
+      "candidates: a + b + c = (3.73, 2.00); a + b - c = (3.73, 0); with -b the east total drops to 0.27",
+      "best is a + b + c: sqrt(3.73^2 + 2.00^2) = 4.23 km"
+    ]
+  },
+  {
+    "id": "fund:4.06~v1",
+    "variant_of": "fund:4.06",
+    "set": "text",
+    "target": "centripetal acceleration for a quarter turn in 24.0 s",
+    "answer": {
+      "value": 41.9,
+      "unit": "m/s^2"
+    },
+    "original_answer": {
+      "value": 83.8,
+      "unit": "m/s^2"
+    },
+    "changed_from_original": [
+      "exit velocity: reversed becomes rotated 90 deg counterclockwise",
+      "the turn is a quarter circle, so the period is 4 x 24.0 = 96 s (was 48 s)"
+    ],
+    "unchanged_from_original": [
+      "speed 640 m/s, constant",
+      "entry velocity (400, 500) m/s; 24.0 s in the turn"
+    ],
+    "scene": [
+      "horizontal circle at constant speed",
+      "v_i = (400, 500) m/s; v_f = (-500, 400) m/s after 24.0 s, turning left"
+    ],
+    "evolution": [
+      "v_f is v_i rotated by +90 deg: a quarter circle",
+      "period 96 s",
+      "a = 2 pi v/T = 2 pi (640)/96 = 41.9 m/s^2"
+    ]
+  },
+  {
+    "id": "class:Problem 2.6~v1",
+    "variant_of": "class:Problem 2.6",
+    "set": "text",
+    "target": "horizontal release distance when the plane is diving at 10 deg",
+    "answer": {
+      "value": 176.0,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 210.0,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "release velocity tilted 10 deg below horizontal: 43.8 m/s forward, 7.72 m/s down",
+      "fall time shortens from 4.04 s to 3.33 s"
+    ],
+    "unchanged_from_original": [
+      "160 km/h; 80 m above flat ground; land 30 m short of the cattle"
+    ],
+    "scene": [
+      "bale leaves at 44.4 m/s, 10 deg below horizontal, 80 m up",
+      "landing 30 m before the cattle"
+    ],
+    "evolution": [
+      "80 = 7.72 t + 4.9 t^2 gives t = 3.33 s",
+      "horizontal travel 43.8 x 3.33 = 146 m",
+      "release 146 + 30 = 176 m before the cattle"
+    ]
+  },
+  {
+    "id": "class:2.6 B.~v1",
+    "variant_of": "class:2.6 B.",
+    "set": "text",
+    "target": "largest release-time error with a 30 km/h headwind",
+    "answer": {
+      "value": 0.831,
+      "unit": "s"
+    },
+    "original_answer": {
+      "value": 0.68,
+      "unit": "s"
+    },
+    "changed_from_original": [
+      "ground speed: 160 km/h becomes 130 km/h (36.1 m/s)",
+      "a late release now shifts the landing point by 36.1 m per second"
+    ],
+    "unchanged_from_original": [
+      "80 m drop; planned landing 30 m short of the cattle"
+    ],
+    "scene": [
+      "airspeed 160 km/h into a 30 km/h headwind; 80 m up",
+      "planned landing 30 m before the cattle"
+    ],
+    "evolution": [
+      "the release point moves at the ground speed, 36.1 m/s",
+      "dt < 30/36.1 = 0.83 s"
+    ]
+  },
+  {
+    "id": "class:Problem 2.4~v1",
+    "variant_of": "class:Problem 2.4",
+    "set": "text",
+    "target": "launch speed when juggling five balls",
+    "answer": {
+      "value": 17.6,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 13.2,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "balls: four becomes five",
+      "while one ball flies, four others are handled: flight time 3.6 s"
+    ],
+    "unchanged_from_original": [
+      "0.9 s handling time per ball",
+      "vertical throws, caught at the throwing height"
+    ],
+    "scene": [
+      "five balls; 0.9 s handling per ball; vertical throws"
+    ],
+    "evolution": [
+      "flight time (5 - 1) x 0.9 = 3.6 s",
+      "v = g x 1.8 s = 17.6 m/s"
+    ]
+  },
+  {
+    "id": "class:Problem 2.30~v1",
+    "variant_of": "class:Problem 2.30",
+    "set": "text",
+    "target": "building height when the balloon is thrown down at 5.0 m/s",
+    "answer": {
+      "value": 87.9,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 71.0,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "initial velocity: 0 becomes 5.0 m/s downward",
+      "h = 5.0 t + 4.9 t^2 during the fall"
+    ],
+    "unchanged_from_original": [
+      "splash heard 4.021 s after release; sound at 331 m/s"
+    ],
+    "scene": [
+      "balloon thrown down at 5.0 m/s from the roof",
+      "splash heard after 4.021 s; sound 331 m/s"
+    ],
+    "evolution": [
+      "t_fall + (5.0 t_fall + 4.9 t_fall^2)/331 = 4.021 s",
+      "t_fall = 3.76 s",
+      "h = 87.9 m"
+    ]
+  },
+  {
+    "id": "class:2.54 B.~v1",
+    "variant_of": "class:2.54 B.",
+    "set": "text",
+    "target": "maximum height with linear drag, launched at 60 deg",
+    "answer": {
+      "value": 515.0,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 680.0,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "launch: straight up becomes 60 deg above horizontal",
+      "with linear drag the vertical motion decouples: only v0y = 103.9 m/s matters for the height"
+    ],
+    "unchanged_from_original": [
+      "linear drag -kmv, k = 0.01 1/s; gravity 9.8 m/s^2; speed 120 m/s"
+    ],
+    "scene": [
+      "0.5 kg potato fired at 120 m/s, 60 deg above horizontal",
+      "drag -kmv with k = 0.01 1/s"
+    ],
+    "evolution": [
+      "the drag is linear, so x and y equations are independent",
+      "h = v0y/k - (g/k^2) ln(1 + k v0y/g) with v0y = 103.9 m/s",
+      "h = 515 m"
+    ]
+  },
+  {
+    "id": "class:Problem 10.18~v1",
+    "variant_of": "class:Problem 10.18",
+    "set": "text",
+    "target": "Coriolis miss distance for a shell fired due north at 50 deg S",
+    "answer": {
+      "value": 417.0,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 260.0,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "heading: south becomes north",
+      "the horizontal-velocity term now deflects west, and the vertical-velocity term adds to it instead of opposing it",
+      "the miss is about 417 m west (was about 260-272 m east)"
+    ],
+    "unchanged_from_original": [
+      "latitude 50 deg S; 800 m/s at 37 deg elevation; air resistance ignored"
+    ],
+    "scene": [
+      "shell fired due north from 50 deg S",
+      "800 m/s at 37 deg; Coriolis included"
+    ],
+    "evolution": [
+      "flight time 98 s",
+      "a_east = -2(omega cos(lat) v_up - omega sin(lat) v_north), sin(lat) < 0",
+      "both terms point west for a northward shot",
+      "miss about 417 m west"
+    ],
+    "notes": "Computed with the same first-order Coriolis integration that gives 272 m for the original (key 260 m, within tolerance)."
+  },
+  {
+    "id": "class:Problem 10.22~v1",
+    "variant_of": "class:Problem 10.22",
+    "set": "text",
+    "target": "Coriolis displacement of a ball thrown up at 23 m/s and caught at the launch height",
+    "answer": {
+      "value": 9.15,
+      "unit": "mm"
+    },
+    "original_answer": {
+      "value": 2.26,
+      "unit": "mm"
+    },
+    "changed_from_original": [
+      "motion: dropped from rest becomes thrown up and falling back",
+      "on the way up the deflection is west, and it is not undone on the way down",
+      "net displacement: 4 omega cos(lat) v0^3/(3 g^2) to the west"
+    ],
+    "unchanged_from_original": [
+      "latitude 42 deg N",
+      "first-order Coriolis effect, no air resistance"
+    ],
+    "scene": [
+      "ball thrown vertically up at 23 m/s at 42 deg N",
+      "it lands at the launch height"
+    ],
+    "evolution": [
+      "flight time 2 v0/g = 4.69 s",
+      "westward drift accumulates on both legs",
+      "d = 4 omega cos42 (23)^3/(3 g^2) = 9.15 mm west"
+    ]
+  },
+  {
+    "id": "fund:Question 23.41~v1",
+    "variant_of": "fund:Question 23.41",
+    "set": "text",
+    "target": "launch distance for an electron stopped by a charged nonconducting sheet",
+    "answer": {
+      "value": 0.884,
+      "unit": "mm"
+    },
+    "original_answer": {
+      "value": 0.44,
+      "unit": "mm"
+    },
+    "changed_from_original": [
+      "conducting plate becomes a nonconducting sheet",
+      "field: sigma/eps0 becomes sigma/(2 eps0) = 1.13e5 N/C",
+      "the same kinetic energy needs twice the distance"
+    ],
+    "unchanged_from_original": [
+      "sigma = -2.0e-6 C/m^2; K = 1.60e-17 J; the electron just stops at the surface"
+    ],
+    "scene": [
+      "large nonconducting sheet, sigma = -2.0e-6 C/m^2",
+      "electron with K = 1.60e-17 J heading straight at it"
+    ],
+    "evolution": [
+      "E = sigma/(2 eps0) = 1.13e5 N/C, uniform",
+      "force eE = 1.81e-14 N against the motion",
+      "d = K/(eE) = 0.885 mm"
+    ]
+  },
+  {
+    "id": "fund:Question 22.55~v1",
+    "variant_of": "fund:Question 22.55",
+    "set": "text",
+    "target": "impact speed of an electron released midway between the plates",
+    "answer": {
+      "value": 1890000.0,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 2700000.0,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "start: the negative plate becomes the midpoint",
+      "travel distance 2.0 cm becomes 1.0 cm"
+    ],
+    "unchanged_from_original": [
+      "the field (acceleration 1.78e14 m/s^2) found from the first electron's 2.0 cm in 1.5e-8 s"
+    ],
+    "scene": [
+      "plates 2.0 cm apart; first electron crosses in 1.5e-8 s from rest",
+      "second electron starts from rest at 1.0 cm"
+    ],
+    "evolution": [
+      "a = 2d/t^2 = 1.78e14 m/s^2",
+      "v^2 = 2 a (0.010 m)",
+      "v = 1.89e6 m/s"
+    ]
+  },
+  {
+    "id": "115~v1",
+    "variant_of": "115",
+    "set": "image",
+    "target": "meeting point of an electron and an alpha particle released from opposite plates",
+    "answer": {
+      "value": 13.7,
+      "unit": "um"
+    },
+    "original_answer": {
+      "value": 27.0,
+      "unit": "um"
+    },
+    "changed_from_original": [
+      "proton becomes an alpha particle: twice the charge, about four times the mass",
+      "its acceleration is 2eE/m_alpha, half a proton's"
+    ],
+    "unchanged_from_original": [
+      "plates 5.0 cm apart; uniform field; both released from rest at the same moment"
+    ],
+    "scene": [
+      "plates 5.0 cm apart",
+      "electron from the negative plate, alpha (+2e, 6.64e-27 kg) from the positive plate"
+    ],
+    "evolution": [
+      "distances covered are in the ratio of accelerations: 2/m_alpha : 1/m_e",
+      "alpha's share: 2 m_e/(2 m_e + m_alpha) = 2.74e-4",
+      "13.7 um from the positive plate"
+    ]
+  },
+  {
+    "id": "133~v1",
+    "variant_of": "133",
+    "set": "image",
+    "target": "ground speed when the ground track is due north",
+    "answer": {
+      "value": 275.0,
+      "unit": "km/h"
+    },
+    "original_answer": {
+      "value": 228.0,
+      "unit": "km/h"
+    },
+    "changed_from_original": [
+      "ground track: due east becomes due north",
+      "now the wind's east part (22.2 km/h) must be cancelled; its north part (61.1 km/h) adds"
+    ],
+    "unchanged_from_original": [
+      "airspeed 215 km/h; wind 65.0 km/h at 20.0 deg east of north",
+      "v_PG = v_PW + v_WG"
+    ],
+    "scene": [
+      "airspeed 215 km/h, heading west of north",
+      "wind 65.0 km/h at 20.0 deg east of north",
+      "ground velocity due north"
+    ],
+    "evolution": [
+      "east parts cancel: 215 sin(theta) = 65.0 sin 20 deg, theta = 5.93 deg west of north",
+      "north: 215 cos 5.93 deg + 65.0 cos 20 deg = 275 km/h"
+    ]
+  },
+  {
+    "id": "140~v1",
+    "variant_of": "140",
+    "set": "image",
+    "target": "launch speed from the flight distance, time and a 10.0 m drop",
+    "answer": {
+      "value": 11.5,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 10.4,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "the launch angle is no longer given",
+      "the landing point is given as 10.0 m below the launch",
+      "the vertical launch speed comes from the drop, not from the angle"
+    ],
+    "unchanged_from_original": [
+      "D = 20.0 m; flight time 2.50 s; no air resistance"
+    ],
+    "scene": [
+      "launch from the origin; landing 20.0 m away horizontally, 10.0 m lower, after 2.50 s"
+    ],
+    "evolution": [
+      "vx = 20.0/2.50 = 8.00 m/s",
+      "-10.0 = vy (2.50) - 4.9 (2.50)^2, vy = 8.25 m/s",
+      "v0 = sqrt(8.00^2 + 8.25^2) = 11.5 m/s"
+    ]
+  },
+  {
+    "id": "149~v1",
+    "variant_of": "149",
+    "set": "image",
+    "target": "line-of-sight angle when the capsule is ejected backward at 20.0 m/s",
+    "answer": {
+      "value": 35.3,
+      "unit": "deg"
+    },
+    "original_answer": {
+      "value": 48.0,
+      "unit": "deg"
+    },
+    "changed_from_original": [
+      "capsule's horizontal speed relative to the ground: 55.0 becomes 35.0 m/s",
+      "horizontal travel during the fall: 556 m becomes 354 m"
+    ],
+    "unchanged_from_original": [
+      "plane at 55.0 m/s, 500 m up",
+      "fall time 10.1 s",
+      "phi measured from the vertical (figure)"
+    ],
+    "scene": [
+      "plane at 55.0 m/s, 500 m up",
+      "capsule ejected backward at 20.0 m/s relative to the plane"
+    ],
+    "evolution": [
+      "capsule ground speed 35.0 m/s",
+      "fall time sqrt(2h/g) = 10.1 s, travel 354 m",
+      "tan(phi) = 354/500, phi = 35.3 deg"
+    ]
+  },
+  {
+    "id": "class:2.24 B.~v1",
+    "variant_of": "class:2.24 B.",
+    "set": "text",
+    "target": "speed at the bottom of a 17 deg slope whose lower half is icy",
+    "answer": {
+      "value": 18.9,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 15.6,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "friction: 0.18 over 100 m becomes 0.18 for 50 m then 0.05 for 50 m",
+      "the level run-out is gone, so the slope is the only route to the speed"
+    ],
+    "unchanged_from_original": [
+      "90 kg skier from rest; 17 deg slope, 100 m long"
+    ],
+    "scene": [
+      "17 deg slope, 100 m: mu = 0.18 on the upper 50 m, 0.05 on the lower 50 m",
+      "start from rest"
+    ],
+    "evolution": [
+      "v^2 = 2g[100 sin17 - cos17 (0.18 x 50 + 0.05 x 50)]",
+      "= 19.6 (29.24 - 11.00) = 357.5 m^2/s^2",
+      "v = 18.9 m/s"
+    ]
+  },
+  {
+    "id": "matter:2.1(a)~v1",
+    "variant_of": "matter:2.1(a)",
+    "set": "text",
+    "target": "kinetic energy 1.0 s after a 5.0 m/s upward throw",
+    "answer": {
+      "value": 11.6,
+      "unit": "mJ"
+    },
+    "original_answer": {
+      "value": 48.0,
+      "unit": "mJ"
+    },
+    "changed_from_original": [
+      "initial velocity: 0 becomes 5.0 m/s upward",
+      "after 1.0 s the particle has passed its apex: v = 5.0 - 9.81 = -4.81 m/s"
+    ],
+    "unchanged_from_original": [
+      "mass 1.0 g; g = 9.81 m/s^2; no air resistance; t = 1.0 s"
+    ],
+    "scene": [
+      "1.0 g particle thrown up at 5.0 m/s",
+      "g = 9.81 m/s^2"
+    ],
+    "evolution": [
+      "v(1.0 s) = 5.0 - 9.81 = -4.81 m/s (moving down)",
+      "KE = (1/2)(0.0010)(4.81)^2 = 11.6 mJ"
+    ]
+  },
+  {
+    "id": "124~v1",
+    "variant_of": "124",
+    "set": "image",
+    "target": "minimum bank angle with friction mu_s = 0.15 at 30 m/s",
+    "answer": {
+      "value": 17.3,
+      "unit": "deg"
+    },
+    "original_answer": {
+      "value": 12.0,
+      "unit": "deg"
+    },
+    "changed_from_original": [
+      "friction: negligible becomes mu_s = 0.15, acting down the slope at the limit",
+      "speed: 20 becomes 30 m/s"
+    ],
+    "unchanged_from_original": [
+      "radius 190 m; no aerodynamic forces"
+    ],
+    "scene": [
+      "car at 30 m/s on a banked curve of radius 190 m",
+      "mu_s = 0.15; on the verge of sliding up the bank"
+    ],
+    "evolution": [
+      "at the limit friction mu N points down the slope",
+      "tan(theta + phi) = v^2/(gR) = 0.483, with tan(phi) = 0.15",
+      "theta + phi = 25.8 deg, phi = 8.53 deg",
+      "theta = 17.3 deg"
+    ]
+  },
+  {
+    "id": "125~v1",
+    "variant_of": "125",
+    "set": "image",
+    "target": "stopping distance on a 5.0 deg uphill run-out",
+    "answer": {
+      "value": 62.7,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 69.3,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "run-out: level becomes uphill at 5.0 deg",
+      "the normal force falls to mg cos 5.0 deg, and gravity now also decelerates: mg sin 5.0 deg"
+    ],
+    "unchanged_from_original": [
+      "kinetic energy at the bottom 1.086e5 J (spring 4.00e4 J + mgh 6.86e4 J)",
+      "mu_k = 0.800; m = 200 kg"
+    ],
+    "scene": [
+      "spring k = 3.20e3 N/m compressed 5.00 m; frictionless drop of 35.0 m",
+      "run-out rising at 5.0 deg with mu_k = 0.800"
+    ],
+    "evolution": [
+      "KE at the bottom 1.086e5 J",
+      "on the incline: (mu cos5 + sin5) m g L = KE, with (0.797 + 0.087) = 0.884",
+      "L = 1.086e5/(1960 x 0.884) = 62.7 m"
+    ]
+  },
+  {
+    "id": "126~v1",
+    "variant_of": "126",
+    "set": "image",
+    "target": "speed of a hollow sphere after rolling down 1.20 m",
+    "answer": {
+      "value": 3.76,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 4.1,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "solid ball becomes a thin hollow sphere: I = (2/5)MR^2 becomes (2/3)MR^2",
+      "a larger share of the energy goes into rotation"
+    ],
+    "unchanged_from_original": [
+      "mass 6.00 kg; drop 1.20 m; rolls without slipping from rest; 30.0 deg ramp"
+    ],
+    "scene": [
+      "thin hollow sphere, 6.00 kg, rolls from rest",
+      "vertical drop 1.20 m"
+    ],
+    "evolution": [
+      "Mgh = (1/2)Mv^2 (1 + 2/3)",
+      "v = sqrt(6gh/5) = 3.76 m/s"
+    ]
+  },
+  {
+    "id": "127~v1",
+    "variant_of": "127",
+    "set": "image",
+    "target": "sliding distance past b on a rough level patch",
+    "answer": {
+      "value": 2.0,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 15.7,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "released from rest at a; the question follows the cheese beyond b",
+      "the level track past b has mu_k = 0.40"
+    ],
+    "unchanged_from_original": [
+      "frictionless track from a to b; net drop 0.80 m; path length 2.0 m (irrelevant)"
+    ],
+    "scene": [
+      "2.0 kg cheese released from rest at a",
+      "b is 0.80 m below a",
+      "level track past b, mu_k = 0.40"
+    ],
+    "evolution": [
+      "at b the kinetic energy is mg(0.80 m) = 15.7 J",
+      "friction mu m g d removes it",
+      "d = 0.80/0.40 = 2.0 m (independent of the mass)"
+    ]
+  },
+  {
+    "id": "129~v1",
+    "variant_of": "129",
+    "set": "image",
+    "target": "friction on the block on an icy floor",
+    "answer": {
+      "value": 6.75,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 10.4,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "mu_s: 0.700 becomes 0.100; mu_k: 0.400 becomes 0.0800",
+      "maximum static friction 8.44 N is now below the 10.4 N push: the block slides",
+      "friction is kinetic: mu_k N"
+    ],
+    "unchanged_from_original": [
+      "F = 12.0 N at 30.0 deg below horizontal; 8.00 kg; N = 84.4 N"
+    ],
+    "scene": [
+      "8.00 kg block; 12.0 N push at 30.0 deg below horizontal",
+      "mu_s = 0.100, mu_k = 0.0800"
+    ],
+    "evolution": [
+      "N = 78.4 + 6.0 = 84.4 N",
+      "max static 8.44 N < 10.4 N: the block slides",
+      "kinetic friction 0.0800 x 84.4 = 6.75 N"
+    ]
+  },
+  {
+    "id": "134~v1",
+    "variant_of": "134",
+    "set": "image",
+    "target": "stopping distance sliding up a 10.0 deg hill",
+    "answer": {
+      "value": 6.67,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 8.5,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "road: level becomes a 10.0 deg uphill slope",
+      "gravity's along-slope part now decelerates the car too; the normal force falls to mg cos 10"
+    ],
+    "unchanged_from_original": [
+      "v0 = 10.0 m/s; mu_k = 0.60; locked wheels; no air effects"
+    ],
+    "scene": [
+      "car sliding up a 10.0 deg slope at 10.0 m/s",
+      "mu_k = 0.60"
+    ],
+    "evolution": [
+      "a = g(sin10 + 0.60 cos10) = 7.49 m/s^2",
+      "d = v0^2/(2a) = 6.67 m"
+    ]
+  },
+  {
+    "id": "141~v1",
+    "variant_of": "141",
+    "set": "image",
+    "target": "cord tension with a solid sphere on the axle",
+    "answer": {
+      "value": 5.35,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 6.0,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "disk (I = MR^2/2) becomes a solid sphere (I = 2MR^2/5)",
+      "the effective mass in a = mg/(m + I/R^2) falls from 1.25 to 1.00 kg"
+    ],
+    "unchanged_from_original": [
+      "M = 2.5 kg; R = 20 cm; block 1.2 kg; frictionless axle; no slipping"
+    ],
+    "scene": [
+      "solid sphere 2.5 kg, R = 20 cm, on a fixed axle",
+      "1.2 kg block on a cord around the equator"
+    ],
+    "evolution": [
+      "a = mg/(m + 2M/5) = 11.76/2.2 = 5.35 m/s^2",
+      "T = (2/5) M a = 5.35 N"
+    ]
+  },
+  {
+    "id": "145~v1",
+    "variant_of": "145",
+    "set": "image",
+    "target": "negative lift for a car on the verge of sliding at 35.0 m/s on a 10.0 deg banked track",
+    "answer": {
+      "value": 1220.0,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 664.0,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "track: flat becomes banked at 10.0 deg",
+      "the normal force now supplies part of the centripetal force; friction acts along the slope",
+      "limiting speed: 28.6 becomes 35.0 m/s (at 28.6 m/s the 10 deg bank alone holds the car)"
+    ],
+    "unchanged_from_original": [
+      "600 kg; R = 100 m; mu_s = 0.75; on the verge of sliding outward"
+    ],
+    "scene": [
+      "car 600 kg at 35.0 m/s on a curve of radius 100 m banked at 10.0 deg",
+      "mu_s = 0.75; lift perpendicular into the track"
+    ],
+    "evolution": [
+      "horizontal: (N - F_L) sin10 + mu N cos10 = m v^2/R = 7350 N",
+      "vertical: (N - F_L) cos10 - mu N sin10 = m g = 5880 N",
+      "solving the pair: N = 8290 N, F_L = 1223 N"
+    ],
+    "notes": "On a 10 deg bank at the original 28.6 m/s the required lift is negative (bank and friction alone hold the car), so the limiting speed was raised to 35.0 m/s."
+  },
+  {
+    "id": "146~v1",
+    "variant_of": "146",
+    "set": "image",
+    "target": "spring compression with friction during the compression",
+    "answer": {
+      "value": 0.0105,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 0.012,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "friction mu_k = 0.20 during compression",
+      "energy: (1/2)mv^2 = (1/2)kd^2 + mu m g d"
+    ],
+    "unchanged_from_original": [
+      "0.40 kg at 0.50 m/s; k = 750 N/m"
+    ],
+    "scene": [
+      "0.40 kg canister at 0.50 m/s hits a 750 N/m spring",
+      "mu_k = 0.20 during the compression"
+    ],
+    "evolution": [
+      "0.050 J = 375 d^2 + 0.784 d",
+      "d = 1.05e-2 m"
+    ]
+  },
+  {
+    "id": "class:Problem 9.22~v1",
+    "variant_of": "class:Problem 9.22",
+    "set": "text",
+    "target": "faster deuteron speed after an inelastic collision losing 20% of the KE",
+    "answer": {
+      "value": 12.4,
+      "unit": "km/s"
+    },
+    "original_answer": {
+      "value": 14.4,
+      "unit": "km/s"
+    },
+    "changed_from_original": [
+      "elastic becomes inelastic: final KE is 0.80 of the initial",
+      "energy equation: 0.8 (2m)u^2/2 = (2m)v^2/2 + m v_n^2/2"
+    ],
+    "unchanged_from_original": [
+      "deuteron 2m at 14.9 km/s; neutron m at rest; lab angle 10 deg",
+      "2-D momentum conservation"
+    ],
+    "scene": [
+      "deuteron (2m) at 14.9 km/s; neutron (m) at rest",
+      "deuteron leaves at 10 deg; 20% of the KE lost"
+    ],
+    "evolution": [
+      "momentum: v_n^2 = 4(u^2 - 2uv cos psi + v^2)",
+      "energy: 1.6 u^2 = 2v^2 + v_n^2 gives 6v^2 - 8u cos(psi) v + 2.4u^2 = 0",
+      "larger root: v = 0.833 u = 12.4 km/s"
+    ]
+  },
+  {
+    "id": "class:9.22 A.~v1",
+    "variant_of": "class:9.22 A.",
+    "set": "text",
+    "target": "neutron speed after the inelastic collision (deuteron on its faster branch)",
+    "answer": {
+      "value": 6.88,
+      "unit": "km/s"
+    },
+    "original_answer": {
+      "value": 5.18,
+      "unit": "km/s"
+    },
+    "changed_from_original": [
+      "inelastic: 20% of the KE lost",
+      "the deuteron's faster speed is 12.4 km/s (was 14.44)"
+    ],
+    "unchanged_from_original": [
+      "deuteron 2m at 14.9 km/s; neutron at rest; deuteron at 10 deg"
+    ],
+    "scene": [
+      "deuteron (2m) at 14.9 km/s, neutron (m) at rest, deuteron at 10 deg",
+      "20% of the KE lost"
+    ],
+    "evolution": [
+      "deuteron speed (larger root) 12.4 km/s",
+      "neutron velocity = 2(u - v_d) vectorially: 2 x (2.68, -2.15) = (5.36, -4.31) km/s",
+      "neutron speed 6.88 km/s"
+    ]
+  },
+  {
+    "id": "class:9.22 B.~v1",
+    "variant_of": "class:9.22 B.",
+    "set": "text",
+    "target": "maximum lab scattering angle of an alpha particle on a neutron",
+    "answer": {
+      "value": 14.5,
+      "unit": "deg"
+    },
+    "original_answer": {
+      "value": 30.0,
+      "unit": "deg"
+    },
+    "changed_from_original": [
+      "projectile: deuteron (2m) becomes alpha (4m)",
+      "sin(psi_max) = 1/4 instead of 1/2"
+    ],
+    "unchanged_from_original": [
+      "target: neutron (m) at rest",
+      "elastic collision"
+    ],
+    "scene": [
+      "alpha particle (4m) at 14.9 km/s; neutron (m) at rest; elastic"
+    ],
+    "evolution": [
+      "heavier projectile on a lighter target: bounded lab angle",
+      "sin(psi_max) = m/M = 1/4",
+      "psi_max = 14.5 deg"
+    ]
+  },
+  {
+    "id": "class:Problem 9.42~v1",
+    "variant_of": "class:Problem 9.42",
+    "set": "text",
+    "target": "rebound speed off a plate moving toward the ball at 1.0 m/s",
+    "answer": {
+      "value": 5.83,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 4.3,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "the plate moves toward the ball at 1.0 m/s",
+      "restitution acts on the relative normal velocity: 4.33 + 1.0 = 5.33 m/s in, 0.8 x 5.33 = 4.26 m/s out",
+      "ball's normal speed after = 4.26 + 1.0 = 5.26 m/s"
+    ],
+    "unchanged_from_original": [
+      "5 m/s at 30 deg from the normal; e = 0.8; smooth plate (tangential 2.5 m/s unchanged)"
+    ],
+    "scene": [
+      "ball at 5 m/s, 30 deg from the normal",
+      "plate moving toward the ball at 1.0 m/s; e = 0.8"
+    ],
+    "evolution": [
+      "tangential 2.5 m/s unchanged",
+      "normal: 5.26 m/s away from the plate",
+      "speed sqrt(2.5^2 + 5.26^2) = 5.83 m/s"
+    ]
+  },
+  {
+    "id": "class:9.42 B.~v1",
+    "variant_of": "class:9.42 B.",
+    "set": "text",
+    "target": "rebound angle off a plate moving toward the ball at 1.0 m/s",
+    "answer": {
+      "value": 25.4,
+      "unit": "deg"
+    },
+    "original_answer": {
+      "value": 36.0,
+      "unit": "deg"
+    },
+    "changed_from_original": [
+      "the plate moves toward the ball at 1.0 m/s",
+      "the ball's outgoing normal speed rises to 5.26 m/s"
+    ],
+    "unchanged_from_original": [
+      "5 m/s at 30 deg; e = 0.8; tangential 2.5 m/s unchanged"
+    ],
+    "scene": [
+      "ball at 5 m/s, 30 deg from the normal",
+      "plate moving toward it at 1.0 m/s; e = 0.8"
+    ],
+    "evolution": [
+      "normal out: 0.8 (4.33 + 1.0) + 1.0 = 5.26 m/s",
+      "angle = atan(2.5/5.26) = 25.4 deg"
+    ]
+  },
+  {
+    "id": "class:Problem 9.36~v1",
+    "variant_of": "class:Problem 9.36",
+    "set": "text",
+    "target": "u1/u2 for m1 to end at rest, given equal initial momenta",
+    "answer": {
+      "value": 3.0,
+      "unit": "none"
+    },
+    "original_answer": {
+      "value": 5.83,
+      "unit": "none"
+    },
+    "changed_from_original": [
+      "condition: equal kinetic energies becomes equal momenta (m1 u1 = m2 u2)",
+      "m2 then leaves with v2 = 2 u2"
+    ],
+    "unchanged_from_original": [
+      "elastic collision; u2 = alpha u1 with alpha > 0; m1 at rest afterwards"
+    ],
+    "scene": [
+      "elastic collision; m1 u1 = m2 u2, same direction",
+      "m1 at rest afterwards"
+    ],
+    "evolution": [
+      "momentum: m2 v2 = 2 m2 u2, v2 = 2 u2",
+      "energy: m1 u1^2 + m2 u2^2 = m2 v2^2 = 4 m2 u2^2, with m1 u1^2 = m2 u2 u1",
+      "u1 + u2 = 4 u2: u1/u2 = 3"
+    ]
+  },
+  {
+    "id": "class:9.34 B.~v1",
+    "variant_of": "class:9.34 B.",
+    "set": "text",
+    "target": "lab angle of a 2m target struck elastically by m, with m leaving at 45 deg",
+    "answer": {
+      "value": 57.1,
+      "unit": "deg"
+    },
+    "original_answer": {
+      "value": 45.0,
+      "unit": "deg"
+    },
+    "changed_from_original": [
+      "target mass: m becomes 2m",
+      "the outgoing velocities are no longer perpendicular",
+      "the first ball's speed comes from elastic kinematics: 0.859 u1"
+    ],
+    "unchanged_from_original": [
+      "elastic collision; target at rest; first ball leaves at 45 deg"
+    ],
+    "scene": [
+      "ball m at u1 hits ball 2m at rest; elastic",
+      "first ball leaves at 45 deg"
+    ],
+    "evolution": [
+      "v1 = u1 (cos45 + sqrt(4 - sin^2 45))/3 = 0.859 u1",
+      "target momentum: (u1 - v1 cos45, -v1 sin45) m = (0.392, -0.608) m u1",
+      "angle atan(0.608/0.392) = 57.2 deg on the other side"
+    ]
+  },
+  {
+    "id": "class:Problem 9.12~v1",
+    "variant_of": "class:Problem 9.12",
+    "set": "text",
+    "target": "throw speed of the full 10 kg tank, without using the gas",
+    "answer": {
+      "value": 27.0,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 11.0,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "no rocket stage: he starts the throw at rest relative to his initial frame",
+      "the thrown mass is the full 10 kg tank; 90 kg remains"
+    ],
+    "unchanged_from_original": [
+      "total 100 kg; orbiter recedes at 3 m/s"
+    ],
+    "scene": [
+      "astronaut + unit 100 kg at rest; orbiter receding at 3 m/s",
+      "he throws the full 10 kg tank"
+    ],
+    "evolution": [
+      "0 = 90 (3) + 10 v_tank, v_tank = -27 m/s",
+      "relative to him before the throw: 27 m/s"
+    ]
+  },
+  {
+    "id": "class:Problem 9.62~v1",
+    "variant_of": "class:Problem 9.62",
+    "set": "text",
+    "target": "burn time while rising at 0.50 m/s^2 on the Moon",
+    "answer": {
+      "value": 209.0,
+      "unit": "s"
+    },
+    "original_answer": {
+      "value": 273.0,
+      "unit": "s"
+    },
+    "changed_from_original": [
+      "hovering becomes rising at 0.50 m/s^2",
+      "thrust must equal m(g' + a): the mass decays as exp(-(g' + a)t/u)"
+    ],
+    "unchanged_from_original": [
+      "exhaust 2000 m/s; 20% usable fuel; lunar g' = g/6 = 1.63 m/s^2"
+    ],
+    "scene": [
+      "lander rising with a = 0.50 m/s^2 on the Moon (g/6)",
+      "exhaust 2000 m/s; 20% usable fuel"
+    ],
+    "evolution": [
+      "u dm/dt = -m (g' + a)",
+      "t = u ln(1/0.8)/(g' + a) = 2000 x 0.223/2.13",
+      "t = 209 s"
+    ]
+  },
+  {
+    "id": "class:9.66 A.~v1",
+    "variant_of": "class:9.66 A.",
+    "set": "text",
+    "target": "burnout speed with a 30 g payload",
+    "answer": {
+      "value": 98.3,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 131.0,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "launch mass: 54 g becomes 84 g; burnout mass 43 g becomes 73 g",
+      "the same 5.87 N thrust accelerates a heavier body: drag-free speed 800 ln(84/73) = 112 m/s"
+    ],
+    "unchanged_from_original": [
+      "11 g of propellant over 1.5 s, exhaust 800 m/s",
+      "quadratic drag cw = 0.75, d = 24 mm; no gravity"
+    ],
+    "scene": [
+      "model rocket 84 g at launch (incl. 30 g payload); 11 g propellant over 1.5 s; exhaust 800 m/s",
+      "drag cw = 0.75, d = 24 mm; gravity omitted"
+    ],
+    "evolution": [
+      "m dv/dt = 5.87 N - 0.5 rho cw A v^2, m = 84 g - 7.33 g/s t",
+      "integrated numerically to t = 1.5 s",
+      "burnout speed 98.3 m/s"
+    ],
+    "notes": "Air density 1.2 kg/m^3, as in the original's check (134 m/s vs key 131)."
+  },
+  {
+    "id": "class:9.66 B.~v1",
+    "variant_of": "class:9.66 B.",
+    "set": "text",
+    "target": "distance at burnout with a 30 g payload",
+    "answer": {
+      "value": 77.0,
+      "unit": "m"
+    },
+    "original_answer": {
+      "value": 108.0,
+      "unit": "m"
+    },
+    "changed_from_original": [
+      "launch mass 54 g becomes 84 g",
+      "the burnout speed (131 m/s for the original) is no longer given"
+    ],
+    "unchanged_from_original": [
+      "thrust 5.87 N for 1.5 s; drag cw = 0.75, d = 24 mm; no gravity"
+    ],
+    "scene": [
+      "model rocket 84 g at launch (incl. 30 g payload), otherwise as in the original"
+    ],
+    "evolution": [
+      "integrate m dv/dt = thrust - drag and dh/dt = v to 1.5 s",
+      "distance at burnout 77.0 m"
+    ],
+    "notes": "Air density 1.2 kg/m^3 (gives 113 m for the original vs key 108)."
+  },
+  {
+    "id": "class:9.64 A.~v1",
+    "variant_of": "class:9.64 A.",
+    "set": "text",
+    "target": "apex with a 30000 kg payload, no drag, constant g",
+    "answer": {
+      "value": 853.0,
+      "unit": "km"
+    },
+    "original_answer": {
+      "value": 3700.0,
+      "unit": "km"
+    },
+    "changed_from_original": [
+      "mass ratio: 1e5/1e4 = 10 becomes 1.3e5/4.0e4 = 3.25",
+      "burnout speed falls from about 8230 to about 3730 m/s"
+    ],
+    "unchanged_from_original": [
+      "fuel 9e4 kg over 100 s; exhaust 4000 m/s; no drag; constant g"
+    ],
+    "scene": [
+      "1.3e5 kg at launch (incl. 30000 kg payload), 9e4 kg fuel, 100 s burn, u = 4000 m/s"
+    ],
+    "evolution": [
+      "v_b = u ln(3.25) - g(100 s) = 3730 m/s",
+      "burn altitude plus coast v_b^2/2g",
+      "apex about 853 km"
+    ]
+  },
+  {
+    "id": "class:9.64 B.~v1",
+    "variant_of": "class:9.64 B.",
+    "set": "text",
+    "target": "apex with a 30000 kg payload, constant-density drag, constant g",
+    "answer": {
+      "value": 661.0,
+      "unit": "km"
+    },
+    "original_answer": {
+      "value": 890.0,
+      "unit": "km"
+    },
+    "changed_from_original": [
+      "30000 kg payload: lower burnout speed and a heavier coasting body (4.0e4 kg)"
+    ],
+    "unchanged_from_original": [
+      "fuel 9e4 kg, 100 s, 4000 m/s; quadratic drag cw = 0.2, r = 20 cm, constant density; constant g"
+    ],
+    "scene": [
+      "1.3e5 kg at launch incl. 30000 kg payload; drag cw = 0.2, r = 20 cm, constant air density"
+    ],
+    "evolution": [
+      "integrate thrust, drag and gravity through the burn and the coast",
+      "apex about 661 km"
+    ],
+    "notes": "Effective constant density 1.5 kg/m^3, fitted so the original reproduces the key (884 vs 890 km); 1.29 kg/m^3 would give 955 km."
+  },
+  {
+    "id": "class:9.64 C.~v1",
+    "variant_of": "class:9.64 C.",
+    "set": "text",
+    "target": "apex with a 30000 kg payload, constant-density drag, 1/r^2 gravity",
+    "answer": {
+      "value": 723.0,
+      "unit": "km"
+    },
+    "original_answer": {
+      "value": 950.0,
+      "unit": "km"
+    },
+    "changed_from_original": [
+      "30000 kg payload added"
+    ],
+    "unchanged_from_original": [
+      "fuel 9e4 kg, 100 s, 4000 m/s; drag cw = 0.2, r = 20 cm, constant density; gravity falls as 1/r^2"
+    ],
+    "scene": [
+      "1.3e5 kg at launch incl. 30000 kg payload; constant-density drag; 1/r^2 gravity"
+    ],
+    "evolution": [
+      "integrate through the burn and the coast",
+      "apex about 723 km"
+    ],
+    "notes": "Effective constant density 1.5 kg/m^3, as for part B (original reproduces 937 vs key 950 km)."
+  },
+  {
+    "id": "class:9.64 D.~v1",
+    "variant_of": "class:9.64 D.",
+    "set": "text",
+    "target": "apex with a 30000 kg payload, altitude-dependent density and gravity",
+    "answer": {
+      "value": 987.0,
+      "unit": "km"
+    },
+    "original_answer": {
+      "value": 8900.0,
+      "unit": "km"
+    },
+    "changed_from_original": [
+      "30000 kg payload added: burnout speed falls to about 3.7 km/s, far below the drag-free 8.2 km/s"
+    ],
+    "unchanged_from_original": [
+      "fuel 9e4 kg, 100 s, 4000 m/s; drag cw = 0.2, r = 20 cm; density log10(rho) = -0.05h + 0.11; 1/r^2 gravity"
+    ],
+    "scene": [
+      "1.3e5 kg incl. 30000 kg payload; exponential atmosphere; 1/r^2 gravity"
+    ],
+    "evolution": [
+      "drag matters only in the first few tens of km",
+      "apex about 987 km"
+    ]
+  },
+  {
+    "id": "132~v1",
+    "variant_of": "132",
+    "set": "image",
+    "target": "bullet speed when it exits the block at one third of its speed",
+    "answer": {
+      "value": 947.0,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 630.0,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "the bullet does not stay in the block; it leaves at v/3",
+      "the block alone (5.4 kg) swings up",
+      "momentum: m v = m v/3 + M V"
+    ],
+    "unchanged_from_original": [
+      "M = 5.4 kg; m = 9.5 g; rise 6.3 cm",
+      "the swing conserves energy: V = sqrt(2gh) = 1.11 m/s"
+    ],
+    "scene": [
+      "9.5 g bullet through a 5.4 kg block; exits at one third of its speed",
+      "block rises 6.3 cm"
+    ],
+    "evolution": [
+      "V = sqrt(2 g h) = 1.11 m/s",
+      "(2/3) m v = M V",
+      "v = 1.5 M V/m = 947 m/s"
+    ]
+  },
+  {
+    "id": "135~v1",
+    "variant_of": "135",
+    "set": "image",
+    "target": "net angular momentum with particle 2's direction reversed",
+    "answer": {
+      "value": 18.0,
+      "unit": "kg m^2/s"
+    },
+    "original_answer": {
+      "value": 2.0,
+      "unit": "kg m^2/s"
+    },
+    "changed_from_original": [
+      "particle 2's momentum reversed: it now circulates counterclockwise about O, like particle 1",
+      "the two contributions add instead of cancelling"
+    ],
+    "unchanged_from_original": [
+      "p1 = 5.0 at 2.0 m (counterclockwise); p2 = 2.0 at 4.0 m"
+    ],
+    "scene": [
+      "particle 1: 5.0 kg m/s on a line 2.0 m from O, counterclockwise",
+      "particle 2: 2.0 kg m/s on a line 4.0 m from O, now also counterclockwise"
+    ],
+    "evolution": [
+      "L1 = 10 kg m^2/s, L2 = 8.0 kg m^2/s, same sense",
+      "net 18 kg m^2/s"
+    ],
+    "notes": "18 is the answer a sign error gives on the original; here it is correct."
+  },
+  {
+    "id": "137~v1",
+    "variant_of": "137",
+    "set": "image",
+    "target": "torso speed at 160 ms, the head acceleration's peak",
+    "answer": {
+      "value": 3.9,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 2.0,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "the end time: 110 ms becomes 160 ms (the head's peak, read from the graph)",
+      "the area now includes the plateau and the torso's decline from 50 to 20 m/s^2"
+    ],
+    "unchanged_from_original": [
+      "torso graph: 0 to 40 ms, ramp to 50 m/s^2 at 100 ms, flat to 120 ms, down to 20 m/s^2 at 160 ms",
+      "torso starts at rest"
+    ],
+    "scene": [
+      "a-t graph as in the figure",
+      "head acceleration peaks at 160 ms"
+    ],
+    "evolution": [
+      "40-100 ms: 1.5 m/s",
+      "100-120 ms: 1.0 m/s",
+      "120-160 ms: (50 + 20)/2 x 0.040 = 1.4 m/s",
+      "torso speed 3.9 m/s"
+    ]
+  },
+  {
+    "id": "143~v1",
+    "variant_of": "143",
+    "set": "image",
+    "target": "average force when the car rebounds backward",
+    "answer": {
+      "value": 676000.0,
+      "unit": "N"
+    },
+    "original_answer": {
+      "value": 258000.0,
+      "unit": "N"
+    },
+    "changed_from_original": [
+      "final x velocity reversed: +49.2 becomes -49.2 m/s",
+      "the impulse's x part grows from -910 to -8790 N s"
+    ],
+    "unchanged_from_original": [
+      "70 m/s in at 30 deg; 50 m/s out at 10 deg from the wall; 80 kg; 14 ms"
+    ],
+    "scene": [
+      "wall along x; in: 70 m/s at 30 deg (+x, +y)",
+      "out: 50 m/s at 10 deg (-x, -y); 80 kg; 14 ms"
+    ],
+    "evolution": [
+      "p_i = (4850, 2800); p_f = (-3939, -695) kg m/s",
+      "impulse (-8789, -3495) N s, magnitude 9458 N s",
+      "F = 9458/0.014 = 6.76e5 N"
+    ]
+  },
+  {
+    "id": "class:Problem 8.42~v1",
+    "variant_of": "class:Problem 8.42",
+    "set": "text",
+    "target": "energy from a 200 km orbit to a 12 h circular orbit",
+    "answer": {
+      "value": 228000000000.0,
+      "unit": "J"
+    },
+    "original_answer": {
+      "value": 257000000000.0,
+      "unit": "J"
+    },
+    "changed_from_original": [
+      "target period: 24 h becomes 12 h",
+      "target radius: 4.22e7 m becomes 4.22e7 x 0.5^(2/3) = 2.66e7 m"
+    ],
+    "unchanged_from_original": [
+      "10,000 kg; parking orbit 200 km up (r1 = 6578 km)",
+      "circular-orbit energy -GMm/2r"
+    ],
+    "scene": [
+      "10,000 kg spacecraft in a circular orbit 200 km up",
+      "target: circular orbit, period 12 h"
+    ],
+    "evolution": [
+      "r2 = (GM tau^2/4 pi^2)^(1/3) = 2.66e7 m",
+      "E1 = -3.03e11 J; E2 = -GMm/2r2 = -7.49e10 J",
+      "minimum energy 2.28e11 J"
+    ]
+  },
+  {
+    "id": "class:Problem 8.24~v1",
+    "variant_of": "class:Problem 8.24",
+    "set": "text",
+    "target": "altitude 120 deg (true anomaly) past perigee",
+    "answer": {
+      "value": 2440.0,
+      "unit": "km"
+    },
+    "original_answer": {
+      "value": 1590.0,
+      "unit": "km"
+    },
+    "changed_from_original": [
+      "true anomaly: 90 deg becomes 120 deg",
+      "r = a(1 - e^2)/(1 + e cos 120 deg): the cosine term no longer vanishes"
+    ],
+    "unchanged_from_original": [
+      "perigee 300 km, apogee 3500 km; Earth's centre at a focus"
+    ],
+    "scene": [
+      "ellipse: perigee altitude 300 km, apogee 3500 km",
+      "true anomaly 120 deg"
+    ],
+    "evolution": [
+      "rp = 6678 km, ra = 9878 km; a = 8278 km, e = 0.193",
+      "p = a(1 - e^2) = 7969 km",
+      "r = 7969/(1 - 0.0966) = 8822 km",
+      "altitude 2444 km"
+    ]
+  },
+  {
+    "id": "class:8.24 (b)~v1",
+    "variant_of": "class:8.24 (b)",
+    "set": "text",
+    "target": "altitude a quarter period after perigee",
+    "answer": {
+      "value": 2200.0,
+      "unit": "km"
+    },
+    "original_answer": {
+      "value": 1900.0,
+      "unit": "km"
+    },
+    "changed_from_original": [
+      "'halfway' now means half the time from perigee to apogee",
+      "the satellite is fast near perigee, so after a quarter period it is past the minor-axis point",
+      "Kepler's equation is needed: E - e sin E = pi/2"
+    ],
+    "unchanged_from_original": [
+      "perigee 300 km, apogee 3500 km; a = 8278 km, e = 0.193"
+    ],
+    "scene": [
+      "ellipse: perigee 300 km, apogee 3500 km altitude",
+      "time since perigee: a quarter period"
+    ],
+    "evolution": [
+      "mean anomaly pi/2; solve E - 0.193 sin E = pi/2: E = 1.76 rad",
+      "r = a(1 - e cos E) = 8578 km",
+      "altitude 2200 km"
+    ]
+  },
+  {
+    "id": "class:Problem 8.38~v1",
+    "variant_of": "class:Problem 8.38",
+    "set": "text",
+    "target": "Hohmann delta-v from Earth's orbit out to Mars's orbit",
+    "answer": {
+      "value": 5600.0,
+      "unit": "m/s"
+    },
+    "original_answer": {
+      "value": 5280.0,
+      "unit": "m/s"
+    },
+    "changed_from_original": [
+      "target: Venus (0.723 AU, inward) becomes Mars (1.524 AU, outward)",
+      "both burns now speed the satellite up (perihelion at 1 AU, aphelion at Mars)"
+    ],
+    "unchanged_from_original": [
+      "Earth's circular orbit at 1 AU; only the Sun's gravity; coplanar circular orbits"
+    ],
+    "scene": [
+      "start: circular orbit at 1 AU",
+      "target: circular orbit at 1.524 AU"
+    ],
+    "evolution": [
+      "transfer ellipse a = 1.262 AU",
+      "burn 1 at 1 AU: 29.8 to 32.7 km/s (2.94 km/s)",
+      "burn 2 at 1.524 AU: 21.5 to 24.1 km/s (2.65 km/s)",
+      "total 5.59 km/s"
+    ]
+  },
+  {
+    "id": "class:10.20~v1",
+    "variant_of": "class:10.20",
+    "set": "text",
+    "target": "effective g 3000 km above a pole",
+    "answer": {
+      "value": 4.55,
+      "unit": "m/s^2"
+    },
+    "original_answer": {
+      "value": 9.83,
+      "unit": "m/s^2"
+    },
+    "changed_from_original": [
+      "distance from the centre: 6357 km becomes 9357 km"
+    ],
+    "unchanged_from_original": [
+      "on the rotation axis, so the centrifugal term is still zero",
+      "Earth's mass (GM = 3.986e14 m^3/s^2)"
+    ],
+    "scene": [
+      "point on Earth's rotation axis, 3000 km above the pole (r = 9357 km)"
+    ],
+    "evolution": [
+      "centrifugal acceleration is zero on the axis",
+      "g = GM/r^2 = 3.986e14/(9.357e6)^2 = 4.55 m/s^2, toward the centre"
+    ]
+  },
+  {
+    "id": "class:10.20 B.~v1",
+    "variant_of": "class:10.20 B.",
+    "set": "text",
+    "target": "effective g at the equator with a 2.0 h rotation period",
+    "answer": {
+      "value": 4.94,
+      "unit": "m/s^2"
+    },
+    "original_answer": {
+      "value": 9.78,
+      "unit": "m/s^2"
+    },
+    "changed_from_original": [
+      "rotation: once per day becomes once per 2.0 h (w = 8.73e-4 rad/s)",
+      "centrifugal term w^2 R grows from 0.034 to 4.86 m/s^2"
+    ],
+    "unchanged_from_original": [
+      "equatorial radius 6378 km; gravity GM/R^2 = 9.80 m/s^2"
+    ],
+    "scene": [
+      "point on the equator, R = 6378 km",
+      "rotation period 2.0 h"
+    ],
+    "evolution": [
+      "w = 2 pi/7200 s = 8.73e-4 rad/s",
+      "w^2 R = 4.86 m/s^2, outward",
+      "g_eff = 9.80 - 4.86 = 4.94 m/s^2"
+    ]
+  },
+  {
+    "id": "136~v1",
+    "variant_of": "136",
+    "set": "image",
+    "target": "period after a backward burn to 104.0% speed",
+    "answer": {
+      "value": 8090.0,
+      "unit": "s"
+    },
+    "original_answer": {
+      "value": 6360.0,
+      "unit": "s"
+    },
+    "changed_from_original": [
+      "forward burn (slow down) becomes backward burn (speed up)",
+      "the burn point becomes the perigee of a larger ellipse"
+    ],
+    "unchanged_from_original": [
+      "r = 8.00e6 m; circular speed 7.06 km/s; T0 = 7.119e3 s"
+    ],
+    "scene": [
+      "circular orbit r = 8.00e6 m, T0 = 7.119e3 s",
+      "speed raised to 104.0% at the burn point"
+    ],
+    "evolution": [
+      "v = 7.34 km/s; specific energy -2.29e7 J/kg",
+      "a = -GM/(2 eps) = 8.71e6 m",
+      "T = 7.119e3 s x (8.71/8.00)^(3/2) = 8.09e3 s"
+    ]
+  },
+  {
+    "id": "class:Problem 3.40~v1",
+    "variant_of": "class:Problem 3.40",
+    "set": "text",
+    "target": "vertical amplitude of the centre of mass with a 2.5 m wheelbase",
+    "answer": {
+      "value": 0.0,
+      "unit": "mm"
+    },
+    "original_answer": {
+      "value": -0.16,
+      "unit": "mm"
+    },
+    "changed_from_original": [
+      "wheelbase: 2.4 m (12 wavelengths) becomes 2.5 m (12.5 wavelengths)",
+      "front and back wheels now move in antiphase: the average drive height is zero",
+      "the car pitches, but its centre of mass does not bob"
+    ],
+    "unchanged_from_original": [
+      "k = 9.8e4 N/m; m = 1000 kg; 20 km/h; bumps 5.0 cm high, 20 cm long"
+    ],
+    "scene": [
+      "car on springs, k = 9.8e4 N/m, m = 1000 kg, 20 km/h",
+      "road: amplitude 5.0 cm, wavelength 20 cm",
+      "wheelbase 2.5 m"
+    ],
+    "evolution": [
+      "2.5 m / 0.20 m = 12.5 wavelengths: the wheels are half a wavelength out of phase",
+      "average of the two wheel heights: (h/2)[sin(wt) + sin(wt - 25 pi)] = 0",
+      "no net vertical drive: amplitude 0"
+    ],
+    "notes": "The answer is 0; a model that keeps the original phase relation answers -0.16 mm."
+  },
+  {
+    "id": "class:Problem 3.44~v1",
+    "variant_of": "class:Problem 3.44",
+    "set": "text",
+    "target": "w1/w0 when the amplitude falls to 1/e in a quarter cycle",
+    "answer": {
+      "value": 0.844,
+      "unit": "none"
+    },
+    "original_answer": {
+      "value": 0.999,
+      "unit": "none"
+    },
+    "changed_from_original": [
+      "decay time: four cycles becomes a quarter cycle (16x faster decay)",
+      "beta = w1/(2 pi x 0.25) = 0.637 w1: no longer small"
+    ],
+    "unchanged_from_original": [
+      "underdamped oscillator; w1^2 = w0^2 - beta^2"
+    ],
+    "scene": [
+      "underdamped oscillator; amplitude falls to 1/e after a quarter of a damped period"
+    ],
+    "evolution": [
+      "beta (T1/4) = 1, so beta = 2 w1/pi",
+      "w1^2 = w0^2 - (2 w1/pi)^2",
+      "w1/w0 = 1/sqrt(1 + 4/pi^2) = 0.844"
+    ]
+  },
+  {
+    "id": "class:13.6~v1",
+    "variant_of": "class:13.6",
+    "set": "text",
+    "target": "second harmonic level relative to the fundamental for a flat hammer over the first half",
+    "answer": {
+      "value": 6.02,
+      "unit": "dB"
+    },
+    "original_answer": {
+      "value": 4.4,
+      "unit": "dB"
+    },
+    "changed_from_original": [
+      "initial velocity profile: triangular (peak at L/4) becomes uniform over 0 to L/2",
+      "mode amplitudes: B_n proportional to (1/n^2)(1 - cos(n pi/2))"
+    ],
+    "unchanged_from_original": [
+      "string fixed at both ends; zero initial displacement; L/2 to L at rest"
+    ],
+    "scene": [
+      "string of length L, zero initial displacement",
+      "uniform initial velocity on 0 <= x <= L/2"
+    ],
+    "evolution": [
+      "B_n proportional to (1/n) integral of v0 sin(n pi x/L) = (L/(n^2 pi))(1 - cos(n pi/2))",
+      "B1 proportional to 1; B2 proportional to (1/4)(2) = 0.5",
+      "20 log10(2) = 6.02 dB"
+    ]
+  },
+  {
+    "id": "class:Problem 6.14~v1",
+    "variant_of": "class:Problem 6.14",
+    "set": "text",
+    "target": "geodesic length between opposite rim points of a steeper cone",
+    "answer": {
+      "value": 2.89,
+      "unit": "length units"
+    },
+    "original_answer": {
+      "value": 2.53,
+      "unit": "length units"
+    },
+    "changed_from_original": [
+      "cone height: 1 becomes 2 (apex at (0, 0, 2))",
+      "slant length: sqrt(2) becomes sqrt(5); unrolled sector angle 2 pi/sqrt(5)"
+    ],
+    "unchanged_from_original": [
+      "endpoints on the rim z = 0, radius 1, 180 deg apart in azimuth"
+    ],
+    "scene": [
+      "cone z = 2(1 - r), apex (0, 0, 2)",
+      "endpoints (0, -1, 0) and (0, 1, 0) on the rim"
+    ],
+    "evolution": [
+      "slant s = sqrt(5) = 2.236",
+      "the endpoints are pi/sqrt(5) = 1.405 rad apart in the flat sector",
+      "chord 2 sqrt(5) sin(pi/(2 sqrt 5)) = 2.89"
+    ]
+  },
+  {
+    "id": "thermo:18.39~v1",
+    "variant_of": "thermo:18.39",
+    "set": "text",
+    "target": "time to reach 1.8 atm total with 0.5 atm of inert gas present",
+    "answer": {
+      "value": 85.5,
+      "unit": "s"
+    },
+    "original_answer": {
+      "value": 269.0,
+      "unit": "s"
+    },
+    "changed_from_original": [
+      "0.5 atm of inert N2 added: total = 1.5 + 2x",
+      "1.8 atm now means only x = 0.15 atm has decomposed"
+    ],
+    "unchanged_from_original": [
+      "1.0 atm peroxide; 1 -> 3 moles of gas; first order, k = 0.0019 1/s"
+    ],
+    "scene": [
+      "1.0 atm peroxide + 0.5 atm N2",
+      "first order, k = 0.0019 1/s; products: 2 acetone + 1 ethane"
+    ],
+    "evolution": [
+      "total pressure 1.5 + 2x = 1.8 atm: x = 0.15 atm",
+      "0.85 atm of reactant left",
+      "t = ln(1.0/0.85)/0.0019 = 85.5 s"
+    ]
+  },
+  {
+    "id": "thermo:3.5~v1",
+    "variant_of": "thermo:3.5",
+    "set": "text",
+    "target": "equilibrium temperature with 100.0 g of ice",
+    "answer": {
+      "value": 273.0,
+      "unit": "K"
+    },
+    "original_answer": {
+      "value": 292.0,
+      "unit": "K"
+    },
+    "changed_from_original": [
+      "ice: 34.05 g becomes 100.0 g (5.55 mol)",
+      "melting it all would need 33.4 kJ; the water can give only 28.6 kJ cooling to 273 K",
+      "equilibrium is ice and water together"
+    ],
+    "unchanged_from_original": [
+      "185 g of water at 310 K; insulated; 1 bar; Cp = 75.3 J/(mol K); dH_fus = 6.01 kJ/mol"
+    ],
+    "scene": [
+      "100.0 g ice at 273 K into 185 g water at 310 K",
+      "insulated, 1 bar"
+    ],
+    "evolution": [
+      "heat needed to melt all the ice: 5.55 x 6.01 = 33.4 kJ",
+      "heat available from the water down to 273 K: 10.27 x 75.3 x 37 = 28.6 kJ",
+      "not all the ice melts: T = 273 K, about 85% of the ice melts"
+    ]
+  },
+  {
+    "id": "matter:69.3~v1",
+    "variant_of": "matter:69.3",
+    "set": "text",
+    "target": "freezing-point shift at the bottom of a 10.0 m water column",
+    "answer": {
+      "value": -0.00729,
+      "unit": "K"
+    },
+    "original_answer": {
+      "value": 234.0,
+      "unit": "K"
+    },
+    "changed_from_original": [
+      "substance: mercury becomes water",
+      "molar volume change on melting is negative (-1.634 cm^3/mol)",
+      "pressure now lowers the freezing point; the shift itself is asked"
+    ],
+    "unchanged_from_original": [
+      "10.0 m column; Clapeyron dT/dp = T dV/dH"
+    ],
+    "scene": [
+      "10.0 m water column, rho = 1.00 g/cm^3",
+      "ice: dH_fus = 6.008 kJ/mol, T_f = 273.15 K, dV = -1.634 cm^3/mol"
+    ],
+    "evolution": [
+      "extra pressure rho g h = 9.81e4 Pa",
+      "dT = T dV dp/dH = 273.15 (-1.634e-6)(9.81e4)/6008",
+      "dT = -7.29e-3 K (the freezing point falls)"
+    ]
+  },
+  {
+    "id": "matter:37.1~v1",
+    "variant_of": "matter:37.1",
+    "set": "text",
+    "target": "molar mass from a body-centred cubic cell",
+    "answer": {
+      "value": 721000.0,
+      "unit": "g/mol"
+    },
+    "original_answer": {
+      "value": 361000.0,
+      "unit": "g/mol"
+    },
+    "changed_from_original": [
+      "lattice: fcc (4 per cell) becomes bcc (8 x 1/8 + 1 = 2 per cell)"
+    ],
+    "unchanged_from_original": [
+      "cell edge 12.3 nm; density 1.287 g/cm^3"
+    ],
+    "scene": [
+      "bcc crystal, cubic cell edge 12.3 nm",
+      "density 1.287 g/cm^3"
+    ],
+    "evolution": [
+      "2 molecules per bcc cell",
+      "cell volume 1.86e-18 cm^3",
+      "M = rho a^3 N_A/2 = 7.22e5 g/mol"
+    ]
+  },
+  {
+    "id": "matter:38.3~v1",
+    "variant_of": "matter:38.3",
+    "set": "text",
+    "target": "density of carbon spheres in a simple cubic packing",
+    "answer": {
+      "value": 5.41,
+      "unit": "g/cm^3"
+    },
+    "original_answer": {
+      "value": 7.65,
+      "unit": "g/cm^3"
+    },
+    "changed_from_original": [
+      "packing: fcc (4 per cell, a = 2 sqrt2 r) becomes simple cubic (1 per cell, a = 2r)",
+      "packing fraction falls from 0.74 to 0.52"
+    ],
+    "unchanged_from_original": [
+      "sphere radius 77.2 pm (half of 154.45 pm); carbon 12.01 g/mol"
+    ],
+    "scene": [
+      "carbon hard spheres, r = 77.2 pm",
+      "simple cubic, touching along edges"
+    ],
+    "evolution": [
+      "a = 2r = 154.45 pm; 1 atom per cell",
+      "rho = 12.01/(N_A a^3) = 5.41 g/cm^3"
+    ]
+  },
+  {
+    "id": "matter:35.1(a)~v1",
+    "variant_of": "matter:35.1(a)",
+    "set": "text",
+    "target": "molar energy to turn the dipole from aligned to perpendicular",
+    "answer": {
+      "value": 535.0,
+      "unit": "kJ/mol"
+    },
+    "original_answer": {
+      "value": 1070.0,
+      "unit": "kJ/mol"
+    },
+    "changed_from_original": [
+      "final orientation: anti-aligned becomes perpendicular",
+      "energy change: 2 mu E becomes mu E"
+    ],
+    "unchanged_from_original": [
+      "1.85 D dipole, 100 pm from Li+; field 1.44e11 V/m"
+    ],
+    "scene": [
+      "water dipole 1.85 D, 100 pm from Li+",
+      "turned from aligned to perpendicular"
+    ],
+    "evolution": [
+      "U = -mu E cos(theta): from -mu E to 0",
+      "mu E = 8.89e-19 J per molecule",
+      "535 kJ/mol"
+    ]
+  },
+  {
+    "id": "matter:34.5~v1",
+    "variant_of": "matter:34.5",
+    "set": "text",
+    "target": "partial charges with the negative centre 38 pm beyond N",
+    "answer": {
+      "value": 0.109,
+      "unit": "e"
+    },
+    "original_answer": {
+      "value": 0.123,
+      "unit": "e"
+    },
+    "changed_from_original": [
+      "charge separation: 299 pm becomes 299 + 38 = 337 pm"
+    ],
+    "unchanged_from_original": [
+      "dipole moment 1.77 D; positive centre on C; geometry of the complex"
+    ],
+    "scene": [
+      "dipole 1.77 D along the C-N axis",
+      "charges separated by 337 pm"
+    ],
+    "evolution": [
+      "q = mu/d = 1.77 x 3.336e-30/(337e-12) = 1.75e-20 C",
+      "q/e = 0.109"
+    ]
+  },
+  {
+    "id": "105~v1",
+    "variant_of": "105",
+    "set": "image",
+    "target": "y_cm of a quarter-circle wire in the first quadrant",
+    "answer": {
+      "value": 0.637,
+      "unit": "a"
+    },
+    "original_answer": {
+      "value": 0.0,
+      "unit": "a"
+    },
+    "changed_from_original": [
+      "arc position: symmetric about x becomes from 0 to 90 deg",
+      "the mirror symmetry about x is gone"
+    ],
+    "unchanged_from_original": [
+      "uniform wire; radius a; centre of curvature at the origin; 90 deg of arc"
+    ],
+    "scene": [
+      "uniform wire, radius a, from angle 0 to 90 deg"
+    ],
+    "evolution": [
+      "y_cm = (1/theta) integral of a sin(phi) dphi over 0 to pi/2",
+      "= a(1 - cos 90)/(pi/2)",
+      "y_cm = 2a/pi = 0.637a"
+    ]
+  },
+  {
+    "id": "113~v1",
+    "variant_of": "113",
+    "set": "image",
+    "target": "y_cm of the inverted isosceles right triangle",
+    "answer": {
+      "value": 0.471,
+      "unit": "a"
+    },
+    "original_answer": {
+      "value": 0.236,
+      "unit": "a"
+    },
+    "changed_from_original": [
+      "orientation flipped: the base (hypotenuse) is now on top at y = a/sqrt2, the vertex at the origin",
+      "the centroid is one third of the height below the base, i.e. two thirds above the vertex"
+    ],
+    "unchanged_from_original": [
+      "isosceles right triangle with legs a; height a/sqrt2; uniform density"
+    ],
+    "scene": [
+      "vertex at the origin; hypotenuse horizontal at y = a/sqrt2"
+    ],
+    "evolution": [
+      "centroid at one third of the height from the base",
+      "y_cm = (2/3)(a/sqrt2) = 0.471a"
+    ]
   }
 ]

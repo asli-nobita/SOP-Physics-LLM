@@ -62,9 +62,26 @@ Useful flags: `--conditions simulation,two_stage` · `--problems 150,128` ·
 python eval/run_pilot.py --set study --backend ollama --model gemma4 --full-log --sleep 0
 python eval/run_pilot.py --set study ... --resume eval/results/study_ollama_gemma4_<stamp>.json
 ```
-`--set study` is Experiment 1 on the 130 problems in `data/question_split.json` (390 calls per
-model). Output goes to `study_<backend>_<model>_<stamp>.json`. `--resume` continues a killed
-run in the same file, skipping every call that already succeeded.
+`--set study` runs both experiments: the 130 originals in `data/question_split.json` and the
+122 counterfactual variants in `data/variants/variants.json`, 756 calls per model, followed by
+the lesions on the run's own stage-1 states (up to 98, two calls each). `--experiment 1|2`
+runs one of them. Output goes to `study_<backend>_<model>_<stamp>.json`. `--resume` continues a
+killed run in the same file, skipping every call that already succeeded.
+
+Lesions and variants are generated, not hand-edited: change a solver or item in `data/derive/`,
+then `python data/derive/build.py --check` (verify) and `python data/derive/build.py` (write).
+
+## Error labels (Claude as judge)
+
+```bash
+python eval/judge.py next study_ollama_gemma4_<stamp>.json --n 5   # responses still to label
+python eval/judge.py validate study_ollama_gemma4_<stamp>.json      # check labels vs the codebook
+python eval/judge.py summarize study_ollama_gemma4_<stamp>.json     # tables
+```
+Labels go to `eval/judgements/<results stem>.labels.jsonl`, one per response, in the format of
+codebook section 4. `validate` rejects codes outside the codebook, locations a condition cannot
+have, evidence that is not a verbatim quote, gold references that do not exist, and labels that
+disagree with the runner's grade.
 
 On the CSIS GPU cluster, `eval/cluster/run_study.sh` is a SLURM job. It starts a private
 Ollama server on the job's GPU and runs the study set on each model given, one after another.

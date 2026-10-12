@@ -178,7 +178,9 @@ correctness (calibration).
 The prompts are provider-neutral by construction: no XML-tag conventions, no JSON mode, no
 tool-use instructions, no vendor-specific reasoning directives. Plain `###` sections and
 `key: value` lines parse identically everywhere, and avoid the LaTeX-backslash escaping problems
-that JSON output would create on this dataset. Keep the rest of the call equal too:
+that JSON output would create on this dataset. LaTeX is allowed in free-text working and
+equations (since METHODS_LOG.md step 26); only the `key: value` lines the code reads (SCENE, the
+states, ANSWER) must stay plain. Keep the rest of the call equal too:
 
 - **Temperature** — fix at 0 (or the provider minimum) for the main runs; defaults differ across
   providers. Use a fixed higher temperature only for the stability analysis.

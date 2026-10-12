@@ -648,18 +648,25 @@ automatically after it).
 **Scope.** Experiment 1 only: variants exist for the 6 pilot problems, and lesions run
 automatically only for those 6 (`data/lesions.json`).
 
-## 21. Lesions and variants for all 122 static and dynamic problems, derived by script (in progress)
+## 21. Lesions and variants for all 122 static and dynamic problems, derived by script (2026-10-08)
 
 **What.**
-- Every study problem tagged `dynamic` or `spatial` (122: 68 text, 54 image) gets one lesion
-  (Experiment 1) and one physics-modified variant (Experiment 2). The 8 `plug-in` image problems
-  are left out, as the design intends.
-- New `data/derive/`: one module per topic with a solver per problem, plus `build.py`.
-  `build.py` writes `data/lesions.json`, `data/variants/variants.json` and
-  `data/variants/gold_facts.json`, merging by id; the 6 hand-written pilot entries are kept.
-- Written in topic batches, each reviewed before the next. Batch 1 (Coulomb's law, 13
-  problems): 10 lesions, 3 documented non-lesions, 13 variants.
+- Every study problem tagged `dynamic` or `spatial` (122: 68 text, 54 image) has a lesion
+  decision (Experiment 1) and one counterfactual variant (Experiment 2). The 8 `plug-in` image
+  problems are left out, as the design intends.
+- **Totals:** 98 lesions (92 new + the 6 pilot ones), 24 problems documented as not lesionable,
+  122 variants (68 text, 54 image; 116 new + 6 pilot).
+- New `data/derive/`: one module per topic, each with a solver per problem and an `ITEMS` list,
+  plus `build.py`, which checks everything and writes `data/lesions.json`,
+  `data/variants/variants.json` and `data/variants/gold_facts.json` (merging by id; the 6
+  hand-written pilot entries are kept). `show.py` prints a problem with its key and gold facts.
+- Eight topic batches: `coulomb` (13), `fields` (21), `gauss` (17), `kinematics` (15),
+  `energy` (11), `momentum` (19), `orbits` (7), `misc` (13).
 - `data/lesions.json` gains `not_lesioned`: problems with no usable lesion, and why.
+- `eval/run_pilot.py --set study` now runs both experiments: the 130 originals and the 122
+  variants, 756 model calls per model (lesions follow automatically). The self-test checks that
+  every dynamic/spatial original has exactly one variant and that each variant's answer differs
+  from its original's beyond tolerance.
 
 **Checks, run by `build.py` before anything is written.**
 - Each solver must reproduce the SciBench answer key within 5%, through the runner's own loader
@@ -668,6 +675,44 @@ automatically only for those 6 (`data/lesions.json`).
   and `ORIGINAL_RECALLED` stay detectable.
 - A variant's unit must carry the power of ten its `answer_number` assumes; every written
   variant is loaded back through the runner and must give the intended answer.
+- **Gold text against the solver:** some number in each variant's evolution facts must equal the
+  solver's answer within 1% (allowing SI prefixes). Added after it caught hand-written gold text
+  that disagreed with the computed answer (2.30~v1 said 86.9 m, the solver 87.9 m; 21.71~v1 was
+  off by 10^3). Coverage is reported at the end: 122/122.
+
+**Why the 24 non-lesions.** No lesion is better than a meaningless one:
+- answer fixed by symmetry, unmoved by any single number (104, 121, 21.71, 88, 105, 111, 112);
+- no numeric given at all (86, 110, 114, 122, 9.36, 113);
+- over-determined, so a single change makes the state contradict itself (22.73, 2.24 B, 9.34 B,
+  9.66 B);
+- every number shared by two givens, so the change cannot be applied unambiguously (102, 107,
+  13.6, 6.14);
+- answer insensitive at 5% (3.44: a ratio near 1; 69.3: the column moves the freezing point by
+  0.07 K).
+
+**Model fits recorded in the gold notes.**
+- 9.64 B/C (rocket with constant-density drag): the keys (890, 950 km) are reproduced with an
+  effective density of 1.5 kg/m^3 (884, 937 km); sea-level 1.29 kg/m^3 gives 955 and 1022 km.
+  Lesion and variant answers use the same fit, so they are graded under the key's own model.
+- 9.66 A/B use 1.2 kg/m^3 (134 m/s and 113 m vs keys 131 and 108); 10.18 uses first-order
+  Coriolis (272 m vs key 260); 2.24 B uses the slope route (15.35 vs 15.6). All within 5%.
+
+**Weaker lesions, kept and marked in their `why`.** A few lesions change the answer in
+proportion to the changed given (4.06 turn time, 115 plate gap, 23.41 kinetic energy, 22.55
+transit time, 2.6 B speed): they still test whether stage 2 reads its state, but the new answer
+can be had by rescaling. Where a nonlinear lesion existed, it was preferred.
+
+**Variant choices.**
+- Each variant changes the physics, not just a number: a sign or position that moves the
+  solution to another region, an added body or sheet, a different contact or sharing sequence,
+  inelastic instead of elastic, a moving plate, a payload, a different lattice, a regime change
+  (ice left unmelted, a car whose wheels move in antiphase, static friction overcome).
+- Where a first choice failed a check, it was replaced, not loosened: 99~v1 (5.7% from the
+  original), 9.66~v1 (gravity changed the answer by 4%), 145~v1 (the 10 deg bank needed negative
+  lift at 28.6 m/s, so the limiting speed was raised to 35.0 m/s), the 9.64 payload (5000 kg moved
+  part B by only 5.3%; 30000 kg used).
+- Variants avoid the textbook's own follow-up parts (104 "one ion missing", 21.71 at 2.00R,
+  88 at 2.00 mm, 97 at 5.00 R1), which a model may have memorized.
 
 **Why.**
 - Answers derived by hand for 232 items would be unauditable. A solver that reproduces the
@@ -676,9 +721,6 @@ automatically only for those 6 (`data/lesions.json`).
   kept; these are.)
 - Lesions are chosen so the new answer needs the physics redone, not just rescaled (the rule
   from step 13).
-- **No lesion is better than a meaningless one.** Three batch-1 problems get none:
-  104 and 121 have answers fixed by symmetry (0), which no single numeric change moves; 86's
-  only given is a relation (L23 = L12) with no number for the runner to change.
 - Lesion values that the model would write with a sign (e.g. -200 nC) are matched with the
   sign. If a model writes them differently, the runner skips the lesion as ambiguous rather
   than guessing.
@@ -686,3 +728,805 @@ automatically only for those 6 (`data/lesions.json`).
   model may have memorized.
 - A variant with more than one valid answer is restricted in its text until the answer is
   unique (82~v1: two zero-force points; the text names the interval).
+
+## 22. Paper: dataset section written (`paper/main.tex`, Section 2)
+
+**What.**
+- New Section 2, "The PhysState Dataset": source (SciBench), problem selection (textbooks,
+  figure problems, text problems, regime tags, study set, `image_needed`), preprocessing
+  (answers and units, answer-key errors, figures), then one subsection each for gold facts,
+  question stems, lesions and counterfactual variants, with the selection criteria and the
+  reason for each.
+- Table 1: study-set composition (text/image × dynamic/spatial/plug-in). Lesion and variant
+  counts are `\tbd{}` until step 21 is finished (16 lesions and 19 variants exist so far).
+- Table 2: one problem (`class` 2.24, the skier) through every annotation: original, regime,
+  gold facts, stem, lesion (run-out 70 → 140 m, mu 0.124), variant (5.0 deg uphill, mu 0.140).
+- Introduction edited so that *given*, *gold facts*, *lesion* and *counterfactual variant* are
+  each defined in one line at first use; "physics-modified variants" is now "counterfactual
+  variants" throughout, matching Section 2.
+- Abstract and introduction no longer say "four undergraduate physics textbooks" (see below).
+
+**Why.**
+- The user asked that every term be defined before it is used.
+- "Counterfactual variant" ties Experiment 2 to Wu et al. (NAACL 2024), whose counterfactual
+  task variants are the closest prior design.
+
+**Facts checked while writing.**
+- Against SciBench's paper (arXiv 2307.10635v3): 869 problems, 177 with figures, answers stored
+  as value + LaTeX with a separate unit, 5% relative tolerance, all free-response.
+- **Correction to README.md:** SciBench's `class` is Thornton & Marion, *Classical Dynamics of
+  Particles and Systems* (not Morin), and `matter` is Atkins et al., *Physical Chemistry:
+  Quanta, Matter, and Change* (not Chabay & Sherwood, *Matter and Interactions*). `thermo` is
+  Engel & Reid. Two of the four retained books are therefore physical chemistry texts; the paper
+  says so and gives the reason they are kept. README.md itself is not yet corrected.
+- Recomputed from the data: study set by source fund 83, class 37, matter 8, thermo 2; figure
+  size over the 62 study images median 486 x 327 px, smallest 143 x 106; 2 of them are JPEGs
+  named `.png` (the third is in `problem_solution/`, which is not used).
+- Image tags carry no justification or confidence (only the text tags do), so the paper does not
+  claim one for every tag.
+
+**Open.**
+- Who wrote the tags and gold facts (and whether they were human-checked) must be stated in the
+  paper, and in ARR's AI-use disclosure if an LLM was involved. The section currently says "we".
+- Section 2 is about 2.7 pages; with an 8-page limit, preprocessing details, stem rules and the
+  criteria lists are candidates for an appendix.
+
+## 23. Judge script: Claude as the error judge (`eval/judge.py`)
+
+**What.**
+- The judge is Claude, working in a session, not a model called through an API. `eval/judge.py`
+  handles everything around the labelling:
+  - `next <results>`: shows the next unlabelled responses with what the judge needs: problem text
+    (or the variant's), figure path, ground truth and prediction, gold facts (and, for a variant,
+    what changed), the full response, and for stage 2 the stage-1 state it was given;
+  - `validate <results>`: checks every label against the codebook (below);
+  - `summarize <results>`: location x condition tables per set and experiment, skills, flags,
+    regimes, and the list of `GOLD_DISPUTE`s for human review;
+  - `packets <results>`: dumps all judge inputs as JSONL.
+- Labels: `eval/judgements/<results stem>.labels.jsonl`, one record per response in the codebook's
+  section 4 format, plus a `key` (condition | problem, and lesion id | arm for lesions).
+- What is judged: every response with a raw answer, except lesion arms, which are graded
+  automatically; only lesioned arms with outcome `other` are judged (codebook section 1).
+
+**What `validate` enforces.**
+- Exactly one label per judgeable response, and none for responses that do not exist.
+- Codes from the codebook only; location allowed for the condition (no EVOLUTION in A; S1 has
+  no DERIVATION or ANSWER; S2 has no SCENE, REGIME or EVOLUTION); SCENE.figure only on image
+  problems; ORIGINAL_RECALLED and CHANGE_MISSED only on Experiment 2, and ORIGINAL_RECALLED only
+  where the runner found the original's answer.
+- Evidence quoted verbatim from the response (rule 0.2); gold_ref pointing at a gold fact that
+  exists (rule 0.3); `correct` agreeing with the runner; location NONE on a wrong answer only with
+  a flag; confidence in [0, 1]; the codebook version matching the codebook file.
+- Tested on the 2026-10-07 gemma4 pilot file: a well-formed label passed, and a deliberately
+  broken one was rejected on all seven faults.
+
+**Why.**
+- The user chose Claude as the judge. Without an API call there is no transcript of the
+  judging itself, so the checkable parts of each label (codes, quotes, gold references) are
+  enforced by script, and the labels are kept as data next to the results they describe.
+- Self-preference: none of the models under test is a Claude model, so the codebook's
+  section 6.5 check (a second judge for same-family models) does not apply.
+
+**Open.** The codebook is still v0.1. Its own plan is to open-code the pilot responses, revise,
+and freeze v1.0 before judging the full run; labels record the version, so v0.1 and v1.0 labels
+are never pooled.
+
+## 23. Paper: shorter abstract and introduction; new Related Work section
+
+**What (`paper/main.tex`).**
+- Abstract cut from about 270 to about 170 words (placeholders included): motivation, the
+  question, the dataset, the four tests in plain words, then the findings placeholder.
+- Introduction cut from about 1,450 to about 700 words: math progress vs the physics gap, the
+  mental-simulation motivation, why final-answer accuracy cannot settle the question, the
+  research question with one-line definitions (gold facts, given, lesion, counterfactual
+  variant), findings placeholder, four contributions.
+- New Section 2, Related Work, five short paragraphs: physics and science benchmarks; physical
+  understanding in VLMs; reasoning through intermediate states; mental simulation in humans;
+  faithfulness and contamination. All prior-work detail moved here from the introduction. Now
+  also cites CLEVRER, Physion and PhysBench (already in the .bib, previously uncited).
+- Removed from the introduction, to be described in the Experiments section: the
+  verbosity-matched algebraic control, the two-stage pipeline, and the comparison of our lesions
+  with Lanham et al. (that comparison is also kept briefly in Related Work).
+- The Dataset section is now Section 3; its forward references to the protocol now point to
+  Section 4 (Experiments). The end-of-file stub lists what Section 4 must cover.
+
+**Why.** The user asked for a shorter abstract and introduction, with related work in its own
+section and protocol details in the Experiments section.
+
+**Checked.** Compiles with no undefined references or citations; all 41 cited keys are in
+`references.bib`.
+
+## 24. Paper: removed the "mental simulation in human problem solving" paragraph from Related Work
+
+**What.** Deleted that paragraph from Section 2 at the user's request. Its citations of Chi et
+al. (1981), Larkin & Simon (1987) and Johnson-Laird (1983) are now uncited (the entries stay in
+`references.bib` and are simply not printed). Hegarty (2004) and Battaglia et al. (2013) are
+still cited in the introduction, which carries the mental-simulation motivation.
+
+**Why.** User's decision: Related Work stays focused on LLM and VLM literature.
+
+## 25. Paper: question stems shortened; lesion and variant criteria as run-in paragraphs
+
+**What (`paper/main.tex`, Section 3).**
+- The user removed some paragraphs themselves (among them "Answer-key errors" in
+  Preprocessing); those edits are kept as they are.
+- Question Stems (3.5): three paragraphs (definition, rationale, three writing rules) condensed
+  into one. Kept: what a stem keeps and replaces, its use in the two-stage call, why it makes
+  the state the only route to the answer, and the script check that no number survives.
+- Lesions (3.6) and Counterfactual Variants (3.7): the numbered lists became running
+  paragraphs, with each criterion's bold lead and inline numbering (1)-(4) and (1)-(5). Content
+  unchanged.
+
+**Why.** User request: a shorter stems section and less space spent on lists.
+
+**Checked.** Compiles with no undefined references; the paper is now 8 pages including
+references.
+
+## 26. Paper: Experiments section (methodology, setup, results skeleton)
+
+**What (`paper/main.tex`, Section 4).**
+- 4.1 The structured state: the sections (FRAME, SCENE, REGIME, initial / intermediate / final
+  states, checks, answer), times vs construction steps, and the two rules that make the state an
+  experimental object (SCENE holds every given; the target is written as TARGET). Why
+  `key: value` text rather than JSON.
+- 4.2 Conditions (Table 3): S, A as the verbosity-matched control (S - A defined as the
+  simulation effect), S1 -> S2; the shared invariant prompt core.
+- 4.3 Experiment 1 measures: accuracy and the simulation effect (differential prediction:
+  dynamic > spatial, about 0 on plug-in); state accuracy (first-error location, perception vs
+  construal); sufficiency (S2 vs S, split by figure-needed); the lesion procedure (cut after
+  REGIME, control and lesioned arms, applied only when the value occurs once, counted only when
+  the control is correct; tracked / unchanged / other; overrides reported separately); natural
+  dissociation.
+- 4.4 Experiment 2 measures: paired accuracy drop, recall rate, where variant errors begin,
+  simulation effect on variants vs originals. Lesions on originals only.
+- 4.5 Error labels: LLM judge (Claude; model and version left as `\tbd{}`), the three codebook
+  axes, verbatim quotes and gold references checked by script, gold disputes resolved by a
+  human, codebook frozen before the full run, about 150 human labels with Cohen's kappa,
+  self-preference caveat.
+- 4.6 Setup: models `\tbd{}`; temperature 0, one output limit (4,000, the runner default, left
+  as `\tbd{}` to confirm), 16,384-token context for local models, native reasoning off or
+  recorded as a covariate, finish reason and token counts stored, truncation graded wrong.
+- 4.7 Results: skeleton Tables 4 (accuracy by condition, text / image) and 5 (lesion outcomes)
+  and one placeholder paragraph per measure.
+- New citations, each checked: Zheng et al. 2023 (LLM-as-a-judge, NeurIPS D&B), Panickssery et
+  al. 2024 (self-preference, NeurIPS 2024, pp. 68772-68802), Cohen 1960 (kappa; Crossref).
+- The forward references in Sections 1 and 3 that were `\tbd{4}` / `\tbd{X}` now point to the
+  new subsections.
+
+**Dataset section brought up to date with step 21.**
+- Table 1: lesions 58 text / 40 image (98); variants 68 / 54 (122). Contributions list: 98
+  lesions, 122 variants.
+- Lesion criterion (2) ("redo the physics, not rescale") now says nonlinear lesions are
+  preferred and that 5 of the 98 are proportional and marked (4.06, 23.41, 22.55, 115, 2.6 B).
+- The no-lesion paragraph now gives all five reasons for the 24 non-lesions, not just two.
+
+**Why.** User request: methodology, setup and results all go in one Experiments section.
+
+**Open.**
+- The body runs onto page 9 before the references: over the 8-page limit before any results
+  are written. Candidates for the appendix: Preprocessing (3.3), the worked example (Table 2),
+  the state description (4.1), Natural dissociation.
+- The step-20 log counts "390 calls per model" for 130 problems x 3 conditions, which counts
+  S1 -> S2 as one call; the paper describes scale without a total so as not to repeat this.
+
+## 27. Paper: authors added; de-anonymized
+
+**What (`paper/main.tex`).**
+- `\usepackage[review]{acl}` → `[preprint]`. Review mode always prints "Anonymous ACL
+  submission" in place of the authors (and adds line numbers); preprint mode shows the authors
+  and keeps page numbers. The header comment says to switch back to `review` for an anonymized
+  ARR submission.
+- Authors: Yash Sinha (Dept. of CSIS, BITS Pilani) and Hamza Najfi (2023A7P0673P, BITS Pilani),
+  side by side, with a centred italic line below: "Submission in partial fulfilment of CS F376
+  Design Project".
+
+**Why.** User request: the paper is being submitted for the CS F376 Design Project.
+
+**Note.** A NAACL/ARR submission must be anonymous: revert to `review` mode and remove the
+course line before submitting there.
+
+## 24. Output limit raised to 8,000 tokens; first full gemma4 run resumed (2026-10-09)
+
+**What happened.** SLURM job 12981 (submitted 2026-10-08 with the step-20 code, Experiment 1
+only) was meant to be cancelled when the lesions and variants were started, but the cancel never
+reached the cluster. It got a GPU at 01:54 on 2026-10-08 and ran for its full 10-hour limit
+(TIMEOUT). Output: `study_ollama_gemma4_20261008_015438.json`, 506 responses, 127 of the 130
+originals, no failed calls, 81 of 380 graded answers correct; the lesions never ran. The prompts
+and data it used are unchanged, so the file is kept and the run is resumed rather than repeated.
+
+**Truncation: diagnosis.** 12 of the 506 responses (2.4%) stopped at exactly 4,000 output tokens,
+the runner's `--max-tokens`: 7 simulation, 3 stage 2, 2 algebraic, no state_only.
+- Not thinking: no record has hidden reasoning (thinking is off, step 14). With thinking off,
+  gemma4 reasons in the visible answer.
+- Not the context window: the longest prompt was 2,442 tokens, the window 16,384.
+- 11 of the 12 were still working: re-deriving, second-guessing ("Wait, the total charge must be
+  conserved", "Final attempt based on..."), several on awkward problems (22.73 is
+  over-determined; 9.22 B). One (8.42, stage 2) was a repetition loop: one line 96 times.
+- The limit was tight even for responses that finished: the longest used 3,916 tokens.
+
+**What changed.**
+- `--max-tokens` default 4,000 -> 8,000; `run_study.sh` passes it explicitly. 8,000 + the longest
+  prompt fits the 16,384-token context.
+- Every record now stores `max_tokens` and `temperature`, so a file that mixes runs shows which
+  limit produced each response.
+- `--resume` now re-runs truncated calls as well as errored ones. They are removed from the
+  results file before the run (the original is kept as `<file>.pre-resume-<stamp>.bak`), so each
+  (condition, problem) has exactly one record; a redone stage 1 takes its stage 2 with it.
+  Tested on a fake file: exactly the errored/truncated calls and the dependent stage 2 were
+  queued again.
+- `--num-thread` (Ollama): `run_study.sh` passes the job's `$SLURM_CPUS_PER_TASK`.
+
+**Why.**
+- Most of the 12 would probably not finish with more room (the loop certainly not), so the
+  direct gain on them is small, perhaps 4 responses. The limit was raised for what has not run
+  yet: the 122 variants are unfamiliar setups, likely to need more working, and the
+  simulation condition, the one the study is about, writes the longest responses.
+- A truncated response is graded wrong, which mixes "could not solve" with "ran out of room".
+- The limit must be the same for every model and condition, so it is fixed now, before the full
+  run, and the 12 are re-run so all responses share it. At temperature 0 a response that
+  finished under 4,000 tokens is unchanged under 8,000.
+- No repetition penalty or other sampling change: that would alter generation part-way through
+  the study.
+- Paper, Setup ("Decoding"): updated to 8,000 tokens, with this reason.
+
+**Speed, and the CPU threads.** Job 12981 ran at about 15 tokens/s (mean 71 s per call), slow
+for a 6.6 GB model fully on an A100 (all 42 layers offloaded). Most likely cause: Ollama's runner
+started 64 threads (sized to the node's 64 cores) inside a 4-CPU SLURM allocation. The cluster
+confines jobs with cgroups (`task/cgroup`), so oversubscription slows only our job and cannot
+affect other users. Nodes: 2 x AMD EPYC 7502, 64 cores / 128 threads, 240 GB RAM, 2 A100s.
+The resumed job requests 16 CPUs, 24 GB (peak use was 11.4 GB), 16 h on `gpu-1day`, within the
+partition's caps (48 CPUs, 96 GB per node) and our login's (64 CPUs, 128 GB, shared with another
+student's jobs, which use 20). Whether this fixes the speed is checked on the first calls.
+
+## 25. First full gemma4 run complete; outputs are not reproducible between runs (2026-10-09)
+
+**Run.** SLURM job 13083 resumed `study_ollama_gemma4_20261008_015438.json` and finished in
+1 h 18 min (COMPLETED, exit 0). It removed and re-ran the 12 truncated calls (backup:
+`...pre-resume-20261009_160147.bak`), finished the originals, ran all 122 variants, then the
+lesions (`lesion_ollama_gemma4_20261009_171105.json`).
+- Main file: 1,008 records = 252 problems x 4 calls, one per (condition, problem), no errors, no
+  hidden reasoning, **none truncated** (all `finish_reason: stop`). 494 records come from job
+  12981 (4,000-token limit, 4 CPUs), 514 from job 13083 (8,000, 16 CPUs); `max_tokens` marks which.
+- **Speed: 154.7 tokens/s (8.1 s per call) vs 15.1 in job 12981.** Setting `--num-thread` to the
+  job's CPUs (step 24) was the fix: a 10x speed-up. A full gemma4 run now takes about 2 hours.
+
+**Correction to step 24.** Step 24 (and, briefly, the paper) said a response that finished under
+4,000 tokens would be unchanged under 8,000, because decoding is at temperature 0. That holds
+only for an identical run. **8 of the 12 re-runs diverged from the truncated originals within
+their first 300 characters**, and all 12 finished well under 4,000 tokens this time (441 to
+2,866). So outputs are not reproducible between runs on this stack. Likely causes, not isolated:
+the speculative-decoding draft model Ollama loads for gemma4 (`--spec-type draft-mtp`), and the
+different thread count and batching. Consequences:
+- The 12 re-runs are new samples, not continuations; the paper now says so.
+- What is true and stated in the paper: no reported response reached its output limit.
+- Run-to-run variability must be measured (re-run a sample of problems and compare), and it
+  bounds how small an effect (e.g. S - A) can be called real. TODO "state stability" now applies
+  to whole responses, not only states.
+
+**First results, gemma4 (not yet judged, format violations not yet reviewed).**
+| | algebraic | simulation | answer_from_state |
+|---|---|---|---|
+| Exp. 1, originals (130) | 25 (19%) | 23 (18%) | 34 (26%) |
+| Exp. 2, variants (122) | 15 (12%) | 15 (12%) | 21 (17%) |
+- 41 of 756 graded responses have no parseable answer (32 of them in simulation); 582 give a
+  wrong number, of which 26 are off by an exact power of ten and 29 within 10%.
+- Variants: 24 of 366 answers equal the original problem's answer (`matches_original`).
+- Format compliance is poor: LaTeX in 361 responses, the "The answer is" line missing in 188,
+  FLAGS missing in 106, state keys inconsistent across states in about 100.
+
+**Lesions.** 98 specs: 53 skipped (23: the given's value does not occur in the model's SCENE,
+e.g. after a unit conversion; 30: it occurs 2 or more times), 45 applied. The control arm was
+correct in only 12, so only 12 lesions are interpretable: 7 tracked, 1 unchanged, 4 other; no
+overrides. Per the design, skipped lesions need hand-applied versions, and the low control
+accuracy limits what the lesions can show for this model.
+
+## 26. Format violations: diagnosis, five fixes, and a 30-problem test (2026-10-10)
+
+**Question.** The first full gemma4 run (step 25) broke the output format often (simulation:
+11% of responses clean). Small model, or prompts and parser?
+
+**Diagnosis (on the 1,008 gemma4 responses, no model calls).**
+- Compliance falls with response length: LaTeX in 40% of simulation responses under 1,000 tokens,
+  88% above 3,000; the missing "The answer is" line 27% -> 53%. That is the small-model signature.
+- But the largest single failures had prompt or parser causes:
+  - 15 of 32 simulation responses graded "no answer" had one, under a heading written `ANSWER`
+    without `###`.
+  - 83 of 89 state-only responses "missing FLAGS" had them: the model wrote `### STATE_REVISED`
+    (an optional section the template placed before FLAGS), left it empty, then `FLAGS` without
+    `###`.
+  - LaTeX was almost all in free-text working (DERIVATION, SOLVE, CHECKS, FLAGS), which no code
+    reads; only 16 of 252 SCENEs had any. The "no LaTeX" rule was ours, not SciBench's (whose own
+    answer format, `\boxed{}`, is LaTeX), and our inputs are SciBench's LaTeX problem text.
+  - The lesion skips were not LaTeX. 23 were "not found" because the model converted givens to SI
+    (10 cm -> 0.10 m; the prompt's core said "work in SI", its SCENE rule "as the problem gives
+    them"); most of the 30 "ambiguous" were one given written twice, as a property and again as
+    `given.<property>`.
+
+**Fixes, each tested.** Prompt version: git 3e07c52 (old) -> fingerprints below (new).
+1. **LaTeX allowed in working** (core line, identical in all four prompts). The checker flags
+   LaTeX only in the `key: value` lines the code reads (SCENE, states, ANSWER). Re-scored on the
+   old responses: LaTeX violations 361 -> 43; clean responses e.g. algebraic 151 -> 225.
+2. **Unit-aware lesion matcher.** A given matches as written or as its SI value, and is replaced
+   in the same form; several hits count as one given when they share a key once `given.` is
+   removed (all are changed). Different keys with the same value stay ambiguous and skipped.
+   On the old stage-1 states: applicable lesions **45 -> 68 of 98**. The two the old matcher
+   applied and the new one skips (136, 38.3) were cases where it changed one copy of a given and
+   left another, i.e. a self-contradictory state.
+3. **SCENE copies givens in the problem's unit, never repeated under `given.`** (core SI line:
+   "except where a rule below asks you to copy a value as the problem states it"; SCENE rules and
+   the `given.` template line in simulation and state-only).
+4. **Bare section headings parsed.** A known section name alone on a line opens that section
+   and is flagged ("section heading without ###"). Re-graded: simulation unparseable answers
+   **32 -> 0**, correct **38 -> 48**; no prediction changed in other conditions.
+5. **State-only: STATE_REVISED moved after FLAGS** ("ends with FLAGS, or with STATE_REVISED when
+   a check failed").
+- Every record now stores `prompt_md5`, a fingerprint of its system prompt (old: 43fd41bc68,
+  781ac21fed, 514b73aaec, 4345dca31a; new: dd09939932, 1e676b3f7f, e3c47ff7f8, 10cb36e7e6 for
+  algebraic, simulation, state_only, answer_from_state).
+- `eval/compare_format.py`: two results files on their shared problems, scored with the current
+  checker and parser.
+
+**Test (prompt fixes 1, 3, 5).** Job 13100: gemma4, new prompts, 30 originals that carry a
+lesion (15 text, 15 image, `random.Random(26)`), 19.5 min. Old vs new, same 30 problems, same
+scoring (counts of 30):
+| condition | clean | bare heading | missing section | SCENE repeats | correct |
+|---|---|---|---|---|---|
+| algebraic | 26 -> 27 | 2 -> 1 | 0 -> 0 | - | 6 -> 7 |
+| simulation | 10 -> 9 | 3 -> 3 | 8 -> 12 | 12 -> 12 | 5 -> 3 |
+| state_only | 9 -> 14 | **12 -> 0** | 5 -> 8 | 11 -> 14 | - |
+| answer_from_state | 10 -> 14 | 3 -> 4 | 0 -> 0 | - | 5 -> 7 |
+- Fix 5 works: state-only FLAGS always present (3 -> 0 missing), no bare headings.
+- **Fix 3 did not work:** `given.` repeats are unchanged (SCENE lines that repeat a property:
+  36 -> 44 in state-only) although the rule now names them explicitly; SI conversion was rare in
+  this sample either way. The matcher (fix 2) handles both, so lesions do not depend on it:
+  applicable 18 -> 20 of 30 lesions.
+- Missing sections are now almost all STATE_INTERMEDIATE_1 (simulation 8 -> 11) and STATE_FINAL;
+  with n = 30 that change is within noise, and no fix targeted it.
+- Accuracy differences at n = 30 are noise (and outputs vary between runs, step 25).
+
+**Reading.** Prompt and parser problems caused the largest failures, and fixes 1, 2, 4 and 5
+removed them. What remains, despite explicit rules (repeated givens, a skipped intermediate
+state, inconsistent state keys, the missing "The answer is" line), looks like gemma4's limited
+instruction following; a larger model under the same prompts would confirm it.
+
+**Consequence.** The prompts changed, so the step-25 gemma4 responses (old prompts) are not
+comparable with responses under the new prompts; gemma4 must be re-run in full before
+cross-model comparison (about 2.5 h). The old file stays as the record of the old prompts.
+
+## 27. Model or prompt? qwen3.8:27b on the same 30 problems (2026-10-10)
+
+**What.** qwen3.8:27b (27.3B, Q4_K_M, 17.7 GB, vision) pulled to the scratch store with
+`/scratch/users/yashsinha/F20230673/pull_model.sh` (scratch use now 25 of 100 GB; gemma4 kept;
+llama4:scout, 67.4 GB, would still fit). Run on the step-26 sample (30 originals, new prompts),
+job 13101, 34 min: 120 calls, no errors, none truncated, no hidden reasoning, 63 tokens/s, all 66
+layers on the GPU, 40 GB RAM requested.
+
+**Result: same prompts, same problems, same scoring (counts of 30).**
+| condition | clean (gemma4 / qwen) | missing "The answer is" | missing section | SCENE repeats | inconsistent state keys | correct |
+|---|---|---|---|---|---|---|
+| algebraic | 27 / **30** | 1 / 0 | 0 / 0 | - | - | 7 / **14** |
+| simulation | 9 / **19** | 8 / 0 | 12 / 0 | 12 / 4 | 7 / **11** | 3 / **7** |
+| state_only | 14 / **17** | - | 8 / 0 | 14 / 5 | 2 / **7** | - |
+| answer_from_state | 14 / **30** | 12 / 0 | 0 / 0 | - | - | 7 / **21** |
+Mean output tokens are lower for qwen (565-843 vs 892-1542). Lesions: qwen 21 of 30 applied, control
+correct in 16, **15 tracked**, 1 other, none unchanged; gemma4 20 applied, control correct in 6.
+
+**Reading.**
+- Under identical prompts qwen3.8 follows almost every rule gemma4 broke (answer line, sections,
+  headings, repeated givens). So the violations that survived the step-26 fixes were mainly
+  gemma4's instruction following, not the prompts.
+- One rule both models break, qwen more often: **identical keys in every state** (simulation 11 of
+  30, state-only 7). That is a candidate prompt problem (e.g. static problems, where states are
+  construction steps that naturally add new quantities); to be examined before the full runs.
+- Stage 2 is the most accurate condition for qwen (21 of 30, vs 7 in simulation). Not a finding
+  yet (n = 30, outputs vary between runs), but worth watching: answering from a written state
+  beat writing the state and answering in one call.
+- With 16 interpretable lesions and 15 tracked, qwen's answers in stage 2 follow its state; the
+  lesion test is only informative for a model that solves the control arm.
+
+## 28. Full runs under the step-26 prompts: gemma4 complete, qwen3.8 crashed and resumed (2026-10-10)
+
+**What.** Two SLURM jobs started at 01:59, one GPU each (prompt fingerprints dd09939932,
+1e676b3f7f, e3c47ff7f8, 10cb36e7e6; `--max-tokens 8000`; `--num-thread` = job CPUs).
+- **gemma4, job 13103: complete** in 2 h 29 min. `study_ollama_gemma4_20261010_015948.json`:
+  1,008 records (252 problems x 4 calls), no errors, no duplicates; 2 responses reached the
+  8,000-token limit (kept as truncated). Lesions (`lesion_ollama_gemma4_20261010_041415.json`):
+  68 of 98 applied, 30 skipped, as predicted from the step-26 matcher.
+- **qwen3.8:27b, job 13104: crashed** after 11 min, at problem 16 of 252 (21.63, simulation).
+  Ollama answered HTTP 500 after 240 tokens of normal generation; its log shows no error and the
+  job peaked at 6.6 GB RAM with all layers on the GPU, so not memory. The runner's error
+  formatter expected OpenRouter's `{"error": {...}}` and raised on Ollama's `{"error": "..."}`,
+  killing the run and hiding the message. SLURM still reported COMPLETED because the job script
+  continues past a failed model.
+
+**Fix (`eval/run_pilot.py`).**
+- `describe_http_error` accepts Ollama's string errors and any other body, and never raises.
+- `run_one` turns any unexpected exception in a call into that call's error record, so one bad
+  call cannot end a run; `--resume` re-runs error records.
+- Self-test: an Ollama-style 500 is reported, not raised.
+
+**Resumed** as job 13114 (`RESUME=1`, keeps the 61 records already written). The 500's own
+message will now be recorded if it recurs; its cause (likely Ollama's output parser for
+qwen3.8, which has tools/thinking modes) is not yet known. Job 13114 is queued behind the shared
+login's other GPU jobs (AssocGrpGRES).
+
+## 29. gemma4 full-run analysis (step-26 prompts), before error judging (2026-10-10)
+
+**What.** New `eval/analyze_run.py <study> [<lesions>] [--compare <older study>]`: re-grades every
+response with the current parser; accuracy by experiment x condition x set/regime; paired S vs A,
+S2 vs S and original vs variant with an exact sign test (McNemar); lesion outcomes; format
+compliance. Run on `study_ollama_gemma4_20261010_015948.json` + its lesion file.
+
+**Results (gemma4, one run).**
+- Accuracy, originals: A 31/130 (24%), S 26 (20%), S2 34 (26%). Variants: A 17/122 (14%), S 14
+  (11%), S2 26 (21%). Mean output tokens A 1207, S 1641 (S/A 1.36, inside the 0.7-1.4 band).
+- **S - A: no simulation effect on originals** (S right only 14, A right only 19, p = 0.49).
+  Variants by regime: dynamic S 10 vs A 3 (p = 0.065), spatial S 4 vs A 14 (p = 0.021): the
+  direction the differential prediction expects, but only on variants, not on originals.
+- **Sufficiency: S2 at least as accurate as S everywhere** (originals 34 vs 26, p = 0.20;
+  variants 26 vs 14, p = 0.029). Problems whose figure is needed are near floor in both (S2 2/26,
+  S 1/26): perception, not the protocol, is the bottleneck there.
+- **Variants:** accuracy drops from originals in A (30 -> 17 of 122, p = 0.041) and S (24 -> 14,
+  p = 0.087), not in S2 (30 -> 26). Only 7-12 of 122 variant answers equal the original's answer,
+  so the drop shows little sign of recall; variants were not difficulty-matched, so a drop alone
+  does not separate memorization from harder problems.
+- **Lesions:** 68 of 98 applied; the control arm was right in only 14, so 14 are interpretable:
+  tracked 6, unchanged 2, other 6 (dynamic 5 of 7 tracked; spatial 1 of 7).
+- **Format (S):** 17% clean; the commonest breaks are a missing STATE_INTERMEDIATE_1 (85), the
+  missing "The answer is" line (83), inconsistent state keys (80). S1: TARGET never written in 79.
+
+**How much to trust it.**
+- About 20 p-values were computed; none survives a Bonferroni correction (0.05/20 = 0.0025).
+  Read the p < 0.05 results as leads.
+- Run-to-run variation is of the same size as these effects: against the step-25 run (old
+  prompts), same problems, originals A 25 -> 31, variants S 21 -> 14 and S2 21 -> 26 (prompt
+  change and run-to-run variation together). Repeat runs are needed before any effect is claimed.
+- gemma4 is near floor (11-26%), which leaves little room for condition effects and makes the
+  lesion test weak (14 interpretable).
+
+## 30. qwen3.8 full run; condition S is crippled by its own TARGET rule (2026-10-10)
+
+**Run.** Job 13114 (resume of 13104), 3 h 31 min: 1,008 records, no duplicates, 1 truncated, no
+hidden reasoning. **5 errors, all simulation: "HTTP 500: prediction aborted, token repeat limit
+reached"** (21.63, 97, 21.61~v1, 21.63~v1, 119~v1), each failing all 6 retries. That is Ollama's
+guard against generation loops, so the step-28 500 was qwen looping, the same failure as
+gemma4's 96 repeated lines (step 24). These are model failures, scored as wrong. Lesions: 67 of
+98 applied.
+
+**Results (qwen3.8:27b, one run, `eval/analyze_run.py`).**
+| | A | S | S2 |
+|---|---|---|---|
+| originals (130) | 67 (52%) | 41 (32%) | 77 (59%) |
+| variants (122) | 54 (44%) | 22 (18%) | 75 (61%) |
+- S < A everywhere (originals 11 vs 37 discordant, variants 9 vs 41; p < 0.001), and S2 > S
+  everywhere (44 vs 8; 58 vs 5; p < 0.001), including image problems whose figure is needed
+  (S2 13/26 vs S 5/26), though S2 never sees the figure.
+- Variants: S2 does not drop (72 -> 75 of 122), A drops slightly (63 -> 54, p = 0.25), S drops
+  (37 -> 22, p = 0.008). Variant answers equal to the original's answer: A 6, S 15, S2 7 of 122.
+- **Lesions: 49 interpretable (control right), 42 tracked, 3 unchanged, 4 other**; no overrides.
+  For qwen, stage 2's answer follows its state.
+- Format: A 99% and S2 98% clean; S 62%, S1 55% (state-key consistency; S1 TARGET missing 58).
+
+**Why S is low: a design flaw, not a finding.** The S prompt says "Write TARGET for the quantity
+the problem asks for wherever it appears in a state, and give its value only in ANSWER", and,
+unlike A (SOLVE) and S2 (DERIVATION), S has no section where the final computation is written.
+So the final state holds TARGET, and the number is produced only in the ANSWER line:
+- qwen: in S the answer value appears nowhere before ANSWER in 170 of 237 responses, and those are
+  right 19% of the time, vs 37% when it is written out. In A and S2 it is written out in 212/249
+  and 243/244.
+- gemma4: S answers that appear only in ANSWER are right 4 of 126 times (3%).
+- Example (qwen, 3.01): `STATE_FINAL: position: (TARGET, 0, 0) km`, CHECKS all "pass", then
+  `value: 5.732` with no working (truth 4.8).
+The TARGET sentinel exists to stop the state-only stage leaking the answer to stage 2 (state
+schema, "Why these constraints"). In the single-call S condition there is nothing to leak, and
+the rule contradicts S's own task ("read the answer off the evolved representation").
+**Consequence: S - A as measured is not a simulation effect;** it is the cost of computing the
+answer without writing it down. S results from both models must not be reported in this form.
+
+## 31. Simulation prompt simplified: states + the algebra of condition A (2026-10-11)
+
+**Decision (with the user).** S = an explicit description of the states followed by the same
+algebraic solution as A. S - A then measures one thing: whether writing the states out first
+changes accuracy. Whether answers come from states is tested by S1 -> S2 sufficiency and the
+S1 lesions, which stay unchanged; testing whether S's own algebra uses S's states (a lesion inside
+S) was considered and declined as not needed for the research question.
+
+**What changed (`prompts/system_simulation.txt`; core unchanged in all four prompts).**
+- Sections: FRAME, REGIME, STATE_INITIAL, EVENTS, STATE_INTERMEDIATE_1 (..._n), STATE_FINAL, then
+  A's SYMBOLS, EQUATIONS, SOLVE, then FLAGS and ANSWER.
+- Removed: SCENE (its givens now go in STATE_INITIAL, copied in the problem's units), CHECKS,
+  STATE_REVISED, DEPENDS_ON. None was read by any code: CHECKS was never analysed (models marked
+  checks "pass" on wrong answers), STATE_REVISED caused heading slips (step 26), and DEPENDS_ON could
+  not be compared with lesions, which run on S1, not S.
+- TARGET stays in the states; the requested quantity is computed only in SOLVE, and ANSWER gives
+  SOLVE's result. (Putting the computed value into STATE_FINAL instead, as first proposed, would
+  bring back the step-30 flaw: the states come before the algebra, so the number would again be
+  produced without being worked out.)
+- `eval/run_pilot.py`: `REQUIRED_SECTIONS["simulation"]` follows; the self-test has a fixture
+  in the new format and checks that S requires every given in STATE_INITIAL (S1 still in SCENE).
+- 810 words, down from 1,064.
+
+**Consequences.**
+- S output is now longer than A by the length of the states, so A is no longer length-matched to
+  S; output tokens are reported as a covariate and S - A is read as "states added to the same
+  algebra".
+- For S, the codebook's SCENE location now refers to the givens in STATE_INITIAL (codebook to be
+  updated with the frozen prompts).
+- S results from runs before this step use the old prompt (fingerprint 1e676b3f7f) and are not
+  comparable. A, S1, S2 and the lesions are unaffected.
+- Open: whether S2 should solve in A's format (SYMBOLS/EQUATIONS/SOLVE) instead of DERIVATION, so
+  that S2 vs S differs only in the information available; not decided.
+
+## 32. Simplified S tested on the 30-problem sample, both models (2026-10-11)
+
+**Run.** Jobs 13262 (gemma4, 7.5 min) and 13263 (qwen3.8:27b, 9.5 min): condition S only, step-31
+prompt, the step-26 sample of 30 originals; new `CONDITIONS` setting in `run_study.sh`. No errors.
+Compared on the same 30 problems with A and the old S from the step-28/30 full runs.
+
+| | A | S old | S new | answer worked out before ANSWER (A / old / new) | mean tokens (A / old / new) |
+|---|---|---|---|---|---|
+| gemma4 | 8 | 7 | **12** | 11 / 15 / **23** | 1088 / 1626 / 1741 |
+| qwen3.8 | 15 | 9 | **20** | 21 / 11 / **30** | 496 / 758 / 1192 |
+(correct, of 30)
+- New vs old S: qwen right only under the new prompt 11, only under the old 0; gemma4 7 vs 2.
+- New S vs A: qwen 8 vs 3 discordant (p = 0.23), gemma4 6 vs 2 (p = 0.29). The sign has flipped
+  from the step-30 full runs (S far below A), but n = 30 cannot establish S > A.
+- qwen now works the answer out in writing in all 30 responses; the step-30 flaw is fixed.
+- Format: gemma4 omits the `time:` key in all three states in 15 of 30 (it is in the template);
+  qwen's main break is state keys that differ between states (8). Clean: gemma4 10/30, qwen 20/30.
+- Length: S is now 1.6x (gemma4) and 2.4x (qwen) as long as A; reported as a covariate (step 31).
+
+**Reading.** The simplified S removes the artifact that made S the worst condition. Whether
+states help (S - A) has to be read from the full runs, with run-to-run variation measured.
+
+## 33. S2 solves in A's format; final prompts; full runs of both models (2026-10-11)
+
+**What.** `prompts/system_answer_from_state.txt`: DERIVATION replaced by A's SYMBOLS, EQUATIONS and
+SOLVE (USED kept in front: it records which state lines stage 2 relied on); new rule "In SYMBOLS
+take each value from the lines in USED. ANSWER gives the result of SOLVE." `REQUIRED_SECTIONS`
+follows; codebook: the DERIVATION *location* label now points at `### SOLVE` in A, S and S2.
+Core unchanged in all four prompts.
+
+**Why.** A, S and S2 now solve in one format, so each contrast differs in one thing:
+- S - A: the states written first;
+- S2 vs S: the same algebra from the S1 state alone (no problem text, no figure) instead of from
+  the full problem.
+
+**Final prompt fingerprints** (stored per record as `prompt_md5`): algebraic dd09939932, simulation
+65c63ac3de, state_only e3c47ff7f8, answer_from_state a86d4b4ca7.
+
+**Runs.** Fresh full runs of both models with these prompts, started 15:48: job 13292 (gemma4,
+gpu-1day, 8 h limit, 24 GB) and job 13293 (qwen3.8:27b, 10 h, 40 GB); 1,008 calls each, then
+lesions. First calls checked: new fingerprints, expected sections, no errors.
+
+## 34. Three runs per model for the results section (2026-10-11)
+
+**What.** Two more full runs per model with the step-33 prompts, queued behind the step-33 runs:
+jobs 13318 (run2, gemma4), 13319 (run2, qwen3.8), 13320 (run3, gemma4), 13321 (run3, qwen3.8);
+same resources as 13292/13293. With those, each model has three identical runs (1,008 calls
+each, plus lesions).
+
+**Why.** Outputs are not reproducible between runs even at temperature 0 (step 25), and the
+step-29 effects were of the same size as the run-to-run change. Three runs per model let the
+results section report each accuracy and each paired effect with its spread across runs, and
+tell an effect from run-to-run noise.
+
+**Runner change.** Results and lesion files now end in `_j<SLURM job id>` inside a SLURM job
+(`job_tag()`). File names were stamped to the second, so two runs of one model starting in the
+same second would have written the same file, the second overwriting the first. `RESUME=1`
+still finds the newest file of a model.
+
+## 35. Final-prompt runs: results, and runs are deterministic under fixed settings (2026-10-11)
+
+**Status (23:25).** gemma4: run 1 (13292) and run 2 (13318) complete, run 3 (13320) running.
+qwen3.8: run 1 (13293) complete, run 2 (13319) complete except its lesions, run 3 (13321) queued.
+Downloaded with checksums: both completed gemma4 runs with lesions, qwen run 1 with lesions, qwen
+run 2. qwen runs have 1,007 records: one repeat-limit abort in a stage-1 call, so no stage 2 for
+it (scored as a failure). New `eval/analyze_runs.py`: several runs of one model side by side.
+
+**Runs 1 and 2 are identical.** For both models every response (A, S, S1, S2, all 252 problems)
+is byte-identical between the two runs, and so are the lesion results. With the same Ollama
+build, model files, thread count (16), GPU type and limits, decoding at temperature 0 is
+deterministic here. The variation seen in step 25 came from changed settings (4 vs 16 threads,
+4,000 vs 8,000 tokens; perhaps batch layout), not from chance. Consequences:
+- repeating a run adds no information; run 3 of each model will duplicate runs 1 and 2;
+- the statistical uncertainty of the results is over problems (paired tests across the 130 and
+  122 items), not over runs;
+- reproducibility depends on the settings, which every record now stores (model, prompt
+  fingerprint, max_tokens, temperature); thread count and Ollama version belong in the paper's
+  setup.
+
+**Results, final prompts (identical in both runs).**
+| | A | S | S2 |
+|---|---|---|---|
+| gemma4, originals (130) | 27 (21%) | 36 (28%) | 37 (28%) |
+| gemma4, variants (122) | 18 (15%) | 27 (22%) | 21 (17%) |
+| qwen3.8, originals (130) | 65 (50%) | 74 (57%) | 71 (55%) |
+| qwen3.8, variants (122) | 49 (40%) | 61 (50%) | 57 (47%) |
+- **S vs A, right only in S / only in A:** gemma4 originals 21/12 (p = 0.16), variants 19/10
+  (p = 0.14); qwen originals 23/14 (p = 0.19), variants 25/13 (p = 0.073). S ahead in all four,
+  none significant alone. By regime (originals): qwen dynamic 9/3, spatial 13/10; gemma4 dynamic
+  8/8, spatial 10/4, so the differential prediction (larger effect on dynamic) is not borne out.
+- **S2 vs S (sufficiency):** level (gemma4 originals 20/19, variants 11/17; qwen 19/22, 18/22).
+  Answering from the S1 state alone, without problem text or figure, is about as accurate as S.
+- **Variants:** accuracy lower than on originals in every condition, no drop significant
+  (smallest p 0.058, gemma4 S2); answers equal to the original's: 4-10 of 122.
+- **Lesions:** qwen run 1, 41 interpretable: 36 tracked, 0 unchanged, 5 other. gemma4 (both
+  runs), 10 interpretable: 5 tracked, 1 unchanged, 4 other.
+
+## 36. One result set per model; llama4:scout installed on the cluster (2026-10-11)
+
+**Decision (user): temperature stays 0** for consistency and reproducibility; no sampling runs.
+
+**Duplicate runs dropped.** Cancelled 13320 (run 3, gemma4, at 1 h 51 min) and 13321 (run 3,
+qwen3.8, at 8 s). Run 2 of each (13318, 13319) was verified identical to run 1 response by
+response (and gemma4's lesions too), and its local copies were deleted. **The result set of record
+is run 1 of each model**, kept locally in `eval/results/`:
+- gemma4: `study_ollama_gemma4_20261011_154821.json`, `lesion_ollama_gemma4_20261011_182556.json`
+- qwen3.8:27b: `study_ollama_qwen3.8_27b_20261011_154821.json`,
+  `lesion_ollama_qwen3.8_27b_20261011_192228.json`
+The cluster keeps its copies, including the duplicates.
+
+**llama4:scout.** Scratch quota: 25.8 of 100 GB used; llama4:scout is 67.4 GB, so about 93 GB
+after the pull. Pulled on the login node with `pull_model.sh llama4:scout` (about 57 MB/s).
+- **Installed:** `llama4:scout` (ID bf31604e25c2), 108.6B parameters (mixture of experts, about 17B
+  active per token), Q4_K_M, 67 GB; Ollama reports `completion, vision, tools` (vision, no
+  thinking mode). Scratch quota now 90.2 of 100 GB (models 86 GB, Ollama 2.1 GB): no room for
+  another large model without removing one.
+- Not yet run. 67 GB of weights plus the 16,384-token context is close to one A100's 80 GB, so a
+  30-problem test comes first (GPU offload, speed, memory; the job needs more RAM than 40 GB, the
+  partition allows up to 96 GB per node).
+
+## 37. llama4:scout 30-problem test; node cn2 drained at the end of our job (2026-10-12)
+
+**Run.** Job 13376 (gpu-short, 90 GB RAM, 3 h), all conditions on the step-26 sample of 30
+originals, then lesions, final prompts. All 49 layers on the GPU (62 GB), about 55 tokens/s
+once loaded (the first call took 247 s: loading 67 GB over NFS); peak RSS 58 GB, so 40 GB would
+not have been enough. Ollama's "compatibility migration" (a second copy of the model file) failed
+on the scratch quota and Ollama fell back to the original file; harmless, temp files removed.
+Main run and lesions both completed (main file 00:52, lesion file 01:07).
+
+**Node failure.** At 01:08, while the job was ending, node csis.cn2 went to DRAIN with reason
+"Kill task failed"; SLURM reported NODE_FAIL and requeued the job, which restarted from scratch
+on cn3 (overwriting the first attempt's slurm and Ollama logs). The restart was cancelled at
+65 s and its empty results file deleted. Most likely cause: the Ollama server could not be killed
+at job end because it was blocked reading the 67 GB model, which it maps from NFS rather than
+loading (the job's virtual size reached 165 GB). Not proven: the server log that would show it
+was overwritten. cn2 stays out of service until an admin resumes it; gemma4 and qwen3.8 (6.6 and
+17 GB files) never caused this. Before any further llama4 job: load the model into RAM instead of
+mapping it (Ollama option `use_mmap: false`; 67 GB fits the 90 GB request) and stop the server
+cleanly before the job script exits; test on a short job first.
+
+**Results, same 30 problems (correct of 30; clean responses A/S/S1/S2).**
+| model | A | S | S2 | clean | lesions: interpretable -> tracked/unchanged/other |
+|---|---|---|---|---|---|
+| llama4:scout | 11 | 11 | 11 | 14/3/4/17 | 6 -> 3/1/2 |
+| qwen3.8:27b | 16 | 21 | 18 | 30/17/16/30 | 13 -> 12/0/1 |
+| gemma4 | 7 | 9 | 12 | 25/8/15/21 | 4 -> 2/1/1 |
+- llama4 sits between gemma4 and qwen3.8 on accuracy, with no difference between conditions.
+- Its format compliance is the poorest of the three: LaTeX in key: value lines (54 responses),
+  state keys inconsistent across states (28-40), non-numeric confidence (18).
+- Files kept locally: `study_ollama_llama4_scout_20261012_000740_j13376.json`,
+  `lesion_ollama_llama4_scout_20261012_005210_j13376.json`.
+
+## 38. llama4 removed; analysis of the gemma4 and qwen3.8 runs of record (2026-10-12)
+
+**llama4 removed** (`ollama rm llama4:scout`) by the user's decision: weaker than qwen3.8 on the
+30-problem test and the least format-compliant of the three, and a full run would first need the
+mmap fix (step 37). Scratch quota back to 25.8 of 100 GB; the 30-problem llama4 results stay in
+`eval/results/` as a record. Analysis continues with gemma4 and qwen3.8 (step-36 files).
+
+**Results (final prompts, `eval/analyze_run.py`).**
+| | A | S | S2 |
+|---|---|---|---|
+| gemma4 originals | 27 (21%) | 36 (28%) | 37 (28%) |
+| gemma4 variants | 18 (15%) | 27 (22%) | 21 (17%) |
+| qwen3.8 originals | 65 (50%) | 74 (57%) | 71 (55%) |
+| qwen3.8 variants | 49 (40%) | 61 (50%) | 57 (47%, of 121) |
+Mean output tokens: S/A = 1.71 (gemma4), 1.72 (qwen3.8).
+
+**S vs A by modality (right only in S / only in A).** The S advantage is on image problems:
+| | text | image |
+|---|---|---|
+| gemma4 originals | 8 / 10 (p = 0.82) | **13 / 2 (p = 0.007)** |
+| gemma4 variants | 10 / 6 (p = 0.45) | 9 / 4 (p = 0.27) |
+| qwen3.8 originals | 10 / 8 (p = 0.82) | 13 / 6 (p = 0.17) |
+| qwen3.8 variants | 15 / 8 (p = 0.21) | 10 / 5 (p = 0.30) |
+On images S leads in all four model x experiment cells; on text the direction is mixed. Only
+gemma4 originals reaches p < 0.01 (borderline after correcting for these 8 tests: 0.05/8 = 0.006).
+A lead, consistent with the research question: writing the figure's content into explicit states
+before the algebra helps where the figure carries the information. The predicted larger effect on
+dynamic than spatial problems is not seen (qwen originals dynamic 9/3, spatial 13/10; gemma4 8/8,
+10/4).
+
+**Sufficiency (S2 vs S):** level for both models (gemma4 originals 20/19, variants 11/17; qwen3.8
+19/22, 18/22). On image problems whose figure is needed, S2, which never sees the figure, is at
+least as accurate as S (gemma4 originals 8 vs 4, qwen3.8 12 vs 9): the S1 states carry what the
+figure showed.
+
+**S1 answer leakage checked.** S1 often omits TARGET (gemma4 87, qwen3.8 59 responses), so the S1
+states were searched for the true answer's value (within 1%, excluding answers that equal a given):
+it appears in 10 of 230 (gemma4) and 13 of 229 (qwen3.8), and S2 is right on only 1 and 7 of those.
+Leakage does not drive the sufficiency result; a missing TARGET mostly means the target is left out.
+
+**Lesions.** qwen3.8: 67 applied, 41 interpretable: **36 tracked, 0 unchanged, 5 other**, no
+overrides; dynamic 17/17 tracked, spatial 19 of 24. gemma4: 72 applied, 10 interpretable (5, 1, 4),
+too few to read.
+
+**Variants:** accuracy drops from original to variant in every condition, none significantly
+(smallest p 0.058, gemma4 S2); answers equal to the original's: 4-10 of 122.
+
+**Format:** A and S2 clean 87-99%. S 27% (gemma4: the `time:` key missing in about 110) and 52%
+(qwen3.8: state keys differing between states, about 99); S1 42% and 56%.
+
+## 39. Open coding of the codebook on 48 responses (2026-10-12)
+
+**Aim.** Test whether the codebook (v0.1, written before the final prompts) can label real
+responses before it is frozen and used on all ~2,000 of them. **Reason.** Categories invented in
+advance rarely fit the data; labelling a sample and recording every misfit is the standard way to
+revise a coding scheme (open coding) before measuring agreement on it.
+
+**v0.2 first** (`eval/codebook.md`, `eval/judge.py`): brought the codebook to the final prompts
+(step 33). S = states + algebra, so SCENE also covers S's STATE_INITIAL and SYMBOLS, REGIME covers
+EQUATIONS in A, S and S2, and S2 can now make REGIME errors. Added rule 7 (S1 judged on its state,
+`correct` null), rule 8 and location `INCOMPLETE` (no usable answer), and redefined
+`STATE_ANSWER_DISSOCIATION` as "the algebra does not use the states".
+
+**Sample.** 6 problems x 4 conditions x 2 models (gemma4, qwen3.8; step-36 runs of record) = 48
+responses, stratified so it covers text and image, spatial and dynamic, Experiment 1 and 2:
+`class:9.66 A.` (text, dynamic), `fund:Question 22.69` (text, spatial), `137` (image, dynamic, a
+graph), `100` (image, spatial, a graph), `class:Problem 2.24~v1` (text variant), `129~v1` (image
+variant). Claude labelled each response against the gold facts with `judge.py`, read every figure,
+and wrote a `notes` entry for anything the codebook did not fit. Labels:
+`eval/judgements/<results stem>.labels.jsonl`.
+
+**Misfits.** 17 of 48 labels (13 gemma4, 4 qwen3.8). The main ones:
+- gemma4's S1 states are vacuous in 5 of 6 problems (positions repeated, everything else UNKNOWN
+  or a placeholder zero); its S states mostly too.
+- Placeholders are not harmless: on 129~v1, gemma4 S2 read S1's placeholder "acceleration (0, 0,
+  0)" as "the block is static" and gave the original problem's answer.
+- Correct by accident: gemma4 A on 9.66 reports a correct number its own working does not give;
+  qwen3.8 S2 on 137 is right only within the 5% tolerance, by a wrong method.
+- gemma4 three times ends SOLVE at a substitution and reports a number that is not its value
+  (once, on 2.24~v1 S, the original's answer: a recall case).
+- Graph readings made inside SOLVE, where SCENE was defined by section.
+- S2 behaviour relative to a wrong or insufficient state, and S1 states that give the answer.
+- The first error is sometimes harmless (a misread scale when the target is a ratio).
+
+## 40. Codebook v1.0 frozen (2026-10-12)
+
+**Aim.** Resolve the step-39 misfits and freeze the codebook, so the full labelling and the human
+agreement check use fixed definitions. **Reason.** Kappa and error profiles are only meaningful if
+the definitions do not change while labelling; later changes mean a new version, and versions are
+not pooled.
+
+**Changes** (full table at the end of `eval/codebook.md`):
+- Rule 1 now labels the first error *the answer depends on*.
+- Rule 6: an error on a correct response gets a location and the new flag `CORRECT_DESPITE_ERROR`.
+- Rule 7: states are read literally, so a placeholder asserts its value.
+- Rule 9: location follows content, not section.
+- Rule 10: a constant the problem does not give.
+- Rule 11: a reported value that is not from the working gives flag `ANSWER_UNSUPPORTED`; the
+  DERIVATION/ANSWER boundary is defined.
+- Rule 12: S2 is judged against its state (`STATE_ERROR_INHERITED` widened; a correct refusal is
+  `NONE` + `STATE_INSUFFICIENT`).
+- New flags `STATE_VACUOUS` and `TARGET_LEAKED`.
+- `VP` covers an unread figure; `LD` can sit at REGIME in A and S2; the SP tie rule is extended;
+  `CHANGE_MISSED` is allowed at any location.
+- Decided: dissociation on a correct response is reported separately from accuracy.
+
+`judge.py validate` enforces the new flags' conditions and the `CORRECT_DESPITE_ERROR` pairing;
+`INCOMPLETE` no longer needs a skill. Locations, the skill codes and the record format are
+unchanged, so v0.2 labels map to v1.0 by rule. The 48 labels were redone under v1.0 (20 changed,
+all valid) and are kept as the judge's first v1.0 labels.
+
+**What the sample already shows** (48 responses, not a result):
+- gemma4's errors start early: 6 perception errors (`SCENE.figure` · `VP`), 10 of 12 S/S1 states
+  vacuous, 4 answers not from its own working.
+- qwen3.8 answers 11 of 18 correctly (gemma4: 3 of 18) and has no error in 13 of its 24
+  responses; its errors come later in the solution (REGIME, EVOLUTION).
+- `STATE_ANSWER_DISSOCIATION` appears 5 times, including 2 correct S responses whose states
+  contradict their algebra: the post-hoc-narration signature the study looks for.
+
+**Next:** decide the scope of the full labelling (suggested: all S1 states plus the incorrect
+responses of A, S and S2), then the human double-labelling sample for kappa (codebook §6).

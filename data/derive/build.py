@@ -21,6 +21,7 @@ import argparse
 import importlib
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -30,7 +31,7 @@ sys.path.insert(0, str(ROOT / "eval"))
 sys.path.insert(0, str(HERE))
 import run_pilot  # noqa: E402  (loader, strip_power: the grading-time code paths)
 
-MODULES = ["coulomb"]
+MODULES = ["coulomb", "fields", "gauss", "kinematics", "energy", "momentum", "orbits", "misc"]
 TOL = 0.05
 LESIONS = ROOT / "data" / "lesions.json"
 VARIANTS = ROOT / "data" / "variants" / "variants.json"
@@ -59,6 +60,23 @@ def close(a: float, b: float) -> bool:
     if b == 0:
         return abs(a) < 1e-9
     return math.isclose(a, b, rel_tol=TOL)
+
+
+NUM = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?")
+
+
+def mentions(lines: list, value: float) -> bool:
+    """True if some number in the gold evolution matches the solver's answer within 1%, up
+    to an SI prefix (the text may say 7.0 uC where the value is 7.0e-6 C). Catches gold text
+    written by hand that disagrees with the computed answer."""
+    if value == 0:
+        return True
+    for line in lines:
+        for m in NUM.finditer(line.replace(",", "")):
+            x = abs(float(m.group()))
+            if x and any(math.isclose(x, abs(value) * 10 ** (3 * k), rel_tol=0.01) for k in range(-5, 6)):
+                return True
+    return False
 
 
 def build_item(item: dict, fails: list) -> tuple:
@@ -92,6 +110,9 @@ def build_item(item: dict, fails: list) -> tuple:
     val = float(V["value"]())
     if not differs(val, key):
         fails.append(f"{pid}: variant answer {val:.4g} is within tolerance of the original {key:.4g}")
+    if not mentions(V["evolution"], val):
+        fails.append(f"{pid}: variant evolution never states the answer {val:.4g} "
+                     "(hand-written gold text disagrees with the solver?)")
     if V.get("check") and not V["check"]():
         fails.append(f"{pid}: variant consistency check failed")
     _, unit_exp = run_pilot.strip_power(V["unit"])
@@ -173,7 +194,19 @@ def main() -> int:
             return 1
     print(f"wrote {LESIONS.relative_to(ROOT)}, {VARIANTS.relative_to(ROOT)}, "
           f"{VARIANT_GOLD.relative_to(ROOT)}; all variants load back correctly")
+    coverage()
     return 0
+
+
+def coverage() -> None:
+    """Which dynamic/spatial study problems still lack a lesion decision or a variant."""
+    study = [e for e in run_pilot.study_entries() if e["regime"] in ("dynamic", "spatial")]
+    les = json.loads(LESIONS.read_text(encoding="utf-8"))
+    decided = {l["problem"] for l in les["lesions"]} | {s["problem"] for s in les.get("not_lesioned", [])}
+    varied = {v["variant_of"] for v in json.loads(VARIANTS.read_text(encoding="utf-8"))}
+    todo = [e["id"] for e in study if e["id"] not in decided or e["id"] not in varied]
+    print(f"coverage: {len(study) - len(todo)}/{len(study)} static+dynamic problems done"
+          + (f"; missing: {', '.join(todo)}" if todo else ""))
 
 
 if __name__ == "__main__":

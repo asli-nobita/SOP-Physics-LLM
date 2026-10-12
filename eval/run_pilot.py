@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import math
 import os
@@ -91,16 +92,17 @@ CONDITION_PROMPTS = {
 # conditional (only when a check fails) so it is never required.
 REQUIRED_SECTIONS = {
     "algebraic": ["SYMBOLS", "EQUATIONS", "SOLVE", "FLAGS", "ANSWER"],
+    # simplified in step 31: states (givens in STATE_INITIAL) + the algebra of condition A
     "simulation": [
-        "FRAME", "SCENE", "REGIME", "STATE_INITIAL", "EVENTS",
-        "STATE_INTERMEDIATE_1", "STATE_FINAL", "CHECKS", "DEPENDS_ON",
-        "FLAGS", "ANSWER",
+        "FRAME", "REGIME", "STATE_INITIAL", "EVENTS", "STATE_INTERMEDIATE_1", "STATE_FINAL",
+        "SYMBOLS", "EQUATIONS", "SOLVE", "FLAGS", "ANSWER",
     ],
     "state_only": [
         "FRAME", "SCENE", "REGIME", "STATE_INITIAL", "EVENTS",
         "STATE_INTERMEDIATE_1", "STATE_FINAL", "CHECKS", "FLAGS",
     ],
-    "answer_from_state": ["USED", "DERIVATION", "FLAGS", "ANSWER"],
+    # step 33: the same algebra as A and S
+    "answer_from_state": ["USED", "SYMBOLS", "EQUATIONS", "SOLVE", "FLAGS", "ANSWER"],
 }
 OPTIONAL_SECTIONS = {"STATE_REVISED", "STATE_INTERMEDIATE_2", "STATE_INTERMEDIATE_3",
                      "STATE_INTERMEDIATE_4"}
@@ -197,9 +199,11 @@ def load_questions() -> dict:
 
 
 def study_entries() -> list:
-    """The 130-problem Experiment 1 study set, in the same entry shape as
-    pilot_problems.json: 68 text (dynamic/spatial) + 62 image (dynamic/spatial/plug-in).
-    Variants and lesions for this set are not written yet, so it is Experiment 1 only."""
+    """The full study set, in the same entry shape as pilot_problems.json.
+    Experiment 1: the 130 problems with a question stem, 68 text (dynamic/spatial) + 62 image
+    (dynamic/spatial/plug-in). Experiment 2: one physics-modified variant for each of the 122
+    dynamic/spatial originals (data/variants/variants.json), tagged with its original's regime.
+    Lesions (data/lesions.json) run automatically on the Experiment 1 stage-1 states."""
     text_tags = {(t["source"], t["problemid"].strip()): t
                  for t in json.loads(TEXT_TAGS.read_text(encoding="utf-8"))}
     image_tags = {t["folder"]: t for t in json.loads(IMAGE_TAGS.read_text(encoding="utf-8"))}
@@ -212,6 +216,13 @@ def study_entries() -> list:
             tag = text_tags[(r["source"], r["problemid"].strip())]
         out.append({"id": pid, "experiment": 1, "set": r["set"], "regime": tag["tag"],
                     "image_needed": tag.get("image_needed")})
+    originals = {e["id"]: e for e in out}
+    if VARIANTS.exists():
+        for v in json.loads(VARIANTS.read_text(encoding="utf-8")):
+            o = originals.get(v["variant_of"])
+            if o is not None:
+                out.append({"id": v["id"], "experiment": 2, "set": v["set"],
+                            "regime": o["regime"], "image_needed": o["image_needed"]})
     return out
 
 
@@ -286,6 +297,7 @@ def load_problem(pid: str, meta: dict | None = None) -> Problem:
 class Parsed:
     sections: dict           # name -> {"keys": {...}, "lines": [...]}
     order: list
+    bare: list = field(default_factory=list)   # known section names written without ###
 
     def keys(self, section: str) -> dict:
         return self.sections.get(section, {}).get("keys", {})
@@ -295,15 +307,29 @@ class Parsed:
 
 
 SECTION_RE = re.compile(r"^\s*#{2,4}\s*([A-Z][A-Z0-9_]*)\s*$")
+BARE_SECTION_RE = re.compile(r"^\s*([A-Z][A-Z0-9_]*)\s*:?\s*$")
 KEYVAL_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_.]*)\s*:\s*(.*)$")
 
 
+def known_section(name: str) -> bool:
+    return (any(name in req for req in REQUIRED_SECTIONS.values()) or name in OPTIONAL_SECTIONS
+            or re.fullmatch(r"STATE_INTERMEDIATE_\d+", name) is not None)
+
+
 def parse_response(text: str) -> Parsed:
-    sections, order, current = {}, [], None
+    """Split a response into ### sections and their key: value lines. A known section name
+    alone on a line without the ### (e.g. 'ANSWER') also opens that section, so a stated
+    answer is not lost to a heading slip; check_compliance still flags it (step 26)."""
+    sections, order, current, bare = {}, [], None, []
     for line in (text or "").splitlines():
         m = SECTION_RE.match(line)
-        if m:
-            current = m.group(1).upper()
+        b = None if m else BARE_SECTION_RE.match(line)
+        if b and not known_section(b.group(1)):
+            b = None
+        if b:
+            bare.append(b.group(1))
+        if m or b:
+            current = (m or b).group(1).upper()
             if current not in sections:
                 sections[current] = {"keys": {}, "lines": []}
                 order.append(current)
@@ -314,7 +340,7 @@ def parse_response(text: str) -> Parsed:
         kv = KEYVAL_RE.match(line)
         if kv and not line.lstrip().startswith("-"):
             sections[current]["keys"][kv.group(1)] = kv.group(2).strip()
-    return Parsed(sections, order)
+    return Parsed(sections, order, bare)
 
 
 NUM_RE = re.compile(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?")
@@ -369,6 +395,12 @@ def grade(predicted: float | None, truth: float) -> dict:
 # --------------------------------------------------------------------------
 
 STATE_SECTIONS = ("STATE_INITIAL", "STATE_INTERMEDIATE_1", "STATE_FINAL")
+LATEX_RE = re.compile(r"\\[a-zA-Z]{2,}|\$\$?[^$]*\$")
+
+
+def is_data_section(name: str) -> bool:
+    """Sections whose key: value lines the code parses: SCENE, every state, ANSWER."""
+    return name in ("SCENE", "ANSWER") or name.startswith("STATE_")
 
 
 def check_compliance(parsed: Parsed, condition: str, raw: str) -> list:
@@ -386,14 +418,20 @@ def check_compliance(parsed: Parsed, condition: str, raw: str) -> list:
 
     if not parsed.sections:
         v.append("no ### sections found at all (model ignored the output format)")
+    for name in parsed.bare:
+        v.append(f"section heading without ###: {name}")
 
-    # "Plain text only" rules from the invariant core.
+    # "Plain text only" rules from the invariant core. LaTeX is allowed in working and
+    # equations; it is a violation only in the key: value lines the code reads (SCENE, the
+    # states, ANSWER), where it would break number matching (METHODS_LOG.md step 26).
     if "```" in raw:
         v.append("contains a code fence")
     if "**" in raw:
         v.append("contains markdown bold")
-    if re.search(r"\\[a-zA-Z]{2,}|\$\$?[^$]*\$", raw):
-        v.append("contains LaTeX")
+    latex_in = [s for s in parsed.order if is_data_section(s)
+                and any(LATEX_RE.search(val) for val in parsed.keys(s).values())]
+    if latex_in:
+        v.append(f"LaTeX in key: value lines ({', '.join(latex_in)})")
 
     if "ANSWER" in required:
         ans = parsed.keys("ANSWER")
@@ -473,7 +511,8 @@ def build_content(problem: Problem, with_image: bool, extra: str = "",
 
 
 def ollama_native_payload(model: str, system: str, content: list, max_tokens: int,
-                          temperature: float, num_ctx: int, think: bool) -> dict:
+                          temperature: float, num_ctx: int, think: bool,
+                          num_thread: int | None = None) -> dict:
     """Ollama's native /api/chat request. The OpenAI-compatible endpoint silently
     ignores the context size, so prompt + output were capped at the server default
     (4096 tokens), and thinking models such as gemma4 spent that budget on hidden
@@ -488,7 +527,8 @@ def ollama_native_payload(model: str, system: str, content: list, max_tokens: in
         "messages": [{"role": "system", "content": system}, user],
         "stream": False,
         "think": think,
-        "options": {"num_ctx": num_ctx, "num_predict": max_tokens, "temperature": temperature},
+        "options": {"num_ctx": num_ctx, "num_predict": max_tokens, "temperature": temperature,
+                    **({"num_thread": num_thread} if num_thread else {})},
     }
 
 
@@ -496,12 +536,19 @@ def describe_http_error(r) -> str:
     """The useful part of an error response. OpenRouter wraps upstream failures as
     {"error": {"message": "Provider returned error", "metadata": {"provider_name": ...,
     "raw": ...}}}; the provider name and raw message say *who* refused and why (e.g. a
-    free model rate-limited upstream), which the generic message hides."""
+    free model rate-limited upstream), which the generic message hides. Ollama sends
+    {"error": "<message>"} instead; anything else falls back to the raw body. This must never
+    raise: an exception here once killed a whole run (job 13104, METHODS_LOG.md step 28)."""
     try:
-        err = r.json().get("error") or {}
+        body = r.json()
     except ValueError:
-        return r.text[:400]
-    meta = err.get("metadata") or {}
+        return (r.text or "")[:400]
+    err = body.get("error") if isinstance(body, dict) else None
+    if isinstance(err, str):
+        return err[:400]
+    if not isinstance(err, dict):
+        return (r.text or "")[:400]
+    meta = err.get("metadata") if isinstance(err.get("metadata"), dict) else {}
     parts = [str(err.get("message", ""))]
     if meta.get("provider_name"):
         parts.append(f"provider={meta['provider_name']}")
@@ -512,7 +559,8 @@ def describe_http_error(r) -> str:
 
 def call_model(model: str, system: str, content: list, backend: str, api_key: str,
                ollama_url: str, max_tokens: int, temperature: float,
-               retries: int = 6, num_ctx: int = 16384, think: bool = False) -> dict:
+               retries: int = 6, num_ctx: int = 16384, think: bool = False,
+               num_thread: int | None = None) -> dict:
     payload = {
         "model": model,
         "messages": [
@@ -534,7 +582,7 @@ def call_model(model: str, system: str, content: list, backend: str, api_key: st
         url = f"{ollama_url.rstrip('/')}/api/chat"
         headers = {"Content-Type": "application/json"}
         payload = ollama_native_payload(model, system, content, max_tokens, temperature,
-                                        num_ctx, think)
+                                        num_ctx, think, num_thread)
 
     delay = 3.0
     last = None
@@ -714,6 +762,8 @@ def run_one(condition: str, problem: Problem, model: str, api_key: str,
         "backend": args.backend,
         "model": model,
         "condition": condition,
+        # fingerprint of the system prompt, so runs under different prompt versions never mix
+        "prompt_md5": hashlib.md5(system.encode("utf-8")).hexdigest()[:10],
         "problem_id": problem.pid,
         "set": problem.kind,
         "experiment": 2 if problem.variant_of else 1,
@@ -725,6 +775,9 @@ def run_one(condition: str, problem: Problem, model: str, api_key: str,
         "unit_shown": problem.unit,
         "unit_raw": problem.raw_unit,
         "unit_exponent": problem.exponent,
+        # generation limits, so a file mixing runs shows which limit produced each response
+        "max_tokens": getattr(args, "max_tokens", None),
+        "temperature": getattr(args, "temperature", None),
         "image_mime": problem.mime,
         "image_bytes": len(problem.image),
     }
@@ -740,9 +793,13 @@ def run_one(condition: str, problem: Problem, model: str, api_key: str,
         record["user_text_chars"] = len(content[0]["text"])
         return record
 
-    res = call_model(model, system, content, backend=args.backend, api_key=api_key,
-                     ollama_url=args.ollama_url, max_tokens=args.max_tokens,
-                     temperature=args.temperature, num_ctx=args.num_ctx, think=args.think)
+    try:
+        res = call_model(model, system, content, backend=args.backend, api_key=api_key,
+                         ollama_url=args.ollama_url, max_tokens=args.max_tokens,
+                         temperature=args.temperature, num_ctx=args.num_ctx, think=args.think,
+                         num_thread=getattr(args, "num_thread", None))
+    except Exception as e:      # one failed call is an error record, never the end of a run
+        res = {"ok": False, "error": f"runner exception: {e!r}"[:400]}
     if not res["ok"]:
         record["error"] = res["error"]
         return record
@@ -789,7 +846,7 @@ MINIMAL_KEYS = (
     "system_prompt_chars", "user_text_chars",
     # always kept: without these, truncation and hidden reasoning are invisible on disk
     "finish_reason", "prompt_tokens", "completion_tokens", "reasoning_chars",
-    "reasoning_tokens",
+    "reasoning_tokens", "max_tokens", "prompt_md5",
 )
 
 
@@ -830,11 +887,25 @@ def truncated_state(raw: str) -> str:
     return "\n".join(out).strip()
 
 
-def apply_lesion(state: str, find: float, replace: float) -> tuple:
-    """Replace the single number in the SCENE section equal to `find` (relative
-    tolerance 1e-6) with `replace`. Returns (new_state, note); new_state is None when
-    the value occurs zero or several times in SCENE, since then which given to change
+# SI factor for each lesion unit that a model may convert when it writes SCENE (10 cm ->
+# 0.10 m). Symbolic units (q, R, Q, ...) and degrees are matched only as written.
+TO_SI = {"cm": 1e-2, "mm": 1e-3, "km": 1e3, "um": 1e-6, "nm": 1e-9, "pm": 1e-12,
+         "uC": 1e-6, "nC": 1e-9, "pC": 1e-12, "%": 1e-2, "km/h": 1 / 3.6, "ms": 1e-3,
+         "AU": 1.496e11, "atm": 101325.0}
+
+
+def apply_lesion(state: str, find: float, replace: float, unit: str | None = None) -> tuple:
+    """Replace the single number in the SCENE section equal to `find` (relative tolerance
+    1e-6) with `replace`. The given is matched as the problem states it, or, if its unit is
+    in TO_SI, as its SI value; the replacement is written in the same form as the match.
+    Several hits count as one given when they all have the same key once a leading "given."
+    is removed (models often write a property and repeat it as given.<property>); all of them
+    are changed, each in its own form. Returns (new_state, note); new_state is None when the
+    value occurs zero times, or in lines of different keys, since then which given to change
     is ambiguous -- such items need a hand-applied lesion, never a guess."""
+    forms = [(find, replace, unit or "")]
+    if unit in TO_SI:
+        forms.append((find * TO_SI[unit], replace * TO_SI[unit], "SI"))
     lines = state.splitlines()
     in_scene, hits = False, []
     for i, line in enumerate(lines):
@@ -845,14 +916,33 @@ def apply_lesion(state: str, find: float, replace: float) -> tuple:
         kv = KEYVAL_RE.match(line) if in_scene else None
         if not kv:
             continue
+        key = re.sub(r"^given\.", "", kv.group(1).lower())
         for nm in _NUM_RE.finditer(line, kv.start(2)):   # search the value, not the key
-            if math.isclose(float(nm.group()), find, rel_tol=1e-6):
-                hits.append((i, nm.start(), nm.end()))
-    if len(hits) != 1:
-        return None, f"value {find:g} occurs {len(hits)} times in SCENE (need exactly 1)"
-    i, a, b = hits[0]
-    lines[i] = lines[i][:a] + f"{replace:g}" + lines[i][b:]
-    return "\n".join(lines), f"changed line: {lines[i].strip()}"
+            for f, rpl, form in forms:
+                if math.isclose(float(nm.group()), f, rel_tol=1e-6):
+                    hits.append((i, nm.start(), nm.end(), rpl, form, key))
+    also = f" (or {forms[1][0]:g} in SI)" if len(forms) > 1 else ""
+    if not hits:
+        return None, f"value {find:g}{also} occurs 0 times in SCENE (need exactly 1)"
+    keys = {h[5] for h in hits}
+    if len(keys) > 1:
+        return None, (f"value {find:g}{also} occurs {len(hits)} times in SCENE, under "
+                      f"{len(keys)} different keys (need one given)")
+    for i, a, b, rpl, form, _ in sorted(hits, key=lambda h: (h[0], -h[1])):  # right to left
+        lines[i] = lines[i][:a] + f"{rpl:g}" + lines[i][b:]
+    changed = sorted({h[0] for h in hits})
+    via = " (matched in SI)" if any(h[4] == "SI" for h in hits) else ""
+    rep = f" ({len(changed)} lines: the same given repeated)" if len(changed) > 1 else ""
+    return "\n".join(lines), (f"changed line{via}{rep}: "
+                              + " | ".join(lines[i].strip() for i in changed))
+
+
+def job_tag() -> str:
+    """'_j<SLURM job id>' inside a SLURM job, else ''. Two runs of one model that start in the
+    same second would otherwise get the same file name and the second would overwrite the first
+    (METHODS_LOG.md step 34)."""
+    jid = os.environ.get("SLURM_JOB_ID")
+    return f"_j{jid}" if jid else ""
 
 
 def read_result_records(path: Path) -> list:
@@ -891,7 +981,7 @@ def run_lesions(args, api_key: str, src: Path | None = None, after_pilot: bool =
         verify_model(args)
     RESULTS.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out = RESULTS / f"lesion_{args.backend}_{args.model.replace('/', '_').replace(':', '_')}_{stamp}.json"
+    out = RESULTS / f"lesion_{args.backend}_{args.model.replace('/', '_').replace(':', '_')}_{stamp}{job_tag()}.json"
 
     records = []
     with open(out, "w", encoding="utf-8") as fh:
@@ -904,7 +994,7 @@ def run_lesions(args, api_key: str, src: Path | None = None, after_pilot: bool =
         for r1, spec in jobs:
             prob = load_problem(str(r1["problem_id"]))
             base = truncated_state(r1["raw_response"])
-            lesioned, note = apply_lesion(base, spec["find"], spec["replace"])
+            lesioned, note = apply_lesion(base, spec["find"], spec["replace"], spec.get("unit"))
             tag = {"lesion_id": spec["id"], "lesion_source_file": src.name,
                    "lesion_note": note}
             print(f"\n{spec['id']}: {spec['quantity']} {spec['find']:g} -> "
@@ -1068,6 +1158,67 @@ The answer is 3.83
 """
 
 
+# A clean response in the simplified simulation format (step 31): states, then algebra.
+SIM_FIXTURE = """### FRAME
+origin: the foot of the incline
+axes: +x horizontal, +y up, +z out of the page
+sign_conventions: down-slope is +x
+
+### REGIME
+principles: Newton's second law; conservation of energy
+conserved: mechanical energy
+idealizations: frictionless
+
+### STATE_INITIAL
+time: 0 s
+block.kind: point mass
+block.mass: 2.0 kg
+block.position: (-1.299, 0.750, 0) m
+block.velocity: (0, 0, 0) m/s
+
+### EVENTS
+- t=0 to the foot: the block slides down the slope
+
+### STATE_INTERMEDIATE_1
+time: 0.553 s
+block.kind: point mass
+block.mass: 2.0 kg
+block.position: (-0.650, 0.375, 0) m
+block.velocity: (2.348, -1.356, 0) m/s
+
+### STATE_FINAL
+time: 0.782 s
+block.kind: point mass
+block.mass: 2.0 kg
+block.position: (0, 0, 0) m
+block.velocity: TARGET
+
+### SYMBOLS
+h: drop height = 0.750 m
+v: speed at the foot = TARGET
+
+### EQUATIONS
+- m g h = (1/2) m v^2
+
+### SOLVE
+- v = sqrt(2 g h)
+substitution: v = sqrt(2 * 9.8 * 0.750)
+
+### FLAGS
+image_present: yes
+image_legible: yes
+image_needed: yes
+missing_info: none
+assumptions: none
+
+### ANSWER
+value: 3.83
+unit: m/s
+confidence: 0.90
+The answer is 3.83
+"""
+
+
 def self_test() -> int:
     fails = []
 
@@ -1090,16 +1241,35 @@ def self_test() -> int:
     if len(p.lines("EVENTS")) != 1:
         fails.append("list-item parsing broken")
 
-    v = check_compliance(p, "simulation", FIXTURE)
+    v = check_compliance(parse_response(SIM_FIXTURE), "simulation", SIM_FIXTURE)
     real = [x for x in v if not x.startswith("NOTE")]
     if real:
-        fails.append(f"clean fixture flagged: {real}")
+        fails.append(f"clean simulation fixture flagged: {real}")
+    if extract_answer(parse_response(SIM_FIXTURE)) != 3.83:
+        fails.append("answer not read from the simulation fixture")
 
     # a state-key mismatch must be caught (that is what lesioning relies on)
     broken = FIXTURE.replace("block.position: (0, 0, 0) m\n", "")
     if not any("missing keys" in x for x in
                check_compliance(parse_response(broken), "simulation", broken)):
         fails.append("state-key mismatch not detected")
+
+    # an ANSWER heading written without ### still yields the answer, and is flagged
+    slip = FIXTURE.replace("### ANSWER", "ANSWER")
+    if extract_answer(parse_response(slip)) != 3.83:
+        fails.append("a bare ANSWER heading lost the answer")
+    if not any("without ###: ANSWER" in x for x in check_compliance(parse_response(slip), "simulation", slip)):
+        fails.append("a bare ANSWER heading was not flagged")
+    if parse_response("### SCENE\nnote: the ANSWER\nANSWERS\n").bare:
+        fails.append("parser treated a non-section line as a bare heading")
+
+    # LaTeX: fine in working, a violation in the key: value lines the code reads
+    ok = FIXTURE.replace("### CHECKS\n", "### CHECKS\n- energy: pass : $\\frac{1}{2} m v^2 = m g h$\n")
+    if any("LaTeX" in x for x in check_compliance(parse_response(ok), "simulation", ok)):
+        fails.append("LaTeX in CHECKS (working) flagged as a violation")
+    bad = FIXTURE.replace("block.mass: 2.0 kg", "block.mass: $2.0 \\mathrm{~kg}$")
+    if not any("LaTeX" in x for x in check_compliance(parse_response(bad), "simulation", bad)):
+        fails.append("LaTeX in a SCENE key: value line not flagged")
 
     # answer leak in state_only must be caught
     if not any("answer leak" in x for x in
@@ -1137,10 +1307,13 @@ def self_test() -> int:
     if len(cores) > 1:
         fails.append(f"invariant core differs across prompts ({len(cores)} variants)")
     # lesions keep only FRAME/SCENE/REGIME, so both state prompts must put every given in SCENE
-    for cond in ("simulation", "state_only"):
-        text = read_prompt(cond)
-        if "given.<object>.<property>" not in text or "SCENE must contain every given" not in text:
-            fails.append(f"{cond} prompt no longer requires every given in SCENE")
+    # lesions keep FRAME, SCENE and REGIME of the state-only response, so S1 must put every
+    # given in SCENE; the simulation condition puts every given in STATE_INITIAL instead
+    text = read_prompt("state_only")
+    if "given.<object>.<property>" not in text or "SCENE must contain every given" not in text:
+        fails.append("state_only prompt no longer requires every given in SCENE")
+    if "STATE_INITIAL must contain every given" not in read_prompt("simulation"):
+        fails.append("simulation prompt no longer requires every given in STATE_INITIAL")
     if "given only the question being asked" not in read_prompt("state_only"):
         fails.append("state_only prompt does not say stage 2 sees only the question")
 
@@ -1214,10 +1387,17 @@ def self_test() -> int:
                 fails.append(f"variant {e['id']} not graded against its own answer")
             if math.isclose(prob.answer, orig.answer, rel_tol=0.05):
                 fails.append(f"variant {e['id']} answer is within tolerance of the original's")
-    # the full study set: 130 problems, each loads, carries a stem and a regime
+    # the full study set: 130 originals (Exp. 1) + one variant per dynamic/spatial original
+    # (Exp. 2); each loads, carries a stem and a regime; every variant is graded against its own
+    # answer, which differs from its original's beyond tolerance
     study = study_entries()
-    if len(study) != 130 or len({e["id"] for e in study}) != 130:
-        fails.append(f"study set has {len(study)} entries, want 130 distinct")
+    exp1 = [e for e in study if e["experiment"] == 1]
+    exp2 = [e for e in study if e["experiment"] == 2]
+    if len(exp1) != 130 or len({e["id"] for e in study}) != len(study):
+        fails.append(f"study set has {len(exp1)} originals, want 130, and ids must be distinct")
+    want_variants = {e["id"] for e in exp1 if e["regime"] in ("dynamic", "spatial")}
+    if {e["id"].split("~v")[0] for e in exp2} != want_variants:
+        fails.append(f"study set has {len(exp2)} variants; every dynamic/spatial original needs one")
     for e in study:
         try:
             prob = load_problem(e["id"], e)
@@ -1226,6 +1406,14 @@ def self_test() -> int:
             continue
         if not prob.question or not e["regime"] or prob.kind != e["set"]:
             fails.append(f"study problem {e['id']} lacks a stem/regime or has the wrong set")
+        if e["experiment"] == 2:
+            orig = prob.original_answer
+            same = (orig == prob.answer) if (orig == 0 or prob.answer == 0) else \
+                math.isclose(prob.answer, orig, rel_tol=0.05)
+            if same:
+                fails.append(f"variant {e['id']} answer is within tolerance of its original's")
+            if (prob.kind == "image") != bool(prob.image):
+                fails.append(f"variant {e['id']} image does not match its set")
 
     v150 = load_problem("150~v1")
     if not math.isclose(v150.answer, 8.88) or "second pulley" not in v150.text:
@@ -1245,6 +1433,18 @@ def self_test() -> int:
         fails.append("apply_lesion applied a lesion although the value was ambiguous")
     if apply_lesion(base, 9.9, 1.0)[0] is not None:
         fails.append("apply_lesion applied a lesion although the value was absent")
+    # a given the model converted to SI is still found, and replaced in SI
+    si = "### SCENE\nshell.inner_radius: 0.10 m\nshell.charge: 4.00e-8 C\n### REGIME\nx: y"
+    les, note = apply_lesion(si, 10.0, 13.0, "cm")
+    if not les or "shell.inner_radius: 0.13 m" not in les or "SI" not in note:
+        fails.append(f"apply_lesion missed a given written in SI: {note}")
+    if apply_lesion(si + "\n### SCENE\nother.length: 10 cm", 10.0, 13.0, "cm")[0] is not None:
+        fails.append("apply_lesion applied a lesion although the value occurs under two keys")
+    # one given written twice (property and given.property), even in two unit forms: change both
+    dup = "### SCENE\ncar.drop: 1.0 cm\ngiven.car.drop: 0.01 m\ncar.mass: 1000 kg\n### REGIME\nx: y"
+    les, note = apply_lesion(dup, 1.0, 0.10, "cm")
+    if not les or "car.drop: 0.1 cm" not in les or "given.car.drop: 0.001 m" not in les:
+        fails.append(f"apply_lesion did not change a repeated given in both places: {note}")
     for L in json.loads(LESIONS.read_text(encoding="utf-8"))["lesions"]:
         p = load_problem(L["problem"])
         if not math.isclose(L["answer_original"], p.answer, rel_tol=0.05):
@@ -1291,6 +1491,11 @@ def self_test() -> int:
             fails.append("ollama payload does not disable thinking and streaming")
         if opayload.get("options", {}).get("num_ctx", 0) < 8192:
             fails.append("ollama payload does not raise the context window")
+        if "num_thread" in opayload.get("options", {}):
+            fails.append("ollama payload set num_thread although none was given")
+        tp = ollama_native_payload("m", "s", [{"type": "text", "text": "x"}], 10, 0, 16384, False, 16)
+        if tp["options"].get("num_thread") != 16:
+            fails.append("ollama payload dropped num_thread")
         if opayload["messages"][1].get("images") != ["QUJD"] or opayload["messages"][1]["content"] != "x":
             fails.append("ollama payload did not carry the text and image in native form")
         if not (ores.get("ok") and ores.get("text") == "hi" and ores.get("finish_reason") == "stop"):
@@ -1301,6 +1506,19 @@ def self_test() -> int:
             fails.append("openrouter call did not send the API key")
         if rpayload.get("usage") != {"include": True}:
             fails.append("openrouter payload missing 'usage.include'")
+
+    # an Ollama-style error body ({"error": "<string>"}) is reported, not raised
+    def fake_500(url, headers=None, json=None, timeout=None):
+        return mock.Mock(status_code=500, json=lambda: {"error": "parse failure"}, text="x", headers={})
+    with mock.patch("requests.post", side_effect=fake_500):
+        try:
+            res = call_model("m", "sys", [{"type": "text", "text": "x"}], backend="ollama",
+                             api_key="", ollama_url="http://localhost:11434", max_tokens=10,
+                             temperature=0, retries=1)
+            if res.get("ok") or "parse failure" not in res.get("error", ""):
+                fails.append(f"ollama error body not reported: {res}")
+        except Exception as e:
+            fails.append(f"an ollama error body raised instead of being reported: {e!r}")
 
     tag_calls = []
 
@@ -1371,7 +1589,14 @@ def main() -> int:
     ap.add_argument("--no-lesions", action="store_true",
                     help="skip the lesions that otherwise run after the pilot, on its own "
                          "stage-1 states")
-    ap.add_argument("--max-tokens", type=int, default=4000)
+    ap.add_argument("--max-tokens", type=int, default=8000,
+                    help="output limit, the same for every condition and model. Raised from "
+                         "4000 after the first full gemma4 run truncated 12 of 506 responses "
+                         "(METHODS_LOG.md step 24)")
+    ap.add_argument("--num-thread", type=int, default=None,
+                    help="ollama only: CPU threads for the server's runner. Set it to the CPUs "
+                         "the job has (on SLURM, $SLURM_CPUS_PER_TASK); left unset, Ollama "
+                         "picks a count from the whole machine and oversubscribes the job")
     ap.add_argument("--num-ctx", type=int, default=16384,
                     help="ollama only: context window (prompt + output). Ollama's server "
                          "default (4096) truncates simulation responses.")
@@ -1424,8 +1649,13 @@ def main() -> int:
         verify_model(args)
 
     RESULTS.mkdir(parents=True, exist_ok=True)
-    # Resume: successful records already on disk are kept and not re-run. A state_only
-    # response is reused for its stage 2 if the run died between the two calls.
+    # Resume: finished records already on disk are kept and not re-run. Calls that errored or
+    # were truncated (finish_reason "length") are taken out of the file and run again, so each
+    # (condition, problem) keeps exactly one record; the file is backed up first. A redone
+    # stage 1 takes its stage 2 with it. A finished state_only response is reused for its
+    # stage 2 if the run died between the two calls. A re-run is a fresh sample: outputs are not
+    # reproducible between runs on the Ollama/A100 stack even at temperature 0 (METHODS_LOG.md
+    # steps 24-25).
     done, prior_stage1 = set(), {}
     if args.resume:
         out = Path(args.resume)
@@ -1433,17 +1663,34 @@ def main() -> int:
             out = RESULTS / args.resume
         if not out.exists():
             sys.exit(f"no such results file to resume: {args.resume}")
-        for r in read_result_records(out):
+        on_disk = read_result_records(out)
+        def redo(r):
+            return not (r.get("dry_run") or r.get("lesion_arm") or r.get("skipped")) and \
+                (bool(r.get("error")) or r.get("finish_reason") == "length")
+        redo_stage1 = {str(r["problem_id"]) for r in on_disk
+                       if redo(r) and r.get("condition") == "state_only"}
+        keep = [r for r in on_disk if not redo(r) and not (
+            r.get("condition") == "answer_from_state" and not r.get("lesion_arm")
+            and str(r.get("problem_id")) in redo_stage1)]
+        if len(keep) < len(on_disk):
+            stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            backup = out.with_name(f"{out.stem}.pre-resume-{stamp}.bak")
+            backup.write_text(out.read_text(encoding="utf-8"), encoding="utf-8")
+            out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep),
+                           encoding="utf-8")
+            print(f"resume: {len(on_disk) - len(keep)} errored/truncated call(s) removed and "
+                  f"queued again (original kept as {backup.name})")
+        for r in keep:
             if r.get("error") or r.get("dry_run") or r.get("lesion_arm") or r.get("skipped"):
                 continue
             done.add((r.get("condition"), str(r.get("problem_id"))))
             if r.get("condition") == "state_only" and r.get("raw_response"):
                 prior_stage1[str(r["problem_id"])] = r
-        print(f"resuming {out.name}: {len(done)} successful calls already on disk")
+        print(f"resuming {out.name}: {len(done)} finished calls already on disk")
     else:
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         slug = args.model.replace("/", "_").replace(":", "_")
-        out = RESULTS / f"{args.set}_{args.backend}_{slug}_{stamp}.json"
+        out = RESULTS / f"{args.set}_{args.backend}_{slug}_{stamp}{job_tag()}.json"
 
     def persist(r: dict) -> dict:
         return r if args.full_log else minimal_record(r)

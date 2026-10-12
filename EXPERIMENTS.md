@@ -131,5 +131,11 @@ The same as Experiment 1: A, S, S1 → S2. Lesions can be added if needed.
 - **Pilot:** 6 originals (3 text + 3 image, six topics) and their 6 variants
   (`eval/pilot_problems.json`), plus 6 lesions. It checks the pipeline and formats, not model
   ability.
-- Full-scale variants and lesions for the 130-problem study set are not yet written.
+- **Full scale (2026-10-08):** every dynamic/spatial study problem (122) has one counterfactual
+  variant (122 in all) and a lesion decision: 98 lesions, 24 documented as not lesionable
+  (`data/lesions.json`, `not_lesioned`). All answers are derived by script in `data/derive/`,
+  each solver first reproducing the original's answer key. METHODS_LOG.md step 21.
+- `eval/run_pilot.py --set study` runs both experiments (756 calls per model, plus lesions).
+- Error labels: Claude is the judge; `eval/judge.py` serves the responses and validates every
+  label against the codebook. METHODS_LOG.md step 23.
 - The retired counterfactual condition, and why: METHODS_LOG.md step 13.

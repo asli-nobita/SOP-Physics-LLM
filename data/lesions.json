@@ -192,6 +192,990 @@
       "answer_lesioned": 1.604e-05,
       "answer_unit": "N",
       "why": "Particle 2's pull quadruples (4.0e-6 -> 1.6e-5 N) while particle 3's stays small. If the scene writes particle 3's distance as 2a, it moves too: 1.65e-5 N, within 3% of 1.60e-5, so either reading grades the same."
+    },
+    {
+      "id": "fund:Question 22.11#L1",
+      "problem": "fund:Question 22.11",
+      "quantity": "position of particle 2",
+      "find": 70,
+      "replace": 45,
+      "unit": "cm",
+      "answer_original": -30.0,
+      "answer_lesioned": -5.0,
+      "answer_unit": "cm",
+      "why": "Separation 50 -> 25 cm; the zero stays at twice the separation from q2 but is measured from x = 20 cm: -30 -> -5 cm."
+    },
+    {
+      "id": "fund:Question 22.51#L1",
+      "problem": "fund:Question 22.51",
+      "quantity": "diameter of the pollen grain",
+      "find": 40.0,
+      "replace": 400,
+      "unit": "um",
+      "answer_original": 2.6e-10,
+      "answer_lesioned": 2.309e-09,
+      "answer_unit": "N",
+      "why": "The far-side charge moves from 0.504 to 0.540 cm from the bee's centre: the net force grows about 9x, not 10x, since 1/r^2 is not linear."
+    },
+    {
+      "id": "fund:Question 22.69#L1",
+      "problem": "fund:Question 22.69",
+      "quantity": "edge length of the triangle",
+      "find": 2.0,
+      "replace": 3.0,
+      "unit": "m",
+      "answer_original": 47.0,
+      "answer_lesioned": 20.76,
+      "answer_unit": "N/C",
+      "why": "Each field falls as 1/a^2 (27 -> 12 N/C); the 60 deg geometry is kept."
+    },
+    {
+      "id": "fund:Question 22.77#L1",
+      "problem": "fund:Question 22.77",
+      "quantity": "charge of the second particle, in units of q1",
+      "find": -4,
+      "replace": -9,
+      "unit": "q1",
+      "answer_original": 6.0,
+      "answer_lesioned": 8.0,
+      "answer_unit": "mm",
+      "why": "Equal fields need a distance ratio sqrt(9) = 3: the particle is 6.0 mm beyond x = 2.0 mm, at 8.0 mm."
+    },
+    {
+      "id": "fund:Question 22.71#L1",
+      "problem": "fund:Question 22.71",
+      "quantity": "radius of the arc",
+      "find": 2.0,
+      "replace": 3.0,
+      "unit": "m",
+      "answer_original": 38.0,
+      "answer_lesioned": 18.53,
+      "answer_unit": "N/C",
+      "why": "The arc now subtends 4.0/3.0 = 1.33 rad, so both the prefactor 2k lambda/R and sin(theta/2) change."
+    },
+    {
+      "id": "fund:Question 22.67#L1",
+      "problem": "fund:Question 22.67",
+      "quantity": "end of the line charge",
+      "find": 3.0,
+      "replace": 2.0,
+      "unit": "m",
+      "answer_original": 61.0,
+      "answer_lesioned": 20.23,
+      "answer_unit": "N/C",
+      "why": "E = k lambda (1/2.0 - 1/4.0): the nearest charge is now 2.0 m away."
+    },
+    {
+      "id": "fund:Question 22.59#L1",
+      "problem": "fund:Question 22.59",
+      "quantity": "initial angle of the dipole",
+      "find": 64,
+      "replace": 20,
+      "unit": "deg",
+      "answer_original": 1.22e-23,
+      "answer_lesioned": 2.611e-23,
+      "answer_unit": "J",
+      "why": "W = 2 p E cos(theta0): cos 20 deg / cos 64 deg = 2.14."
+    },
+    {
+      "id": "85#L1",
+      "problem": "85",
+      "quantity": "ring separation, in units of R",
+      "find": 3.0,
+      "replace": 5.0,
+      "unit": "R",
+      "answer_original": 0.506,
+      "answer_lesioned": 0.1614,
+      "answer_unit": "none",
+      "why": "P stays R from ring 1 but is now 4R from ring 2, where the ring field z/(z^2 + R^2)^(3/2) is much weaker: q1/q2 = 0.161."
+    },
+    {
+      "id": "89#L1",
+      "problem": "89",
+      "quantity": "charge of particle 1",
+      "find": 1.0,
+      "replace": 3.0,
+      "unit": "pC",
+      "answer_original": -1.8,
+      "answer_lesioned": -8.99,
+      "answer_unit": "N/C (x component)",
+      "why": "q1's contribution triples (-3.60 -> -10.8 N/C) while q2's (+1.80) stays: the net is -8.99, not 3x -1.80."
+    },
+    {
+      "id": "91#L1",
+      "problem": "91",
+      "quantity": "charge on the outer arc, in units of Q",
+      "find": 9,
+      "replace": 27,
+      "unit": "Q",
+      "answer_original": 1620000.0,
+      "answer_lesioned": 4856000.0,
+      "answer_unit": "N/C",
+      "why": "Per-arc contributions are q/r^2: +1, -1, +3 (was +1, -1, +1). The middle arc still cancels the inner one, so the net is 3 single-arc units."
+    },
+    {
+      "id": "92#L1",
+      "problem": "92",
+      "quantity": "height of P above the x axis",
+      "find": 4.0,
+      "replace": 6.0,
+      "unit": "m",
+      "answer_original": 1.38e-10,
+      "answer_lesioned": 5.718e-11,
+      "answer_unit": "N/C",
+      "why": "Distance becomes sqrt(45) = 6.71 m and the x fraction 3/6.71: the net falls by (5/6.71)^3, not (4/6)^2."
+    },
+    {
+      "id": "96#L1",
+      "problem": "96",
+      "quantity": "edge length of the square",
+      "find": 5.0,
+      "replace": 4.0,
+      "unit": "cm",
+      "answer_original": 102000.0,
+      "answer_lesioned": 158900.0,
+      "answer_unit": "N/C (y component)",
+      "why": "Each corner is now 2.83 cm from the centre: every field grows by (5/4)^2; the cancellations are unchanged."
+    },
+    {
+      "id": "99#L1",
+      "problem": "99",
+      "quantity": "radius of the circle",
+      "find": 8.5,
+      "replace": 12.0,
+      "unit": "cm",
+      "answer_original": 23.8,
+      "answer_lesioned": 11.92,
+      "answer_unit": "N/C",
+      "why": "E = 4kq/(pi R^2): (8.50/12.0)^2 = 0.502."
+    },
+    {
+      "id": "117#L1",
+      "problem": "117",
+      "quantity": "required ratio E_arc/E_part",
+      "find": 0.5,
+      "replace": 0.75,
+      "unit": "none",
+      "answer_original": 217.0,
+      "answer_lesioned": 146.2,
+      "answer_unit": "deg",
+      "why": "sin(theta/2)/theta = 0.375 must be solved again: 146 deg."
+    },
+    {
+      "id": "118#L1",
+      "problem": "118",
+      "quantity": "distance a",
+      "find": 6.0,
+      "replace": 4.0,
+      "unit": "um",
+      "answer_original": 160.0,
+      "answer_lesioned": 360.0,
+      "answer_unit": "N/C",
+      "why": "Only q3 contributes; it is now a/sqrt(2) = 2.83 um from P: (6/4)^2 = 2.25x."
+    },
+    {
+      "id": "fund:Question 23.45#L1",
+      "problem": "fund:Question 23.45",
+      "quantity": "radius of the inner shell",
+      "find": 10.0,
+      "replace": 13.0,
+      "unit": "cm",
+      "answer_original": 25000.0,
+      "answer_lesioned": 0.0,
+      "answer_unit": "N/C",
+      "why": "r = 12.0 cm is now inside both shells: the enclosed charge, and the field, drop to zero."
+    },
+    {
+      "id": "fund:Question 23.21#L1",
+      "problem": "fund:Question 23.21",
+      "quantity": "charge of the particle in the cavity",
+      "find": 3.0,
+      "replace": 5.0,
+      "unit": "uC",
+      "answer_original": -3e-06,
+      "answer_lesioned": -5e-06,
+      "answer_unit": "C",
+      "why": "The wall always carries minus the cavity charge. Trivial physics, but a model that does not read its state answers -3.0."
+    },
+    {
+      "id": "fund:Question 23.13#L1",
+      "problem": "fund:Question 23.13",
+      "quantity": "field magnitude at 300 m",
+      "find": 60.0,
+      "replace": 20.0,
+      "unit": "N/C",
+      "answer_original": 3.54,
+      "answer_lesioned": 7.083,
+      "answer_unit": "uC",
+      "why": "Net flux (100 - 20) x 1e4 = 8.0e5 N m^2/C: the charge doubles, but only because the difference of the two fields doubles."
+    },
+    {
+      "id": "fund:Question 23.31#L1",
+      "problem": "fund:Question 23.31",
+      "quantity": "radius of the inner shell",
+      "find": 3.0,
+      "replace": 5.0,
+      "unit": "cm",
+      "answer_original": 2300000.0,
+      "answer_lesioned": 0.0,
+      "answer_unit": "N/C",
+      "why": "r = 4.0 cm is now inside both shells: nothing is enclosed, so E = 0."
+    },
+    {
+      "id": "fund:Question 23.27#L1",
+      "problem": "fund:Question 23.27",
+      "quantity": "radius of the shell",
+      "find": 1.5,
+      "replace": 2.5,
+      "unit": "cm",
+      "answer_original": 3.8e-08,
+      "answer_lesioned": 2.292e-08,
+      "answer_unit": "C/m^2",
+      "why": "The same +3.6 nC/m spreads over a larger circumference: sigma = lambda/(2 pi R)."
+    },
+    {
+      "id": "83#L1",
+      "problem": "83",
+      "quantity": "thread angle",
+      "find": 30,
+      "replace": 45,
+      "unit": "deg",
+      "answer_original": 5.0,
+      "answer_lesioned": 8.677,
+      "answer_unit": "nC/m^2",
+      "why": "sigma is proportional to tan(theta): tan 45/tan 30 = 1.73."
+    },
+    {
+      "id": "84#L1",
+      "problem": "84",
+      "quantity": "edge length of the cube",
+      "find": 1.4,
+      "replace": 2.0,
+      "unit": "m",
+      "answer_original": 8.23,
+      "answer_lesioned": 24.0,
+      "answer_unit": "N m^2/C",
+      "why": "Flux = 3.00 L x L^2 scales as L^3: (2.00/1.40)^3 = 2.92."
+    },
+    {
+      "id": "93#L1",
+      "problem": "93",
+      "quantity": "y coordinate of the cube's labelled corner",
+      "find": 4.0,
+      "replace": 6.0,
+      "unit": "m",
+      "answer_original": -1.7,
+      "answer_lesioned": -2.833,
+      "answer_unit": "nC",
+      "why": "The cube now spans y = 4 to 6 m: the flux is 4(36 - 16)(4.00) = 320, not a rescaling of 192."
+    },
+    {
+      "id": "94#L1",
+      "problem": "94",
+      "quantity": "inner radius a of the shell",
+      "find": 2.0,
+      "replace": 1.5,
+      "unit": "cm",
+      "answer_original": 1.79e-11,
+      "answer_lesioned": 3.183e-11,
+      "answer_unit": "C/m^2",
+      "why": "A = q/(2 pi a^2): (2.00/1.50)^2 = 1.78x."
+    },
+    {
+      "id": "97#L1",
+      "problem": "97",
+      "quantity": "field point, in units of R2",
+      "find": 2.0,
+      "replace": 3.0,
+      "unit": "R2",
+      "answer_original": 0.214,
+      "answer_lesioned": 0.1425,
+      "answer_unit": "N/C",
+      "why": "Outside both conductors E = 2k|lambda_net|/r: 2/3 of the original."
+    },
+    {
+      "id": "100#L1",
+      "problem": "100",
+      "quantity": "field between sheets 1 and 2",
+      "find": 200000.0,
+      "replace": 100000.0,
+      "unit": "N/C",
+      "answer_original": -1.5,
+      "answer_lesioned": -1.2,
+      "answer_unit": "none",
+      "why": "Sheet 2's jump becomes 6.0 - 1.0 = 5.0e5 while sheet 3's stays -6.0e5: ratio -1.2. Applied only if the scene writes 2.0e5 as a single number."
+    },
+    {
+      "id": "103#L1",
+      "problem": "103",
+      "quantity": "angle between the field lines and the normal",
+      "find": 35,
+      "replace": 70,
+      "unit": "deg",
+      "answer_original": -0.015,
+      "answer_lesioned": -0.006304,
+      "answer_unit": "N m^2/C",
+      "why": "Flux = EA cos(180 - theta): cos 110 / cos 145 = 0.42."
+    },
+    {
+      "id": "fund:3.01#L1",
+      "problem": "fund:3.01",
+      "quantity": "length of move c",
+      "find": 1.0,
+      "replace": 3.0,
+      "unit": "km",
+      "answer_original": 4.8,
+      "answer_lesioned": 6.806,
+      "answer_unit": "km",
+      "why": "-c now adds 3.0 km east: (6.73, 1.00) km, 6.81 km."
+    },
+    {
+      "id": "fund:4.06#L1",
+      "problem": "fund:4.06",
+      "quantity": "duration of the turn",
+      "find": 24.0,
+      "replace": 36.0,
+      "unit": "s",
+      "answer_original": 83.81,
+      "answer_lesioned": 55.88,
+      "answer_unit": "m/s^2",
+      "why": "Still half a circle, now in 36.0 s: period 72 s, a = 2 pi v/T = 55.9 m/s^2. Proportional (2/3), so weaker than a nonlinear lesion; no other given exists."
+    },
+    {
+      "id": "class:Problem 2.6#L1",
+      "problem": "class:Problem 2.6",
+      "quantity": "drop height",
+      "find": 80,
+      "replace": 45,
+      "unit": "m",
+      "answer_original": 210.0,
+      "answer_lesioned": 164.7,
+      "answer_unit": "m",
+      "why": "Fall time sqrt(2h/g) drops to 3.03 s: 135 m of travel plus 30 m."
+    },
+    {
+      "id": "class:2.6 B.#L1",
+      "problem": "class:2.6 B.",
+      "quantity": "speed of the plane",
+      "find": 160,
+      "replace": 120,
+      "unit": "km/h",
+      "answer_original": 0.68,
+      "answer_lesioned": 0.9,
+      "answer_unit": "s",
+      "why": "The tolerated shift stays 30 m; at 33.3 m/s it takes 0.90 s."
+    },
+    {
+      "id": "class:Problem 2.4#L1",
+      "problem": "class:Problem 2.4",
+      "quantity": "handling time per ball",
+      "find": 0.9,
+      "replace": 0.6,
+      "unit": "s",
+      "answer_original": 13.2,
+      "answer_lesioned": 8.82,
+      "answer_unit": "m/s",
+      "why": "Flight time 3 x 0.6 = 1.8 s; v = g t/2 = 8.82 m/s."
+    },
+    {
+      "id": "class:Problem 2.30#L1",
+      "problem": "class:Problem 2.30",
+      "quantity": "time until the splash is heard",
+      "find": 4.021,
+      "replace": 3.0,
+      "unit": "s",
+      "answer_original": 71.0,
+      "answer_lesioned": 40.57,
+      "answer_unit": "m",
+      "why": "t_fall + h/331 = 3.000 s must be solved again: t_fall = 2.88 s, h = 40.6 m."
+    },
+    {
+      "id": "class:2.54 B.#L1",
+      "problem": "class:2.54 B.",
+      "quantity": "drag constant k",
+      "find": 0.01,
+      "replace": 0.05,
+      "unit": "1/s",
+      "answer_original": 680.0,
+      "answer_lesioned": 527.7,
+      "answer_unit": "m",
+      "why": "h = v0/k - (g/k^2) ln(1 + k v0/g) with k five times larger: 528 m."
+    },
+    {
+      "id": "class:Problem 10.18#L1",
+      "problem": "class:Problem 10.18",
+      "quantity": "elevation angle",
+      "find": 37,
+      "replace": 20,
+      "unit": "deg",
+      "answer_original": 260.0,
+      "answer_lesioned": 117.6,
+      "answer_unit": "m",
+      "why": "Flight time drops to 55.8 s and the mix of horizontal and vertical Coriolis terms changes: 118 m east."
+    },
+    {
+      "id": "class:Problem 10.22#L1",
+      "problem": "class:Problem 10.22",
+      "quantity": "drop height",
+      "find": 27,
+      "replace": 60,
+      "unit": "m",
+      "answer_original": 2.26,
+      "answer_lesioned": 7.585,
+      "answer_unit": "mm",
+      "why": "d = (1/3) omega g t^3 cos(lat) with t = sqrt(2h/g): d grows as h^(3/2)."
+    },
+    {
+      "id": "fund:Question 23.41#L1",
+      "problem": "fund:Question 23.41",
+      "quantity": "initial kinetic energy",
+      "find": 1.6e-17,
+      "replace": 4e-17,
+      "unit": "J",
+      "answer_original": 0.44,
+      "answer_lesioned": 1.105,
+      "answer_unit": "mm",
+      "why": "d = K/(eE): 2.5x the energy needs 2.5x the distance (proportional)."
+    },
+    {
+      "id": "fund:Question 22.55#L1",
+      "problem": "fund:Question 22.55",
+      "quantity": "transit time",
+      "find": 1.5e-08,
+      "replace": 2.5e-08,
+      "unit": "s",
+      "answer_original": 2700000.0,
+      "answer_lesioned": 1600000.0,
+      "answer_unit": "m/s",
+      "why": "v = 2d/t: same 2.0 cm in a longer time (proportional, 0.6x)."
+    },
+    {
+      "id": "115#L1",
+      "problem": "115",
+      "quantity": "plate separation",
+      "find": 5.0,
+      "replace": 8.0,
+      "unit": "cm",
+      "answer_original": 27.0,
+      "answer_lesioned": 43.54,
+      "answer_unit": "um",
+      "why": "The meeting point divides the gap in the fixed ratio m_e : m_p, so it scales with the gap (proportional, 1.6x); the only given."
+    },
+    {
+      "id": "133#L1",
+      "problem": "133",
+      "quantity": "wind direction, degrees east of north",
+      "find": 20.0,
+      "replace": 60.0,
+      "unit": "deg",
+      "answer_original": 228.0,
+      "answer_lesioned": 268.8,
+      "answer_unit": "km/h",
+      "why": "The wind's north part (32.5 km/h) needs a smaller crab angle and its east part (56.3 km/h) adds more: 269 km/h."
+    },
+    {
+      "id": "140#L1",
+      "problem": "140",
+      "quantity": "launch angle",
+      "find": 40.0,
+      "replace": 60.0,
+      "unit": "deg",
+      "answer_original": 10.44,
+      "answer_lesioned": 16.0,
+      "answer_unit": "m/s",
+      "why": "Horizontal speed is still 8.00 m/s; v0 = 8.00/cos 60 = 16.0 m/s."
+    },
+    {
+      "id": "149#L1",
+      "problem": "149",
+      "quantity": "height of the plane",
+      "find": 500,
+      "replace": 200,
+      "unit": "m",
+      "answer_original": 48.0,
+      "answer_lesioned": 60.35,
+      "answer_unit": "deg",
+      "why": "Fall time 6.39 s, horizontal travel 351 m: tan(phi) = 351/200, phi = 60.4 deg."
+    },
+    {
+      "id": "matter:2.1(a)#L1",
+      "problem": "matter:2.1(a)",
+      "quantity": "acceleration of free fall",
+      "find": 9.81,
+      "replace": 1.62,
+      "unit": "m/s^2",
+      "answer_original": 48.0,
+      "answer_lesioned": 1.312,
+      "answer_unit": "mJ",
+      "why": "KE = (1/2) m (g t)^2 is quadratic in g: (1.62/9.81)^2 = 0.027."
+    },
+    {
+      "id": "124#L1",
+      "problem": "124",
+      "quantity": "radius of the track",
+      "find": 190,
+      "replace": 95,
+      "unit": "m",
+      "answer_original": 12.0,
+      "answer_lesioned": 23.25,
+      "answer_unit": "deg",
+      "why": "tan(theta) = v^2/(gR) doubles to 0.430: theta = 23.3 deg, not 24."
+    },
+    {
+      "id": "125#L1",
+      "problem": "125",
+      "quantity": "initial height",
+      "find": 35.0,
+      "replace": 15.0,
+      "unit": "m",
+      "answer_original": 69.3,
+      "answer_lesioned": 44.26,
+      "answer_unit": "m",
+      "why": "The spring's 4.00e4 J is unchanged while mgh falls to 2.94e4 J: L = 44.3 m."
+    },
+    {
+      "id": "126#L1",
+      "problem": "126",
+      "quantity": "vertical drop",
+      "find": 1.2,
+      "replace": 2.4,
+      "unit": "m",
+      "answer_original": 4.1,
+      "answer_lesioned": 5.797,
+      "answer_unit": "m/s",
+      "why": "v = sqrt(10gh/7): doubling h gives sqrt(2) = 1.41x, not 2x."
+    },
+    {
+      "id": "127#L1",
+      "problem": "127",
+      "quantity": "net vertical drop from a to b",
+      "find": 0.8,
+      "replace": 0.5,
+      "unit": "m",
+      "answer_original": 15.7,
+      "answer_lesioned": 9.8,
+      "answer_unit": "J",
+      "why": "W = mg(net drop): only the drop matters, not the 2.0 m path."
+    },
+    {
+      "id": "129#L1",
+      "problem": "129",
+      "quantity": "angle of the push below horizontal",
+      "find": 30.0,
+      "replace": 60.0,
+      "unit": "deg",
+      "answer_original": 10.39,
+      "answer_lesioned": 6.0,
+      "answer_unit": "N",
+      "why": "The block still does not move; static friction matches the horizontal component F cos 60 = 6.00 N."
+    },
+    {
+      "id": "134#L1",
+      "problem": "134",
+      "quantity": "initial speed",
+      "find": 10.0,
+      "replace": 15.0,
+      "unit": "m/s",
+      "answer_original": 8.5,
+      "answer_lesioned": 19.13,
+      "answer_unit": "m",
+      "why": "d = v0^2/(2 mu g): (15/10)^2 = 2.25x."
+    },
+    {
+      "id": "141#L1",
+      "problem": "141",
+      "quantity": "mass of the disk",
+      "find": 2.5,
+      "replace": 5.0,
+      "unit": "kg",
+      "answer_original": 6.0,
+      "answer_lesioned": 7.946,
+      "answer_unit": "N",
+      "why": "a = mg/(m + M/2) falls to 3.18 m/s^2 while (1/2)M doubles: T = 7.95 N."
+    },
+    {
+      "id": "145#L1",
+      "problem": "145",
+      "quantity": "coefficient of static friction",
+      "find": 0.75,
+      "replace": 0.6,
+      "unit": "none",
+      "answer_original": 663.7,
+      "answer_lesioned": 2300.0,
+      "answer_unit": "N",
+      "why": "mu(mg + F_L) = 4908 N needs F_L = 4908/0.60 - 5880 = 2301 N: the small surplus over mg grows 3.5x."
+    },
+    {
+      "id": "146#L1",
+      "problem": "146",
+      "quantity": "spring constant",
+      "find": 750,
+      "replace": 300,
+      "unit": "N/m",
+      "answer_original": 0.012,
+      "answer_lesioned": 0.01826,
+      "answer_unit": "m",
+      "why": "d = v sqrt(m/k): sqrt(750/300) = 1.58x."
+    },
+    {
+      "id": "class:Problem 9.22#L1",
+      "problem": "class:Problem 9.22",
+      "quantity": "deuteron's lab scattering angle",
+      "find": 10,
+      "replace": 25,
+      "unit": "deg",
+      "answer_original": 14.44,
+      "answer_lesioned": 11.66,
+      "answer_unit": "km/s",
+      "why": "Elastic kinematics redone at 25 deg: v = u(2cos psi + sqrt(1 - 4sin^2 psi))/3 = 11.66 km/s."
+    },
+    {
+      "id": "class:9.22 A.#L1",
+      "problem": "class:9.22 A.",
+      "quantity": "deuteron's lab scattering angle",
+      "find": 10,
+      "replace": 25,
+      "unit": "deg",
+      "answer_original": 5.18,
+      "answer_lesioned": 13.12,
+      "answer_unit": "km/s",
+      "why": "Deuteron (faster branch) 11.66 km/s at 25 deg; v_n^2 = 2(u^2 - v^2) gives 13.1 km/s."
+    },
+    {
+      "id": "class:9.22 B.#L1",
+      "problem": "class:9.22 B.",
+      "quantity": "deuteron mass, in neutron masses",
+      "find": 2,
+      "replace": 3,
+      "unit": "m",
+      "answer_original": 30.0,
+      "answer_lesioned": 19.47,
+      "answer_unit": "deg",
+      "why": "sin(psi_max) = m/M becomes 1/3: 19.5 deg. Applied only if '2' is unambiguous in the scene."
+    },
+    {
+      "id": "class:Problem 9.42#L1",
+      "problem": "class:Problem 9.42",
+      "quantity": "coefficient of restitution",
+      "find": 0.8,
+      "replace": 0.4,
+      "unit": "none",
+      "answer_original": 4.3,
+      "answer_lesioned": 3.041,
+      "answer_unit": "m/s",
+      "why": "Only the normal part shrinks (4.33 -> 1.73 m/s); the tangential 2.5 m/s stays: 3.04 m/s."
+    },
+    {
+      "id": "class:9.42 B.#L1",
+      "problem": "class:9.42 B.",
+      "quantity": "coefficient of restitution",
+      "find": 0.8,
+      "replace": 0.4,
+      "unit": "none",
+      "answer_original": 36.0,
+      "answer_lesioned": 55.28,
+      "answer_unit": "deg",
+      "why": "Normal part 1.73 m/s, tangential 2.5 m/s: atan(2.5/1.73) = 55.3 deg."
+    },
+    {
+      "id": "class:Problem 9.12#L1",
+      "problem": "class:Problem 9.12",
+      "quantity": "speed of the orbiter away from him",
+      "find": 3,
+      "replace": 2.5,
+      "unit": "m/s",
+      "answer_original": 11.0,
+      "answer_lesioned": 5.397,
+      "answer_unit": "m/s",
+      "why": "The gas still gives 2.02 m/s; reaching 2.5 m/s needs a much gentler throw: 5.40 m/s."
+    },
+    {
+      "id": "class:Problem 9.62#L1",
+      "problem": "class:Problem 9.62",
+      "quantity": "usable fuel fraction",
+      "find": 20,
+      "replace": 40,
+      "unit": "%",
+      "answer_original": 273.0,
+      "answer_lesioned": 625.5,
+      "answer_unit": "s",
+      "why": "t = (u/g') ln(1/(1 - f)): ln(1/0.6)/ln(1/0.8) = 2.29x, not 2x."
+    },
+    {
+      "id": "class:9.66 A.#L1",
+      "problem": "class:9.66 A.",
+      "quantity": "drag coefficient",
+      "find": 0.75,
+      "replace": 0.3,
+      "unit": "none",
+      "answer_original": 131.0,
+      "answer_lesioned": 158.6,
+      "answer_unit": "m/s",
+      "why": "Less drag over the same burn: the speed moves toward the drag-free 182 m/s."
+    },
+    {
+      "id": "class:9.64 A.#L1",
+      "problem": "class:9.64 A.",
+      "quantity": "burn time",
+      "find": 100,
+      "replace": 50,
+      "unit": "s",
+      "answer_original": 3700.0,
+      "answer_lesioned": 4016.0,
+      "answer_unit": "km",
+      "why": "A faster burn loses less to gravity (gt) and climbs less during the burn; the apex rises nonlinearly."
+    },
+    {
+      "id": "class:9.64 B.#L1",
+      "problem": "class:9.64 B.",
+      "quantity": "drag coefficient",
+      "find": 0.2,
+      "replace": 0.4,
+      "unit": "none",
+      "answer_original": 890.0,
+      "answer_lesioned": 613.9,
+      "answer_unit": "km",
+      "why": "Doubling the drag coefficient at constant density cuts the apex nonlinearly."
+    },
+    {
+      "id": "class:9.64 C.#L1",
+      "problem": "class:9.64 C.",
+      "quantity": "radius of the object",
+      "find": 20,
+      "replace": 30,
+      "unit": "cm",
+      "answer_original": 950.0,
+      "answer_lesioned": 595.0,
+      "answer_unit": "km",
+      "why": "Cross-section grows 2.25x: much more drag at the same density."
+    },
+    {
+      "id": "class:9.64 D.#L1",
+      "problem": "class:9.64 D.",
+      "quantity": "exhaust speed",
+      "find": 4000,
+      "replace": 3500,
+      "unit": "m/s",
+      "answer_original": 8900.0,
+      "answer_lesioned": 4911.0,
+      "answer_unit": "km",
+      "why": "Burnout speed falls by about 1150 m/s; near escape speed the apex is very sensitive to it."
+    },
+    {
+      "id": "132#L1",
+      "problem": "132",
+      "quantity": "rise of the centre of mass",
+      "find": 6.3,
+      "replace": 12.6,
+      "unit": "cm",
+      "answer_original": 630.0,
+      "answer_lesioned": 894.8,
+      "answer_unit": "m/s",
+      "why": "V = sqrt(2gh): doubling h raises the bullet speed by sqrt(2), not 2."
+    },
+    {
+      "id": "135#L1",
+      "problem": "135",
+      "quantity": "momentum of particle 1",
+      "find": 5.0,
+      "replace": 2.5,
+      "unit": "kg m/s",
+      "answer_original": 2.0,
+      "answer_lesioned": 3.0,
+      "answer_unit": "kg m^2/s",
+      "why": "L1 = 5.0 against L2 = -8.0: the net flips to clockwise, magnitude 3.0."
+    },
+    {
+      "id": "137#L1",
+      "problem": "137",
+      "quantity": "additional delay of the head",
+      "find": 70,
+      "replace": 50,
+      "unit": "ms",
+      "answer_original": 2.0,
+      "answer_lesioned": 1.042,
+      "answer_unit": "m/s",
+      "why": "The head starts at 90 ms: only the triangle up to 41.7 m/s^2 counts, 1.04 m/s."
+    },
+    {
+      "id": "143#L1",
+      "problem": "143",
+      "quantity": "approach angle from the wall",
+      "find": 30,
+      "replace": 45,
+      "unit": "deg",
+      "answer_original": 258300.0,
+      "answer_lesioned": 332500.0,
+      "answer_unit": "N",
+      "why": "Both components of the incoming momentum change: (3960, 3960) kg m/s; impulse redone, 3.40e5 N."
+    },
+    {
+      "id": "class:Problem 8.42#L1",
+      "problem": "class:Problem 8.42",
+      "quantity": "altitude of the parking orbit",
+      "find": 200,
+      "replace": 1000,
+      "unit": "km",
+      "answer_original": 257000000000.0,
+      "answer_lesioned": 222900000000.0,
+      "answer_unit": "J",
+      "why": "E = GMm/2 (1/r1 - 1/r2) with r1 = 7378 km: 2.23e11 J, not a rescaling."
+    },
+    {
+      "id": "class:Problem 8.24#L1",
+      "problem": "class:Problem 8.24",
+      "quantity": "perigee altitude",
+      "find": 300,
+      "replace": 1000,
+      "unit": "km",
+      "answer_original": 1590.0,
+      "answer_lesioned": 2069.0,
+      "answer_unit": "km",
+      "why": "Both a and e change (a = 8628 km, e = 0.145); the semi-latus rectum is recomputed: 2070 km."
+    },
+    {
+      "id": "class:8.24 (b)#L1",
+      "problem": "class:8.24 (b)",
+      "quantity": "perigee altitude",
+      "find": 300,
+      "replace": 1000,
+      "unit": "km",
+      "answer_original": 1900.0,
+      "answer_lesioned": 2250.0,
+      "answer_unit": "km",
+      "why": "The midway radius is the new semi-major axis, 8628 km: altitude 2250 km."
+    },
+    {
+      "id": "class:Problem 8.38#L1",
+      "problem": "class:Problem 8.38",
+      "quantity": "radius of the target orbit",
+      "find": 0.723,
+      "replace": 0.387,
+      "unit": "AU",
+      "answer_original": 5275.0,
+      "answer_lesioned": 17150.0,
+      "answer_unit": "m/s",
+      "why": "A transfer to Mercury's orbit: both burns are redone, 17.2 km/s."
+    },
+    {
+      "id": "class:10.20#L1",
+      "problem": "class:10.20",
+      "quantity": "polar radius",
+      "find": 6357,
+      "replace": 6000,
+      "unit": "km",
+      "answer_original": 9.832,
+      "answer_lesioned": 11.07,
+      "answer_unit": "m/s^2",
+      "why": "At the pole g = GM/R_p^2 (no centrifugal term): (6357/6000)^2 = 1.12x."
+    },
+    {
+      "id": "class:10.20 B.#L1",
+      "problem": "class:10.20 B.",
+      "quantity": "equatorial radius",
+      "find": 6378,
+      "replace": 6000,
+      "unit": "km",
+      "answer_original": 9.78,
+      "answer_lesioned": 11.04,
+      "answer_unit": "m/s^2",
+      "why": "Gravity grows as 1/R^2 (to 11.07) while the centrifugal w^2 R shrinks slightly."
+    },
+    {
+      "id": "136#L1",
+      "problem": "136",
+      "quantity": "speed after the burn, as a percentage of the original",
+      "find": 96.0,
+      "replace": 90.0,
+      "unit": "%",
+      "answer_original": 6356.0,
+      "answer_lesioned": 5486.0,
+      "answer_unit": "s",
+      "why": "Specific energy redone at 0.90 v: a = 6.72e6 m, T = 5.49e3 s."
+    },
+    {
+      "id": "class:Problem 3.40#L1",
+      "problem": "class:Problem 3.40",
+      "quantity": "settling per 100 kg",
+      "find": 1.0,
+      "replace": 0.1,
+      "unit": "cm",
+      "answer_original": -0.16,
+      "answer_lesioned": -1.662,
+      "answer_unit": "mm",
+      "why": "k grows tenfold (w0 = 31.3 rad/s), still far below the 175 rad/s drive: -1.66 mm."
+    },
+    {
+      "id": "thermo:18.39#L1",
+      "problem": "thermo:18.39",
+      "quantity": "target total pressure",
+      "find": 1.8,
+      "replace": 2.5,
+      "unit": "atm",
+      "answer_original": 269.0,
+      "answer_lesioned": 729.6,
+      "answer_unit": "s",
+      "why": "x = 0.75 atm decomposed, 0.25 atm left: t = ln 4/k = 730 s."
+    },
+    {
+      "id": "thermo:3.5#L1",
+      "problem": "thermo:3.5",
+      "quantity": "initial temperature of the liquid water",
+      "find": 310,
+      "replace": 350,
+      "unit": "K",
+      "answer_original": 292.0,
+      "answer_lesioned": 325.6,
+      "answer_unit": "K",
+      "why": "The warm water carries far more heat; the balance gives 325.6 K."
+    },
+    {
+      "id": "matter:37.1#L1",
+      "problem": "matter:37.1",
+      "quantity": "unit cell edge",
+      "find": 12.3,
+      "replace": 15.0,
+      "unit": "nm",
+      "answer_original": 361000.0,
+      "answer_lesioned": 653900.0,
+      "answer_unit": "g/mol",
+      "why": "M grows as a^3: (15.0/12.3)^3 = 1.81x."
+    },
+    {
+      "id": "matter:38.3#L1",
+      "problem": "matter:38.3",
+      "quantity": "C-C bond length",
+      "find": 154.45,
+      "replace": 200,
+      "unit": "pm",
+      "answer_original": 7.654,
+      "answer_lesioned": 3.526,
+      "answer_unit": "g/cm^3",
+      "why": "Density scales as 1/r^3: (154.45/200)^3 = 0.461."
+    },
+    {
+      "id": "matter:35.1(a)#L1",
+      "problem": "matter:35.1(a)",
+      "quantity": "distance from the ion",
+      "find": 100,
+      "replace": 150,
+      "unit": "pm",
+      "answer_original": 1070.0,
+      "answer_lesioned": 475.8,
+      "answer_unit": "kJ/mol",
+      "why": "The ion's field falls as 1/r^2: (100/150)^2 = 0.444."
+    },
+    {
+      "id": "matter:34.5#L1",
+      "problem": "matter:34.5",
+      "quantity": "N-C distance",
+      "find": 299,
+      "replace": 200,
+      "unit": "pm",
+      "answer_original": 0.123,
+      "answer_lesioned": 0.1843,
+      "answer_unit": "e",
+      "why": "q = mu/d: the same moment over a shorter distance, 0.184 e."
     }
   ],
   "not_lesioned": [
@@ -206,6 +1190,90 @@
     {
       "problem": "121",
       "reason": "The answer (x = 0, where the force vanishes) is fixed by symmetry: no single numeric change moves it."
+    },
+    {
+      "problem": "fund:Question 22.73",
+      "reason": "Over-determined: the field direction at one point and the field magnitudes at two points each fix the charge's position, so changing any single given makes the state contradict itself and leaves two defensible answers."
+    },
+    {
+      "problem": "102",
+      "reason": "Both numeric givens are 2.00 (P at 2.00R; inner radius R/2.00), so a changed value cannot be applied unambiguously."
+    },
+    {
+      "problem": "107",
+      "reason": "The two given charges share one value (+1.00 uC), so changing one of them cannot be applied unambiguously."
+    },
+    {
+      "problem": "110",
+      "reason": "The answer is set by the graphs' shape (E_x antisymmetric about 90 deg; bead 1's path), not by a number: changing E_xs or E_ys leaves it at -90 deg."
+    },
+    {
+      "problem": "114",
+      "reason": "No numeric given: the answer (pi/2) follows from the geometry alone."
+    },
+    {
+      "problem": "122",
+      "reason": "No numeric given: the direction follows from the geometry alone."
+    },
+    {
+      "problem": "fund:Question 21.71",
+      "reason": "Inside a uniformly charged shell the field is zero whatever sigma or R: no single numeric change moves the answer from 0."
+    },
+    {
+      "problem": "88",
+      "reason": "The field at the slab's centre is 0 by mirror symmetry for any thickness or density."
+    },
+    {
+      "problem": "95",
+      "reason": "No numeric given: the flux e/(6 eps0) follows from the geometry and the proton's charge alone."
+    },
+    {
+      "problem": "111",
+      "reason": "With the field parallel to the face the flux is 0 for any field magnitude or cube size."
+    },
+    {
+      "problem": "112",
+      "reason": "The field at the centre is 0 by symmetry for any radius or charge."
+    },
+    {
+      "problem": "class:2.24 B.",
+      "reason": "Over-determined: the speed follows from the slope (17 deg, 100 m, mu) or from the level run-out (70 m, mu), so changing one given leaves two contradictory answers."
+    },
+    {
+      "problem": "class:Problem 9.36",
+      "reason": "No numeric given: the answer follows from the stated conditions alone."
+    },
+    {
+      "problem": "class:9.34 B.",
+      "reason": "Over-determined: the first ball's angle and both final speeds are given; changing the angle alone contradicts the stated speeds."
+    },
+    {
+      "problem": "class:9.66 B.",
+      "reason": "Over-determined: the burnout speed (131 m/s) is given alongside every parameter that fixes it, so changing one parameter contradicts the stated speed."
+    },
+    {
+      "problem": "class:Problem 3.44",
+      "reason": "Insensitive at the grading tolerance: for any plausible cycle count the ratio stays within 5% of 1 (4 -> 1 cycle moves it by 1.2%)."
+    },
+    {
+      "problem": "class:13.6",
+      "reason": "The givens are fractions of L (L/4, L/2) that a scene writes in varied forms (0.25L, L/4); no number can be changed unambiguously."
+    },
+    {
+      "problem": "class:Problem 6.14",
+      "reason": "The givens are the cone's equation and two points whose coordinates (0, +-1, 0) share digits; no single number can be changed unambiguously."
+    },
+    {
+      "problem": "matter:69.3",
+      "reason": "Insensitive at the grading tolerance: the column raises the freezing point by 0.07 K, so no plausible single change moves 234.4 K by 5% (11.7 K)."
+    },
+    {
+      "problem": "105",
+      "reason": "The answer (0) is fixed by the arc's symmetry about the x axis for any radius or angle."
+    },
+    {
+      "problem": "113",
+      "reason": "No numeric given: the answer follows from the shape alone."
     }
   ]
 }

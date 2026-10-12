@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=sop-study
-#SBATCH --partition=gpu-3day
+#SBATCH --partition=gpu-1day
 #SBATCH --gres=gpu:1
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=48G
-#SBATCH --time=2-00:00:00
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=24G
+#SBATCH --time=16:00:00
 #SBATCH --output=eval/results/logs/slurm_%j.out
 #
 # Full Experiment 1 run (130 problems x algebraic, simulation, two_stage) on the CSIS
@@ -61,9 +61,20 @@ for MODEL in "${MODELS[@]}"; do
 
     echo "=== $MODEL: run (log: $LOGS/study_$SLUG.log) ==="
     # --full-log: keep violations/tokens on disk; the console log of a batch job is easy
-    # to lose. --sleep 0: a local server has no rate limit.
+    # to lose. --sleep 0: a local server has no rate limit. --num-thread: the CPUs SLURM gave
+    # this job; left to itself Ollama starts one thread per core of the whole node (64) on a
+    # cgroup of a few CPUs, which made job 12981 run at about 15 tokens/s (METHODS_LOG step 24).
+    THREAD_ARGS=()
+    [ -n "${SLURM_CPUS_PER_TASK:-}" ] && THREAD_ARGS=(--num-thread "$SLURM_CPUS_PER_TASK")
+    # optional subset: PROBLEMS="id1,id2,..." (ids may contain spaces) and EXPERIMENT=1|2
+    SUBSET_ARGS=()
+    [ -n "${PROBLEMS:-}" ] && SUBSET_ARGS+=(--problems "$PROBLEMS")
+    [ -n "${EXPERIMENT:-}" ] && SUBSET_ARGS+=(--experiment "$EXPERIMENT")
+    [ -n "${CONDITIONS:-}" ] && SUBSET_ARGS+=(--conditions "$CONDITIONS")
     python3 -u eval/run_pilot.py --set study --backend ollama --model "$MODEL" \
-        --ollama-url "$URL" --full-log --sleep 0 ${RESUME_ARGS[@]+"${RESUME_ARGS[@]}"} \
+        --ollama-url "$URL" --full-log --sleep 0 --max-tokens 8000 \
+        ${THREAD_ARGS[@]+"${THREAD_ARGS[@]}"} ${RESUME_ARGS[@]+"${RESUME_ARGS[@]}"} \
+        ${SUBSET_ARGS[@]+"${SUBSET_ARGS[@]}"} \
         2>&1 | tee -a "$LOGS/study_$SLUG.log" || echo "!!! $MODEL run failed, continuing"
 
     # free the GPU before the next model

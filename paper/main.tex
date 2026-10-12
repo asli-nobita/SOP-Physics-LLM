@@ -1,7 +1,8 @@
-% NAACL submission (ACL Rolling Review format).
-% "review" = anonymized, line-numbered submission. Use "final" for camera-ready, "preprint" for arXiv.
+% ACL/NAACL format. "preprint" = authors shown, page numbers, no line numbers.
+% Use "review" for an anonymized ARR submission (it replaces the authors with
+% "Anonymous ACL submission"), "final" for camera-ready.
 \documentclass[11pt]{article}
-\usepackage[review]{acl}
+\usepackage[preprint]{acl}
 
 % Standard ACL template packages (Times for text, two-column layout from acl.sty)
 \usepackage{times}
@@ -15,6 +16,7 @@
 % Additional packages
 \usepackage{amsmath}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{xcolor}
 \usepackage{xspace}
 \usepackage{enumitem}
@@ -27,7 +29,13 @@
 \title{Do Multimodal LLMs Picture the Physics? Testing Whether \\
 Intermediate Physical States Drive College-Level Problem Solving}
 
-\author{Anonymous Submission}
+\author{Prof. Yash Sinha \\
+  Dept.\ of CSIS, BITS Pilani
+  \And
+  Hamza Najfi \\
+  2023A7P0673P, BITS Pilani
+  \AND
+  \normalfont\itshape Submission in partial fulfilment of CS F376 Design Project}
 
 \begin{document}
 \maketitle
@@ -35,188 +43,667 @@ Intermediate Physical States Drive College-Level Problem Solving}
 %==============================================================================
 \begin{abstract}
 Large Language Models (LLMs) now approach ceiling accuracy on many mathematical reasoning
-benchmarks, yet their performance on college-level physics remains substantially lower,
-particularly when the problem is posed with a figure. Unlike a typical mathematics problem, a
-physics problem requires the solver to first construct a representation of a physical
-situation: which bodies are present, how they are arranged, and how the configuration changes
-over time. Human solvers are thought to do this by mental simulation, imagining a sequence of
-intermediate states between the given configuration and the one asked about. In this work, we
-ask whether multimodal LLMs reason through physics problems in an analogous way, and, crucially,
-whether the intermediate states they produce determine their answers or merely narrate an answer
-reached by other means. Building on SciBench, we curate 130 problems from four undergraduate
-physics textbooks, 62 of which are posed with a figure, annotate each with gold scene and
-evolution facts, and introduce \ours, an evaluation protocol in which models externalize a
-structured, machine-editable physical state. \ours decomposes the question into four
-separately falsifiable criteria: the state must be \emph{accurate}, \emph{sufficient} to
-answer from alone, \emph{load-bearing} under targeted lesions of a single given, and must
-\emph{generalize} to physics-modified variants that cannot have been memorized. A
-verbosity-matched algebraic control separates the effect of constructing a state from that of
-generating more reasoning tokens. \tbd{Across N multimodal LLMs, we find that \ldots{}
-(headline result on state accuracy, the simulation effect, and lesion tracking).} Our error
-analysis further localizes each failure to perception, construal, choice of physical model, or
-evolution of the state. \tbd{We release the data, prompts and evaluation code at URL.}
+benchmarks, yet remain far weaker on college-level physics, especially when a problem is posed
+with a figure. Solving a physics problem requires first constructing a picture of the physical
+situation, which human solvers are thought to evolve through a sequence of imagined intermediate
+states. We ask whether multimodal LLMs reason in an analogous way, and whether the intermediate
+states they produce actually determine their answers. Building on SciBench, we curate 130
+physics problems, 62 of them posed with a figure, and introduce \ours, a protocol in which models
+write out a structured physical state before answering. We test whether this state is accurate,
+whether it suffices to answer from alone, whether the answer changes as it should when a single
+given value in the state is altered, and whether models can build it for variants of the
+problems whose physics has been changed. \tbd{Headline findings across N multimodal LLMs.}
+\tbd{We release the data, prompts and evaluation code at URL.}
 \end{abstract}
 
 %==============================================================================
 \section{Introduction}
 \label{sec:intro}
 
-Recent advances in Large Language Models (LLMs) have produced striking gains in mathematical
-reasoning. On grade-school word problems \citep{cobbe2021gsm8k}, GPT-4 reaches 92.0\% accuracy
-with few-shot chain-of-thought prompting \citep{openai2023gpt4,wei2022cot}, and reasoning models
-trained with large-scale reinforcement learning \citep{openai2024o1,deepseek2025r1} now solve the
-large majority of competition-level problems from MATH \citep{hendrycks2021math}, with
-DeepSeek-R1 reporting 97.3\% on the MATH-500 subset \citep{deepseek2025r1,lightman2024verify}.
-Benchmarks that pair mathematical and scientific questions with images, such as MathVista
-\citep{lu2024mathvista} and MMMU \citep{yue2024mmmu}, have extended this line of evaluation to
-multimodal LLMs.
+LLMs have made rapid progress on mathematical reasoning. GPT-4 reaches 92.0\% accuracy on
+grade-school word problems with chain-of-thought prompting
+\citep{cobbe2021gsm8k,openai2023gpt4,wei2022cot}, and DeepSeek-R1 reports 97.3\% on the
+competition-level MATH-500 \citep{deepseek2025r1,lightman2024verify}. Physics has proved
+considerably harder. On SciBench, a benchmark of college-level textbook problems, the best
+configuration at release scored 43.22\% overall and only 13.8\% on problems with figures
+\citep{wang2024scibench}, and physics benchmarks released since report a similar gap for current
+reasoning models \citep{xu2025ugphysics,zhang2025physreason,qiu2025phybench,xiang2025seephys}.
 
-Physics has proved considerably harder. On SciBench, a benchmark of college-level problems
-collected from textbooks in physics, chemistry and mathematics, the best configuration at the
-time of release achieved an overall score of only 43.22\%, and only 13.8\% on its multimodal
-subset, where the strongest system did not consume the figure directly but a caption and OCR
-text of it \citep{wang2024scibench}. Physics-specific benchmarks released since report the same
-pattern for newer models: the best of 31 LLMs evaluated on UGPhysics reaches 49.8\%
-\citep{xu2025ugphysics}, leading reasoning models score below 60\% on PhysReason
-\citep{zhang2025physreason}, and on PHYBench the best model attains 36.9\% against 61.9\% for
-human experts \citep{qiu2025phybench}. Olympiad and entrance-examination physics remains
-similarly challenging \citep{he2024olympiadbench,arora2023jeebench}. When the figure is
-essential, the gap widens: on SeePhys, where 75\% of problems are vision-essential, the strongest
-visual reasoning models stay below 60\% accuracy and show a persistent reliance on textual cues
-as shortcuts \citep{xiang2025seephys}.
+One reason may be that physics demands something that mathematics usually does not: before any
+equation is written, the solver must build a representation of a physical situation, that is,
+which bodies are present, how they are arranged, and how the configuration changes over time.
+Human solvers are thought to do this by mental simulation, stepping a mental model of the system
+through a sequence of intermediate states \citep{hegarty2004mechanical,battaglia2013simulation}.
+Whether multimodal LLMs do anything analogous is unclear, and recent evaluations of their
+physical world modelling are largely negative \citep{gao2025wmabench,ballout2025pixels}.
 
-A physics problem differs from a mathematics problem in what must happen before any equation is
-written. The solver has to decide what the problem is about: which bodies are present, where
-they are, which interactions act on them, and how the configuration changes between the given
-state and the one asked about. Research on human problem solving locates much of physics
-expertise in this step. Experts categorize problems by the underlying physical principle rather
-than by surface features \citep{chi1981categorization}; diagrams aid reasoning because they make
-spatial relations available for direct inference \citep{larkin1987diagram}; and people reason
-about mechanical systems by mentally simulating them, inferring the motion of one component at a
-time \citep{hegarty2004mechanical}. Computational accounts model intuitive physical judgement as
-approximate simulation over a mental representation of the scene
-\citep{battaglia2013simulation}, in the tradition of mental models
-\citep{johnsonlaird1983mental}. On this view, a solver passes through a sequence of intermediate
-states, from the initial configuration through imagined intermediate configurations to the final
-one, and reads the answer off the last.
-
-Whether multimodal LLMs construct anything analogous remains an open question, and the current
-evidence points in different directions. On WM-ABench, which decomposes world modelling into
-atomic perception and prediction abilities, almost all of 15 evaluated vision-language models
-(VLMs) perform near chance when distinguishing motion trajectories, and some believe that blue
-objects move faster than green ones \citep{gao2025wmabench}. Probing analyses on intuitive-physics
-tasks find that vision encoders capture physical-plausibility cues that the language model then
-fails to use \citep{ballout2025pixels}; VLMs also fail at low-level visual judgements such as
-whether two lines intersect \citep{rahmanzadehgervi2024blind}; and on visual mathematics, models
-frequently deduce answers from the text without interpreting the diagram
-\citep{zhang2024mathverse}. On the other hand, sequence models can acquire internal
-representations of the state of their world \citep{li2023othello} and LLMs linearly represent
-space and time \citep{gurnee2024space}. Grounding reasoning in the output of a physics engine
-substantially improves physical reasoning \citep{liu2023mindseye}, and generating explicit
-visual intermediate steps, whether sketches \citep{hu2024sketchpad,menon2024whiteboard} or
-images \citep{li2025mvot}, helps on tasks where verbal chain-of-thought struggles. Most recently,
-\citet{wu2026visual} formulate a \emph{visual superiority hypothesis}, under which visual
-generation serves as a more natural world model than verbal reasoning for tasks grounded in the
-physical world, and show that interleaved visual--verbal chain-of-thought outperforms purely
-verbal chain-of-thought on such tasks.
-
-These lines of work leave a gap at the level of the problems on which physics benchmarks are
-scored. A correct final answer to a textbook problem is consistent with at least two processes:
-constructing and evolving a representation of the physical situation, or mapping the surface of
-the problem onto a familiar solution template. Final-answer accuracy cannot tell them apart, and
-two further obstacles stand in the way of doing so. First, an intermediate state written in a
-chain of thought \citep{wei2022cot,kojima2022zeroshot} need not be the cause of the answer that
-follows it: stated reasoning can be systematically unfaithful to the factors that drive a
-prediction \citep{turpin2023unfaithful}, and the extent to which answers depend on the reasoning
-that precedes them varies widely across tasks and models \citep{lanham2023faithfulness}. Second,
-textbook problems are public, and accuracy on familiar problems overstates accuracy on unfamiliar
-ones. LLMs degrade on counterfactual variants of standard tasks \citep{wu2024reasoning}, on
-re-instantiations of math word problems with altered values \citep{mirzadeh2025gsmsymbolic},
-and on newly written problems matched to an existing benchmark \citep{zhang2024gsm1k}, and
-benchmark instances can be recovered from model outputs \citep{golchin2024timetravel}.
+Final-answer accuracy cannot settle this question. A correct answer is consistent both with
+constructing and evolving such a state and with mapping the problem onto a familiar solution
+template. Asking the model to write its state out does not settle it either: stated reasoning
+can be unfaithful to what actually drives a prediction
+\citep{turpin2023unfaithful,lanham2023faithfulness}, and on public textbook problems, a model may
+recall a solution rather than reason towards one \citep{wu2024reasoning,mirzadeh2025gsmsymbolic}.
 
 \begin{figure}[t]
   \centering
   % TODO: replace with the overview figure (e.g. figures/overview.pdf).
   % Intended content: one SciBench problem with its figure -> the model's structured state
   % (FRAME, SCENE, REGIME, STATES) -> answer; beside it, the two-stage S1 -> S2 pipeline,
-  % a lesion that changes one given in SCENE, and a physics-modified variant of the problem.
+  % a lesion that changes one given in SCENE, and a counterfactual variant of the problem.
   \fbox{\parbox[c][4.2cm][c]{0.92\columnwidth}{\centering\small
     \tbd{Figure placeholder: overview of \ours.}}}
-  \caption{Overview of \ours. A model externalizes a structured physical state before
-  answering. The state is graded for accuracy against gold facts, tested for sufficiency by
-  answering from the state alone, tested for causal use by lesioning a single given, and tested
-  for generalization on a physics-modified variant of the problem.}
+  \caption{Overview of \ours. A model writes out a structured physical state before answering.
+  The state is checked against gold facts (accuracy), used on its own to answer (sufficiency),
+  lesioned by changing one given (causal use), and rebuilt for a counterfactual variant of the
+  problem (generalization).}
   \label{fig:overview}
 \end{figure}
 
 In this paper, we ask: \emph{do multimodal LLMs solve physics problems by constructing
-intermediate physical states, and are those states what their answers are derived from?} We
-build on SciBench \citep{wang2024scibench} and introduce \ours, an evaluation protocol that makes
-this question testable (Figure~\ref{fig:overview}). From the physics textbooks in SciBench, we
-curate 130 problems: 62 that are posed with a figure, and 68 text-only problems that nonetheless
-require the solver to construct a spatial or temporal picture of the setup. The two sets probe
-different stages of the same process. With a figure, an incorrect scene is a failure of
-perception; without one, it is a failure of construal, since the model must build the scene from
-language alone. Each problem is tagged as \emph{dynamic} (the system evolves in time or through
-stages), \emph{spatial} (a fixed configuration must be assembled) or \emph{plug-in} (a single
-formula suffices), and is annotated with gold facts describing its scene and its evolution.
-Models are prompted to externalize their state in a structured, machine-editable format, consisting of a
-reference frame, the scene, the governing laws and idealizations, and a sequence of intermediate
-states, before answering.
+intermediate physical states, and are their answers derived from those states?} Building on
+SciBench, we curate 130 problems, 62 posed with a figure and 68 text-only problems that still
+require picturing the setup, and introduce \ours, a protocol in which a model writes out a
+structured physical state (a reference frame, the scene, the governing laws and a sequence of
+intermediate states) before answering (Figure~\ref{fig:overview}). \ours tests four properties
+of this state. It should be \emph{accurate}, agreeing with \emph{gold facts}: reference
+statements of what the problem's physical situation contains and how it evolves. It should be
+\emph{sufficient}: the model should recover the answer from the state alone, seeing neither the
+figure nor the problem text. It should be \emph{load-bearing}: after a \emph{lesion}, a change
+to exactly one \emph{given} (a quantity, position or relation stated in the problem) in the
+model's written state, the answer should move to the value that the changed state implies.
+Finally, it should \emph{generalize} to \emph{counterfactual variants}: standalone problems that
+change an original problem's physics rather than its numbers, so that their answers cannot have
+been memorized. We describe the dataset in Section~\ref{sec:data} and the experimental protocol
+in Section~\ref{sec:exp}.
 
-\ours treats the claim that a model ``simulates'' as four separately falsifiable criteria. The
-state is \emph{accurate} if it agrees with the gold facts, and each disagreement is localized to
-perception, construal, choice of physical model, or evolution. It is \emph{sufficient} if a
-second call to the same model recovers the answer from the state and a question stem stripped of
-every given, with neither the figure nor the problem text, so that the state is the only channel
-from the problem to the answer. It is \emph{load-bearing} if, when exactly one given in the state
-is changed, the answer moves to the value that the changed state implies, which we precompute for
-every such lesion. Finally, the capacity \emph{generalizes} if the model can build the state for
-physics-modified variants of the original problems, such as an added pulley, a reversed order of
-contacts, or a re-anchored cable, whose answers cannot have been memorized. Variants of figure
-problems keep the original figure and describe the change in text, so the model must edit the
-depicted scene rather than read a new one. A verbosity-matched control condition, which elicits
-long symbolic solutions while forbidding any description of the scene, separates the effect of
-constructing a state from that of generating more reasoning tokens. Our lesion test is related to
-interventions on free-form chains of thought \citep{lanham2023faithfulness}, but operates on a
-typed physical state with a known implied answer, which lets us distinguish a state that is used
-from one that is ignored and from one that is used incorrectly.
-
-\tbd{We evaluate N proprietary and open-weight multimodal LLMs under \ours. Summary of main
-findings: (i) state accuracy and where errors originate; (ii) the simulation effect relative to
-the verbosity-matched control, overall and on dynamic versus spatial problems; (iii) the
-fraction of lesions that are tracked; (iv) the accuracy drop from original problems to their
-variants.}
+\tbd{We evaluate N proprietary and open-weight multimodal LLMs. Main findings: (i) state
+accuracy and where errors originate; (ii) the effect of constructing a state; (iii) the
+fraction of lesions tracked; (iv) the accuracy drop from original problems to their variants.}
 
 \noindent In summary, our contributions are as follows:
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
-  \item We formulate the question of whether LLMs reason through physics problems by
-  constructing intermediate states as four separately testable criteria (accuracy,
-  sufficiency, causal use and generalization), and introduce \ours, a protocol built on a
-  structured state representation that makes each criterion measurable.
+  \item We cast the question of whether LLMs reason through physics problems by constructing
+  intermediate states as four testable properties of an explicit state, and introduce \ours to
+  measure them.
   \item We release an evaluation set derived from SciBench: 130 physics problems (62 with
-  figures) with regime tags, gold scene and evolution facts, given-free question stems for
-  answering from the state alone, single-given lesions with precomputed implied answers, and
-  \tbd{N} physics-modified variants with script-verified answers.
-  \item We provide an error codebook that locates the first error in a solution at the scene,
-  physical-model, evolution, derivation or answer stage, separates perception from construal
-  errors, and refines the skill-based taxonomy of SciBench \citep{wang2024scibench} by
-  splitting spatial perception into geometry and direction errors.
+  figures) annotated with gold facts, 98 single-given lesions with precomputed answers, and
+  122 counterfactual variants.
+  \item We locate where each failure begins (in reading the figure, interpreting the text,
+  choosing the physical model, or evolving the state), refining the error taxonomy of
+  SciBench \citep{wang2024scibench}.
   \item \tbd{Empirical contribution: a short statement of the central finding.}
 \end{itemize}
 
 %==============================================================================
-% Remaining sections to be written after the experiments:
-% \section{Related Work}
-% \section{The \ours Protocol}       (state schema, conditions, two-stage pipeline, lesions)
-% \section{Dataset}                  (curation from SciBench, tags, gold facts, variants)
-% \section{Experimental Setup}
-% \section{Results}
-% \section{Error Analysis}
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Physics and scientific reasoning benchmarks.} Evaluation of LLM reasoning has moved
+from grade-school and competition mathematics \citep{cobbe2021gsm8k,hendrycks2021math} to
+college-level science \citep{wang2024scibench}, with multimodal counterparts that pair questions
+with images \citep{lu2024mathvista,yue2024mmmu}. Physics-specific benchmarks consistently find
+physics harder than mathematics: the best of 31 LLMs on UGPhysics reaches 49.8\%
+\citep{xu2025ugphysics}, leading reasoning models score below 60\% on PhysReason
+\citep{zhang2025physreason}, the best model on PHYBench attains 36.9\% against 61.9\% for human
+experts \citep{qiu2025phybench}, and olympiad and entrance-examination physics remains
+challenging \citep{he2024olympiadbench,arora2023jeebench}. When the diagram is essential, models
+rely on textual cues as shortcuts \citep{xiang2025seephys,zhang2024mathverse}. These benchmarks
+score final answers or solution steps; we test whether the physical state a model constructs is
+what produces its answer.
+
+\paragraph{Physical understanding in vision-language models.} A separate line of work probes
+whether models represent and predict physical dynamics in images and videos of physical scenes
+\citep{yi2020clevrer,bear2021physion,chow2025physbench}. On WM-ABench, almost all of 15
+vision-language models perform near chance when distinguishing motion trajectories
+\citep{gao2025wmabench}; probing shows that vision encoders capture physical-plausibility cues
+that the language model fails to use \citep{ballout2025pixels}; and models fail at low-level
+visual judgements such as whether two lines intersect \citep{rahmanzadehgervi2024blind}. At the
+same time, sequence models can learn internal representations of the state of their world
+\citep{li2023othello,gurnee2024space}. We study this question on textbook problems, where the
+state is richer and the answer is a precise quantity.
+
+\paragraph{Reasoning through intermediate states.} Chain-of-thought prompting elicits
+intermediate reasoning steps in text \citep{wei2022cot,kojima2022zeroshot}. Several methods make
+the intermediate state external or visual: grounding reasoning in the output of a physics engine
+\citep{liu2023mindseye}, sketching \citep{hu2024sketchpad,menon2024whiteboard}, or generating
+images of the reasoning trace \citep{li2025mvot}. \citet{wu2026visual} formulate a \emph{visual
+superiority hypothesis}, under which visual generation serves as a more natural world model than
+verbal reasoning for tasks grounded in the physical world. These works ask whether providing
+intermediate states improves accuracy; we ask whether the states a model writes are the ones its
+answers are derived from.
+
+\paragraph{Faithfulness and contamination.} Stated reasoning can be unfaithful to the factors
+that drive a prediction \citep{turpin2023unfaithful}. \citet{lanham2023faithfulness} test
+faithfulness by intervening on chains of thought, for instance by truncating them or inserting
+mistakes; our lesions apply the same logic to a structured physical state whose altered answer
+is known in advance, which separates a state that is ignored from one that is used incorrectly.
+Performance on public benchmarks can also overstate generalization: models degrade on
+counterfactual task variants \citep{wu2024reasoning} and on re-instantiated or newly written
+problems \citep{mirzadeh2025gsmsymbolic,zhang2024gsm1k}, and benchmark items can be recovered
+from model outputs \citep{golchin2024timetravel}. Our counterfactual variants carry this approach
+to physics by changing the physical situation itself.
+
+%==============================================================================
+\section{The \ours Dataset}
+\label{sec:data}
+
+%------------------------------------------------------------------------------
+\subsection{Source: SciBench}
+\label{sec:data-source}
+
+SciBench's textbook dataset contains 869 open-ended, free-response problems collected from ten
+widely used college textbooks in physics, chemistry and mathematics, including a multimodal
+subset of 177 problems that incorporate a figure \citep{wang2024scibench}. The problems were
+converted from the textbooks into \LaTeX{} with an OCR tool. Each is stored with its answer as
+both a numerical value and a \LaTeX{} expression, with the unit as a separate attribute, and a
+response is judged correct if it lies within a relative tolerance of 5\% of the reference answer.
+
+We build on SciBench for three reasons. First, its problems are drawn from real coursework
+rather than synthesized, so their difficulty and phrasing reflect what students are actually
+asked to solve. Second, it already contains problems in which the figure is part of the
+question, which is the setting our question concerns. Third, adopting its answer format and
+grading procedure keeps our accuracies directly comparable with published results on the same
+problems.
+
+%------------------------------------------------------------------------------
+\subsection{Problem Selection}
+\label{sec:data-select}
+
+\paragraph{Textbooks.} We retain the four SciBench textbooks whose problems describe physical
+systems: \emph{Fundamentals of Physics} (\texttt{fund}), \emph{Classical Dynamics of Particles
+and Systems} (\texttt{class}), \emph{Statistical Thermodynamics} (\texttt{thermo}) and
+\emph{Physical Chemistry: Quanta, Matter, and Change} (\texttt{matter}); full references are
+given by \citet{wang2024scibench}. The last two are physical chemistry texts, which we retain
+because they also contain mechanics and thermodynamics problems about concrete physical systems;
+after the problem-level filtering below, they contribute 10 of our 130 problems. We
+exclude the remaining six textbooks (calculus, differential equations, probability and
+statistics, two quantum chemistry texts and a further physical chemistry text), whose problems
+are predominantly mathematical or chemical calculations with no physical configuration to
+picture.
+
+\paragraph{Problems with figures.} SciBench's multimodal subset consists of 151 problems whose
+question includes a figure and 26 whose figure appears only in the reference solution. The 62 of
+the 151 that come from the four retained textbooks form our image set. We do not use the 26
+solution-figure problems, since the model never sees their figure.
+
+\paragraph{Text-only problems.} The retained textbooks contribute a further 240 text-only
+problems, disjoint from the image set. We remove six that depend on information the problem
+does not contain, such as a previous problem, a textbook figure that SciBench does not include,
+or a data table: a model cannot answer them from what it is given, so a failure on them would say
+nothing about its reasoning. This leaves 234 text-only problems.
+
+\paragraph{Regime tags.} An explicit physical state can only help or hurt a solver when there is
+a state to represent. We therefore tag each problem with a \emph{regime}, the kind of picture a
+solver must construct to solve it: \emph{dynamic} problems evolve in time or through stages (a
+projectile, a collision, a sequence of contacts between charged spheres); \emph{spatial}
+problems require assembling a fixed configuration (charges at the corners of a cube, the forces
+on a beam in equilibrium); and \emph{plug-in} problems need only a single formula or lookup, with
+nothing to picture. Of the 234 text-only problems, 38 are dynamic, 30 spatial and 166 plug-in; of the 62 image
+problems, 17 are dynamic, 37 spatial and 8 plug-in.
+
+\paragraph{Study set.} Our study set contains all 68 dynamic and spatial text-only problems and
+all 62 image problems, 130 in total (Table~\ref{tab:data-stats}). We exclude the 166 plug-in text
+problems because they would dilute any effect of constructing a state. We keep the 8 plug-in
+image problems as a comparison group, on which constructing a state is predicted to give no
+benefit. Including both text-only and image problems lets us separate two sources of error that
+produce the same symptom, an incorrect scene: with a figure, the cause is \emph{perception};
+without one, it is \emph{construal}, since the model must build the scene from language alone. We
+report dynamic and spatial problems separately throughout, as they test different claims:
+temporal simulation in the first case, compositional construction of a configuration in the
+second. By source, the study set contains 83 problems from \texttt{fund}, 37 from
+\texttt{class}, 8 from \texttt{matter} and 2 from \texttt{thermo}.
+
+\paragraph{Does the figure matter?} For each image problem, we also record whether the figure
+carries information that the text lacks, which is the case for 26 of the 62. When the text
+alone determines the problem, a model can succeed without reading the figure, and its success
+says nothing about perception. We therefore report image-set results split by this flag.
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    & \multicolumn{4}{c}{Regime} & & \\
+    \cmidrule(lr){2-5}
+    Set & Dyn. & Spat. & Plug. & Total & Lesions & Variants \\
+    \midrule
+    Text  & 38 & 30 & -- & 68  & 58 & 68  \\
+    Image & 17 & 37 & 8  & 62  & 40 & 54  \\
+    \midrule
+    Total & 55 & 67 & 8  & 130 & 98 & 122 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Composition of the \ours study set by input modality and regime. 26 of the 62 image
+  problems carry information in the figure that the text lacks. Lesions and counterfactual
+  variants are written for dynamic and spatial problems only; a problem receives no lesion when
+  none is meaningful (\S\ref{sec:data-lesions}).}
+  \label{tab:data-stats}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{Preprocessing}
+\label{sec:data-prep}
+
+\paragraph{Answers and units.} SciBench stores the mantissa of an answer as its numerical value
+and places any power of ten in the unit (for example, $4.68$ with unit $10^{-19}$\,N). We
+follow SciBench's evaluation code exactly: the power of ten is removed from the unit shown to
+the model, the stored answer is scaled to its full value, and the model is expected to report
+the full value. Every prompt includes a line stating the base unit of the answer. Responses are
+graded with SciBench's 5\% relative tolerance, and we also store each response's relative error
+so that results can be re-graded at a stricter tolerance.
+
+\paragraph{Figures.} We pass each figure to every model as the original file, without resizing,
+redrawing or captioning it, and we detect the image format from the file contents rather than
+the extension, since two figures are JPEG files saved with a \texttt{.png} extension and some
+model APIs reject a mismatched type. Many figures are small (median $486 \times 327$ pixels;
+smallest $143 \times 106$), and providers resize and tile images in different ways. Sending
+identical bytes keeps the input fixed across models; we treat figure resolution as a limitation
+rather than altering the source material.
+
+%------------------------------------------------------------------------------
+\subsection{Gold Facts}
+\label{sec:data-gold}
+
+\emph{Gold facts} are reference statements, written once per problem, of what the problem's
+physical situation contains and how it evolves. Each problem's gold facts consist of
+\emph{scene} facts, which list the bodies, their properties and their arrangement;
+\emph{evolution} facts, which list the intermediate states of a dynamic problem or the
+construction steps of a spatial one; the target quantity and its answer; and notes that flag
+known traps, such as two angular momenta that point in opposite directions in the figure. Facts
+are stated independently of any coordinate frame (as magnitudes, relations, and directions
+relative to the bodies), so that a state written in any frame the model chooses can be checked
+against them. Numerical values were checked against the answer key, using numerical integration
+where no closed form was available.
+
+Gold facts make the grading of intermediate states scalable. Grading every state by hand would
+scale with the number of responses, which is the product of models, conditions and problems; a
+per-problem reference scales with the number of problems alone. An LLM judge compares each
+state with the gold facts and locates its first error, and we validate the judge against human
+labels (\S\ref{sec:exp-judge}).
+
+%------------------------------------------------------------------------------
+\subsection{Question Stems}
+\label{sec:data-stems}
+
+A \emph{question stem} is a problem's question with every given removed. It keeps the target
+quantity, the form of the answer (a component or a magnitude, any sign convention) and the
+entity names, so that it can be matched to the objects in the state, and it replaces any
+location or condition that identifies the target with a reference to the state (``at the
+specified point''). In the second call of our two-stage pipeline (\S\ref{sec:exp-conditions}), the model answers
+from its own state and the stem alone. This makes the state the only route from the problem to
+the answer: with the problem text in view, an incomplete state could be completed from it and a
+lesioned value silently repaired. A script confirms that no number survives in any of the 130
+stems apart from entity labels such as ``particles 1 and 2''.
+
+%------------------------------------------------------------------------------
+\subsection{Lesions}
+\label{sec:data-lesions}
+
+A \emph{lesion} is a change to exactly one given in a model's own written state, made to test
+whether the model's answer is derived from that state. The term follows lesion studies in
+neuroscience, which infer what a component does from the effect of disabling it. For each
+dynamic and spatial problem, we specify which given to change, its original and new values, and
+the answer that the changed state implies (Table~\ref{tab:example}). The procedure that applies a
+lesion to a model's state and grades the result is described in \S\ref{sec:exp1}.
+
+Each lesion satisfies four criteria. (1) \textbf{The answer depends on the changed given}, so
+that an answer that does not move is evidence that the state was not used. (2) \textbf{The new
+answer requires redoing the physics, not rescaling the old answer.} For three charged spheres
+that touch in sequence (\texttt{fund} 21.65), halving the initial charge of sphere C changes the
+outcome of the whole contact sequence and scales the answer by $15/24$, whereas doubling it would
+simply double the answer, a change that can be guessed without consulting the state. We prefer
+such nonlinear lesions wherever the problem allows; in 5 of the 98 lesions the only usable given
+enters the answer proportionally, and we mark these. (3)
+\textbf{The new answer differs from the original by more than the 5\% grading tolerance}, so
+that an answer that stays at its original value is detectable. (4) \textbf{The new answer is
+computed by script}: a per-problem solver must first reproduce SciBench's answer to within 5\%,
+and only then is it used, with the one input changed, to compute the lesioned answer.
+
+Of the 122 dynamic and spatial problems, 98 receive a lesion. The other 24 receive none because
+no lesion would be meaningful: the answer is fixed by symmetry (e.g., the net force on an ion at
+the centre of a cube of charges, which no single numerical change moves from zero); the problem
+states no numerical given; changing one given would make the scene contradict itself; every
+candidate number is shared by two givens, so the change cannot be applied unambiguously; or the
+answer moves by less than the grading tolerance. We document the reason for each in the release.
+Plug-in problems receive no lesion.
+
+%------------------------------------------------------------------------------
+\subsection{Counterfactual Variants}
+\label{sec:data-variants}
+
+A \emph{counterfactual variant} is a standalone problem obtained by changing the physics of an
+original problem, not just its numbers, so that its answer cannot have been memorized. The idea
+follows the counterfactual task variants of \citet{wu2024reasoning}, which deviate from the
+default assumptions of a task; here, the deviation is in the physical situation itself, so that
+recalling the original problem's solution does not help. SciBench's problems are public
+textbook problems, so the accuracy drop from each original to its variant serves as our estimate
+of how much original-problem accuracy owes to familiarity.
+
+We write one variant for each dynamic and spatial problem under five criteria. (1) \textbf{The
+change is structural}, so that the scene or its evolution must be rebuilt: a movable pulley added
+beneath a hanging block, a reversed order of contacts between charged spheres, a supporting cable
+anchored higher so that it is no longer horizontal, or a level run-out replaced by an uphill
+slope. (2) \textbf{Every new quantity is specified}, so that the variant has exactly one answer;
+where a change admits more than one solution, the text restricts it, for instance by naming the
+interval in which a zero-force point lies. (3) \textbf{The answer differs from the original by
+more than the 5\% tolerance}, so that a response reproducing the original answer, the signature
+of recall, is detectable. (4) \textbf{The variant avoids the textbook's own follow-up
+questions}, which a model may have memorized: for a cube of charges with an ion at its centre,
+the textbook asks about the configuration with one corner ion missing, and our variant removes
+two. (5) \textbf{Some variants are invariance items}, in which the setup changes but a
+conservation law fixes the answer at a value that a pattern-matching solver would not predict:
+when two cockroaches on a spinning disk exchange radii, the moment of inertia, and therefore the
+final angular speed, is unchanged.
+
+Each variant carries its own gold facts, together with lists of what changed and what
+did not change relative to the original. These lists allow the judge to check whether the change
+was represented in the scene at all, or represented but not carried through the evolution. As
+with lesions, every variant's answer is computed by the solver that reproduces the original.
+
+\paragraph{Image variants keep the original figure.} The text of an image variant states how the
+setup differs from what is drawn (e.g., ``Unlike in the figure, particle 3 is on the positive $y$
+axis''). Redrawing figures does not scale, and keeping the figure has two further advantages: the
+input modality is identical between an original and its variant, so an accuracy difference
+reflects the change in physics rather than the loss of the figure; and the model must edit the
+depicted scene, which is exactly the operation on a mental picture that our question concerns.
+
+\paragraph{Why both lesions and variants?} The two interventions measure different things, by
+design. A lesion is a numerical change whose consequences follow from physics the model has
+already applied correctly, so failing to track it can only mean that the state was not used. A
+variant is a structural change that requires new physics, so failing it means that the model
+could not build the new scenario. Combining both changes in a single intervention would make a
+failure uninterpretable.
+
+\begin{table}[t]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}p{0.2\columnwidth}p{0.74\columnwidth}@{}}
+    \toprule
+    \textbf{Original} & A skier weighing 90\,kg starts from rest down a hill inclined at
+    $17^\circ$. He skis 100\,m down the hill and then coasts for 70\,m along level snow until he
+    stops. Find the coefficient of kinetic friction between the skis and the snow.
+    \hfill \emph{Answer:} $0.18$ \\
+    \midrule
+    \textbf{Regime} & Dynamic (two stages: the slope, then the level run-out). \\
+    \midrule
+    \textbf{Gold facts} (excerpt) & \emph{Scene:} the skier starts from rest on a $17^\circ$
+    slope; skis 100\,m down it, then 70\,m on level snow, then stops; one friction coefficient
+    applies on both stretches. \emph{Evolution:} on the slope, friction acts on the normal force
+    $mg\cos 17^\circ$; on the level, friction acts on $mg$ and removes the remaining kinetic
+    energy; the total drop (29.2\,m) equals $\mu\,(100\cos 17^\circ + 70)$\,m. \\
+    \midrule
+    \textbf{Question stem} & What is the coefficient of kinetic friction between the skis and
+    the snow? \\
+    \midrule
+    \textbf{Lesion} & Length of the level run-out: 70\,m $\rightarrow$ 140\,m. Implied answer:
+    $0.124$, since $\mu = 100\sin 17^\circ / (100\cos 17^\circ + L)$. \\
+    \midrule
+    \textbf{Variant} & The run-out is an uphill slope at $5.0^\circ$ instead of level snow;
+    gravity now does part of the stopping. \hfill \emph{Answer:} $0.140$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{One problem (\texttt{class} 2.24) through every annotation. The question stem
+  contains none of the givens, so a model answering from it must take every number from its own
+  state.}
+  \label{tab:example}
+\end{table}
+
+%==============================================================================
+\section{Experiments}
+\label{sec:exp}
+
+We run two experiments with the same conditions, gold facts, grading and error labels.
+Experiment~1 uses the 130 original problems and asks whether the state a model writes is
+accurate, sufficient and used. Experiment~2 uses the 122 counterfactual variants and asks whether
+models can build the state for a situation they cannot have memorized. Because every variant is
+linked to its original, the two experiments can be compared problem by problem.
+
+%------------------------------------------------------------------------------
+\subsection{The Structured State}
+\label{sec:exp-state}
+
+The state is written in plain text as a fixed sequence of sections, each a list of
+\texttt{key:~value} lines. \textsc{Frame} fixes the origin, the axes and the sign conventions.
+\textsc{Scene} records what the problem gives: each object with its kind (point mass, rigid body,
+point charge, and so on) and its properties, the geometric relations that place the objects,
+any stated initial or final conditions, and the order of events. \textsc{Regime} names the
+governing laws, the conserved quantities and the idealizations. A sequence of states (initial,
+one or more intermediate, and final) then evolves the system, each repeating the same keys so
+that consecutive states can be compared line by line. For dynamic problems the stages are times;
+for spatial problems they are construction steps, each adding one contribution or applying one
+symmetry or superposition argument. The state closes with consistency checks (a conservation law
+or force balance, the sign of the main result, and the dimensions of the answer) and, where the
+condition asks for one, the answer.
+
+Two rules make the state usable as an experimental object. First, \textsc{Scene} must contain
+every given, so that the problem can be solved from \textsc{Frame}, \textsc{Scene} and
+\textsc{Regime} alone; this is what allows a lesion to be applied to \textsc{Scene} while the
+later sections are discarded (\S\ref{sec:exp1}). Second, the quantity asked for is written as
+\textsc{Target} wherever it appears in a state, and its value is given only in the answer. We use
+\texttt{key:~value} text rather than JSON because every provider handles it identically and it
+avoids escaping the \LaTeX{} that pervades the problem text.
+
+%------------------------------------------------------------------------------
+\subsection{Conditions}
+\label{sec:exp-conditions}
+
+Table~\ref{tab:conditions} summarizes the four prompting conditions. All four system prompts share
+an identical core (the role, the physical constants and the writing rules) and differ only in
+their task, output format and protocol rules, so that a difference between conditions cannot
+come from the wording of the shared instructions.
+
+\paragraph{Simulation (S).} The model writes the full state and reads its answer off the final
+state. It is instructed not to compute the answer separately and then describe states around it.
+
+\paragraph{Algebraic control (A).} Any advantage of S could come from generating more tokens
+rather than from building a state. Condition A therefore elicits a solution of comparable length
+that contains no state: the model assigns symbols, writes the governing equations and solves for
+the target by algebra, and is forbidden to describe the scene, list the objects or track any
+object across times or stages. We call the accuracy difference S$-$A the \emph{simulation
+effect}, and record the output length of every response to check that the two conditions are
+length-matched.
+
+\paragraph{Two-stage (S1$\rightarrow$S2).} In S1, the model writes the state but no answer, and
+must not state the target or any value from which it follows in a single step. In S2, a separate
+call to the same model receives only the question stem (\S\ref{sec:data-stems}) and the S1
+state, with neither the figure nor the problem text. S2 is instructed to treat every value in the
+state as correct, even one that looks wrong, and to report whether it overrode a value, found the
+state self-contradictory, or had to fill a gap.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.33\columnwidth}%
+                  >{\raggedright\arraybackslash}p{0.47\columnwidth}@{}}
+    \toprule
+    Cond. & Input & Output \\
+    \midrule
+    A  & problem (+ figure) & symbolic solution and answer; no description of the scene \\
+    S  & problem (+ figure) & full state, then the answer read off it \\
+    S1 & problem (+ figure) & full state; the target is never stated \\
+    S2 & question stem + S1 state & answer derived from the state alone \\
+    \bottomrule
+  \end{tabular}
+  \caption{Prompting conditions. S1 and S2 are two calls to the same model; S2 sees neither the
+  figure nor the problem text.}
+  \label{tab:conditions}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{Experiment 1: Original Problems}
+\label{sec:exp1}
+
+\paragraph{Accuracy and the simulation effect.} We grade every answer with SciBench's 5\%
+relative tolerance (\S\ref{sec:data-prep}) and report accuracy per condition. If building a
+state helps because it supports simulation, rather than because it merely organizes the
+solution, the simulation effect should be larger on dynamic problems than on spatial ones, and
+close to zero on plug-in problems.
+
+\paragraph{State accuracy.} The judge (\S\ref{sec:exp-judge}) compares each S and S1 state with
+the gold facts and locates the \emph{first} error, since later errors usually follow from it. The
+error lies in \textsc{Scene} (a \emph{perception} error if the violated fact comes from the
+figure, a \emph{construal} error if it comes from the text), in \textsc{Regime} (the wrong laws or
+idealizations), in the evolution (a later state is wrong although the scene and regime are
+right), in the derivation from correct states, or in reporting the answer.
+
+\paragraph{Sufficiency.} We compare S2 accuracy with S accuracy. If S2 matches S, the state
+carries everything the answer needs; if it falls short, the model relied on information it never
+wrote down. We report this separately for image problems whose figure does and does not carry
+information absent from the text.
+
+\paragraph{Causal use: lesions.} We cut each S1 state after \textsc{Regime}, keeping
+\textsc{Frame}, \textsc{Scene} and \textsc{Regime}: the later sections contain values computed from
+the givens, which would contradict a changed given and leave two legitimate answers. S2 is then
+run twice on the cut state: a \emph{control arm} with the state unchanged, and a \emph{lesioned
+arm} with one given replaced as specified in \S\ref{sec:data-lesions}. The replacement is applied
+only if the original value occurs exactly once in \textsc{Scene}; otherwise the item is skipped
+rather than guessed. A lesion counts only when its control arm is correct, so that a failure
+cannot be caused by the cut itself. The lesioned arm is then graded automatically as
+\emph{tracked} (within tolerance of the answer the changed state implies: the state was used),
+\emph{unchanged} (within tolerance of the original answer: the state was not used), or
+\emph{other} (neither). An unchanged answer accompanied by a report that S2 overrode the state
+means that the model noticed and rejected the change, not that it ignored the state; we report
+these cases separately.
+
+\paragraph{Natural dissociation.} In condition S, the judge also flags responses whose answer
+does not follow from the model's own final state. This is the observational counterpart of the
+lesion test, detectable whenever the state contains an error on the path to the answer.
+
+%------------------------------------------------------------------------------
+\subsection{Experiment 2: Counterfactual Variants}
+\label{sec:exp2}
+
+Each variant is run under A, S and S1$\rightarrow$S2 and graded against its own answer. We report
+four measures: (1) \textbf{the paired accuracy drop} from each original to its variant, per model
+and condition, our estimate of how much original-problem accuracy owes to familiarity; (2)
+\textbf{the recall rate}, the share of variant answers within tolerance of the original's answer,
+which is detectable because every variant's answer differs from its original's by more than the
+tolerance; (3) \textbf{where variant errors begin}, distinguishing a change that is missing from
+the scene from one that is represented but not carried through the evolution; and (4)
+\textbf{whether the simulation effect is larger on variants than on originals}, as it should be if
+building an explicit state is what lets a model handle a new situation. Lesions are run on the
+original problems only.
+
+%------------------------------------------------------------------------------
+\subsection{Error Labels}
+\label{sec:exp-judge}
+
+Following the LLM-as-a-judge approach \citep{zheng2023judging}, \tbd{Claude (model and version)}
+labels every response with a codebook of three axes: the location of the first error
+(\S\ref{sec:exp1}), the skill whose absence the error reveals, and protocol flags. The skill codes
+adapt the taxonomy of SciBench \citep{wang2024scibench}: we drop code conversion, since our models
+write no code, add visual perception, and split spatial perception into \emph{geometry} (a
+distance, angle or lever arm is wrong) and \emph{direction} (a vector points the wrong way or a
+component has the wrong sign). The flags record failures specific to our conditions, such as an
+answer that does not follow from the model's own state, a variant answered with the original's
+answer, or a change missing from the scene.
+
+Every label must quote the response verbatim and name the gold fact it violates. A script rejects
+any label whose quotation does not occur in the response, whose gold fact does not exist, or
+whose code is not allowed for the condition. The judge may dispute a gold fact instead of
+overriding it, and a human resolves every dispute. The codebook is frozen before the full run. To
+validate the judge, a human labels a stratified sample of about 150 responses without seeing the
+judge's labels, and we report Cohen's $\kappa$ \citep{cohen1960kappa} for each axis. Because LLM
+judges favour their own generations \citep{panickssery2024selfpreference}, \tbd{none of the
+evaluated models belongs to the judge's model family}.
+
+%------------------------------------------------------------------------------
+\subsection{Setup}
+\label{sec:exp-setup}
+
+\paragraph{Models.} \tbd{We evaluate N multimodal LLMs: open-weight models served locally with
+Ollama on NVIDIA A100 80\,GB GPUs, and proprietary models accessed through their APIs. List with
+versions and sizes.}
+
+\paragraph{Decoding.} All calls use temperature 0 and the same output limit of 8,000 tokens
+in every condition, so that no condition is truncated more often by design. The limit was raised
+from an initial 4,000 tokens after a first run of one model truncated 12 of 506 responses
+(2.4\%), mostly while the model was still re-deriving its answer, and the longest response that
+finished on its own used 3,916 tokens. The truncated responses were re-run at 8,000 tokens, so no
+reported response reached its output limit. A re-run is a new sample, not a continuation: even at
+temperature 0, outputs were not reproducible between runs on our serving stack (8 of the 12
+re-runs diverged within their first 300 characters). \tbd{Run-to-run variability is quantified in
+Appendix X.} Locally served models
+run with a 16,384-token context window. Native reasoning modes (``thinking'') are disabled where
+the provider allows it, so that the manipulated variable is the visible protocol rather than
+hidden reasoning; where they cannot be disabled, we record the size of the hidden reasoning and
+treat it as a covariate. For every response we store the finish reason and token counts, and a
+truncated response is graded as incorrect and reported.
+
+\paragraph{Scale.} Each model answers the 252 problems (130 originals and 122 variants) under the
+three conditions, with S1$\rightarrow$S2 counting as two calls, followed by two further S2 calls
+(control and lesioned arm) for each of the 98 lesions.
+
+%------------------------------------------------------------------------------
+\subsection{Results}
+\label{sec:exp-results}
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Model & A & S & S2 & S$-$A \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Text-only problems (n = 68)}} \\
+    \tbd{Model 1} & -- & -- & -- & -- \\
+    \tbd{Model 2} & -- & -- & -- & -- \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Image problems (n = 62)}} \\
+    \tbd{Model 1} & -- & -- & -- & -- \\
+    \tbd{Model 2} & -- & -- & -- & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Experiment 1 accuracy (\%) on the original problems by condition. S$-$A is the
+  simulation effect; S2 answers from the S1 state alone. \tbd{Split by regime in the appendix.}}
+  \label{tab:main-results}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Model & Valid & Tracked & Unch. & Other & Overr. \\
+    \midrule
+    \tbd{Model 1} & -- & -- & -- & -- & -- \\
+    \tbd{Model 2} & -- & -- & -- & -- & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Lesion outcomes. \emph{Valid}: lesions applied whose control arm was correct;
+  outcomes are percentages of valid lesions. \emph{Overr.}: unchanged answers where S2 reported
+  overriding the state, excluded from \emph{Unch.}}
+  \label{tab:lesions}
+\end{table}
+
+\paragraph{Accuracy and the simulation effect.} \tbd{Table~\ref{tab:main-results}: accuracy per
+condition; S$-$A overall, on dynamic vs.\ spatial problems, and on plug-in problems; output
+lengths of A and S.}
+
+\paragraph{Where errors begin.} \tbd{Distribution of first-error locations per model and
+condition: perception vs.\ construal, regime, evolution; skill profile; comparison with
+SciBench's skill categories.}
+
+\paragraph{Sufficiency.} \tbd{S2 vs.\ S accuracy, split by whether the figure carries information
+absent from the text.}
+
+\paragraph{Are states used?} \tbd{Table~\ref{tab:lesions}: tracked / unchanged / other; overrides;
+natural dissociations in S.}
+
+\paragraph{Counterfactual variants.} \tbd{Paired accuracy drop from originals to variants;
+recall rate; changes missing from the scene vs.\ not carried through; simulation effect on
+variants vs.\ originals.}
+
+%==============================================================================
+% Remaining sections:
 % \section{Conclusion}
 % \section*{Limitations}             (mandatory for ARR; e.g. verbalized vs. internal state,
-%                                     the schema as a scaffold, uncontrolled hidden reasoning)
+%                                     the schema as a scaffold, uncontrolled hidden reasoning,
+%                                     figure resolution, an LLM as the error judge)
 %==============================================================================
 
 \bibliography{references}

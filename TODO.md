@@ -51,9 +51,13 @@ Next steps for the visual-reasoning-in-physics project. Roughly in order.
       thinking. Fixed in METHODS_LOG.md step 14.)
 - [ ] Check the lesions (now run automatically after the pilot); hand-apply any lesion the runner
       skips as ambiguous.
-- [ ] Scale up: write variants and lesions for more of the study set.
+- [x] Scale up: variants (122) and lesions (98, plus 24 documented non-lesions) for all
+      dynamic/spatial study problems, derived by script in `data/derive/`. METHODS_LOG.md step 21.
 - [ ] Write the error-category codebook for the LLM judge before judging any responses.
-- [ ] Extend the runner beyond the pilot file to all 130 study problems.
+- [x] Extend the runner beyond the pilot file: `--set study` runs all 130 originals and the 122
+      variants (756 calls per model), with `--resume`. METHODS_LOG.md steps 20-21.
+- [x] Judge script with Claude as judge (`eval/judge.py`). METHODS_LOG.md step 23.
+- [ ] Freeze the codebook at v1.0 (open-code the pilot responses first), then judge the full run.
 - [x] Fixed the trailing `$` that `strip_power` left on 10 `$10^n ...$` units.
 - [ ] Manually skim each of the 63 `image_problems/problem` images to tag *what kind* of visual
       is involved (free-body diagram, vector diagram, circuit schematic, motion/position-time
