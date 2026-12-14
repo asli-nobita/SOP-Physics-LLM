@@ -1,0 +1,6 @@
+CALCULATOR
+You have a tool named calculate. It evaluates one arithmetic expression and returns its value.
+- Use it for every number you compute from other numbers: unit conversions, intermediate values, and the final substitution. Do not do arithmetic yourself.
+- Write the expression with numbers only, no symbols and no units, for example  sqrt(2*9.8*1.5)  or  8.99e9*2e-6*3e-6/0.05^2  . sin, cos and tan take radians; sind, cosd and tand take degrees.
+- Where you use a value the tool returned, copy it as returned.
+- After the substitution line in SOLVE, add the line  result: <the value the tool returned for the substitution>  and give that value in ANSWER.

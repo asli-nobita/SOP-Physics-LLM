@@ -7,6 +7,7 @@ session and writes one label per response. This script does everything around th
 stay checkable:
 
   python eval/judge.py next <results file> [--n 5]     # show the next unlabelled responses
+                                   [--scope paper]     # only the paper's set (METHODS_LOG step 41)
   python eval/judge.py validate <results file>         # check every label against the codebook
   python eval/judge.py summarize <results file>        # tables by location, skill, flag
   python eval/judge.py packets <results file>          # dump all judge packets as JSONL
@@ -175,6 +176,13 @@ def packets(results: Path) -> list:
                                            "unchanged_from_original", "notes") if g.get(k)},
             "response": r["raw_response"],
         }
+        if r.get("calculator"):
+            # calculator runs (METHODS_LOG step 46): each call shown where the model made it,
+            # so the judge sees which numbers came from the tool and which the model wrote itself
+            pk["response"] = rp.calculator.transcript(r["raw_response"],
+                                                      r.get("calculator_calls") or [])
+            pk["calculator"] = True
+            pk["answer_matches_calc"] = r.get("answer_matches_calc")
         if r["condition"] == "answer_from_state":
             pk["stage1_state"] = (rp.truncated_state(stage1.get(pid, "")) if r.get("lesion_arm")
                                   else stage1.get(pid, ""))
@@ -183,6 +191,15 @@ def packets(results: Path) -> list:
                                                       "matches_unlesioned")}
         out.append(pk)
     return out
+
+
+def in_paper_scope(pks: list) -> set:
+    """Keys the paper labels (METHODS_LOG step 41): every incorrect S response, plus the A response
+    on each problem where A is wrong and S is right (the errors S fixed)."""
+    s_right = {p["problem_id"] for p in pks if p["condition"] == "simulation" and p["correct"] is True}
+    return ({p["key"] for p in pks if p["condition"] == "simulation" and p["correct"] is not True}
+            | {p["key"] for p in pks if p["condition"] == "algebraic" and p["correct"] is not True
+               and p["problem_id"] in s_right})
 
 
 def show(pk: dict) -> str:
@@ -204,12 +221,78 @@ def show(pk: dict) -> str:
         lines += ["", f"LESION {json.dumps(pk['lesion'])}"]
     if pk.get("stage1_state") is not None:
         lines += ["", "STAGE-1 STATE GIVEN TO STAGE 2", pk["stage1_state"]]
+    if pk.get("calculator"):
+        lines += ["", "CALCULATOR RUN: [calculate: <expression> -> <result>] marks each tool call; "
+                  f"reported value equals a tool result: {pk.get('answer_matches_calc')}"]
     lines += ["", f"RESPONSE ({pk['condition']})", pk["response"], ""]
     return "\n".join(lines)
 
 
 def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
+
+
+def check_label(l: dict, pk: dict, version: str) -> list:
+    """Codebook checks for one label against its packet; returns the problems found.
+    Shared with the human annotation dashboard (annotate.py)."""
+    missing = [f for f in REQUIRED if f not in l]
+    if missing:
+        return [f"missing fields {missing}"]
+    errs = []
+    if l["condition"] != pk["condition"] or str(l["problem_id"]) != pk["problem_id"]:
+        errs.append("condition/problem_id disagree with the key")
+    loc = l["location"]
+    if loc not in LOCATIONS:
+        errs.append(f"unknown location {loc!r}")
+    elif loc not in ALLOWED[pk["condition"]]:
+        errs.append(f"location {loc} is not allowed for condition {pk['condition']}")
+    if loc == "SCENE.figure" and pk["set"] != "image":
+        errs.append("SCENE.figure on a text problem (use SCENE.text)")
+    for s in (l["skill_primary"], l["skill_secondary"]):
+        if s is not None and s not in SKILLS:
+            errs.append(f"unknown skill {s!r}")
+    if loc not in ("NONE", "INCOMPLETE") and l["skill_primary"] is None:   # INCOMPLETE: no error visible (rule 8)
+        errs.append("an error needs a primary skill")
+    if l["skill_secondary"] is not None and l["skill_secondary"] == l["skill_primary"]:
+        errs.append("secondary skill repeats the primary")
+    flags = l["flags"] or []
+    for f in flags:
+        if f not in FLAGS:
+            errs.append(f"unknown flag {f!r}")
+        elif f in ("ORIGINAL_RECALLED", "CHANGE_MISSED") and pk["experiment"] != 2:
+            errs.append(f"{f} only applies to Experiment 2 variants")
+        elif f in FLAG_CONDITIONS and pk["condition"] not in FLAG_CONDITIONS[f]:
+            errs.append(f"{f} does not apply to condition {pk['condition']}")
+    if "ORIGINAL_RECALLED" in flags and pk.get("matches_original") is False:
+        errs.append("ORIGINAL_RECALLED but the runner found no match with the original's answer")
+    if bool(l["correct"]) != bool(pk["correct"]) and pk["condition"] != "state_only":
+        errs.append(f"correct={l['correct']} but the runner graded {pk['correct']}")
+    if pk["condition"] != "state_only":    # codebook v1.0 rule 6
+        if pk["correct"] and loc != "NONE" and "CORRECT_DESPITE_ERROR" not in flags:
+            errs.append("an error on a correct response needs CORRECT_DESPITE_ERROR")
+        if "CORRECT_DESPITE_ERROR" in flags and (not pk["correct"] or loc == "NONE"):
+            errs.append("CORRECT_DESPITE_ERROR needs a correct response with an error location")
+    if loc == "NONE" and pk["correct"] is False and not flags:
+        errs.append("location NONE on an incorrect response needs a flag (e.g. GOLD_DISPUTE)")
+    if loc not in ("NONE", "INCOMPLETE"):     # INCOMPLETE may have nothing to quote (rule 8)
+        ev = l["evidence"]
+        if not ev or norm(ev) not in norm(pk["response"]):
+            errs.append("evidence is not a verbatim quote from the response")
+    ref = l["gold_ref"]
+    if ref != "none":
+        m = GOLD_REF.match(ref or "")
+        if not m:
+            errs.append(f"gold_ref {ref!r} is not scene[i], evolution[i], changed_from_original[i] or none")
+        else:
+            facts = pk["gold"].get(m.group(1)) or []
+            if int(m.group(2)) >= len(facts):
+                errs.append(f"gold_ref {ref} does not exist ({len(facts)} {m.group(1)} facts)")
+    c = l["confidence"]
+    if not isinstance(c, (int, float)) or isinstance(c, bool) or not 0 <= c <= 1:
+        errs.append(f"confidence {c!r} not in [0, 1]")
+    if str(l["codebook_version"]) != version:
+        errs.append(f"codebook_version {l['codebook_version']} but the codebook is v{version}")
+    return errs
 
 
 def validate(results: Path) -> int:
@@ -224,71 +307,16 @@ def validate(results: Path) -> int:
             errs.append(f"{k}: labelled {n} times")
     for l in labels:
         k = l.get("key")
-        where = f"{k}"
         pk = pks.get(k)
         if pk is None:
-            errs.append(f"{where}: no judgeable record with this key in {results.name}")
+            errs.append(f"{k}: no judgeable record with this key in {results.name}")
             continue
-        missing = [f for f in REQUIRED if f not in l]
-        if missing:
-            errs.append(f"{where}: missing fields {missing}")
-            continue
-        if l["condition"] != pk["condition"] or str(l["problem_id"]) != pk["problem_id"]:
-            errs.append(f"{where}: condition/problem_id disagree with the key")
-        loc = l["location"]
-        if loc not in LOCATIONS:
-            errs.append(f"{where}: unknown location {loc!r}")
-        elif loc not in ALLOWED[pk["condition"]]:
-            errs.append(f"{where}: location {loc} is not allowed for condition {pk['condition']}")
-        if loc == "SCENE.figure" and pk["set"] != "image":
-            errs.append(f"{where}: SCENE.figure on a text problem (use SCENE.text)")
-        for s in (l["skill_primary"], l["skill_secondary"]):
-            if s is not None and s not in SKILLS:
-                errs.append(f"{where}: unknown skill {s!r}")
-        if loc not in ("NONE", "INCOMPLETE") and l["skill_primary"] is None:   # INCOMPLETE: no error visible (rule 8)
-            errs.append(f"{where}: an error needs a primary skill")
-        if l["skill_secondary"] is not None and l["skill_secondary"] == l["skill_primary"]:
-            errs.append(f"{where}: secondary skill repeats the primary")
-        flags = l["flags"] or []
-        for f in flags:
-            if f not in FLAGS:
-                errs.append(f"{where}: unknown flag {f!r}")
-            elif f in ("ORIGINAL_RECALLED", "CHANGE_MISSED") and pk["experiment"] != 2:
-                errs.append(f"{where}: {f} only applies to Experiment 2 variants")
-            elif f in FLAG_CONDITIONS and pk["condition"] not in FLAG_CONDITIONS[f]:
-                errs.append(f"{where}: {f} does not apply to condition {pk['condition']}")
-        if "ORIGINAL_RECALLED" in flags and pk.get("matches_original") is False:
-            errs.append(f"{where}: ORIGINAL_RECALLED but the runner found no match with the original's answer")
-        if bool(l["correct"]) != bool(pk["correct"]) and pk["condition"] != "state_only":
-            errs.append(f"{where}: correct={l['correct']} but the runner graded {pk['correct']}")
-        if pk["condition"] != "state_only":    # codebook v1.0 rule 6
-            if pk["correct"] and loc != "NONE" and "CORRECT_DESPITE_ERROR" not in flags:
-                errs.append(f"{where}: an error on a correct response needs CORRECT_DESPITE_ERROR")
-            if "CORRECT_DESPITE_ERROR" in flags and (not pk["correct"] or loc == "NONE"):
-                errs.append(f"{where}: CORRECT_DESPITE_ERROR needs a correct response with an error location")
-        if loc == "NONE" and pk["correct"] is False and not flags:
-            errs.append(f"{where}: location NONE on an incorrect response needs a flag (e.g. GOLD_DISPUTE)")
-        if loc not in ("NONE", "INCOMPLETE"):     # INCOMPLETE may have nothing to quote (rule 8)
-            ev = l["evidence"]
-            if not ev or norm(ev) not in norm(pk["response"]):
-                errs.append(f"{where}: evidence is not a verbatim quote from the response")
-        ref = l["gold_ref"]
-        if ref != "none":
-            m = GOLD_REF.match(ref or "")
-            if not m:
-                errs.append(f"{where}: gold_ref {ref!r} is not scene[i], evolution[i], changed_from_original[i] or none")
-            else:
-                facts = pk["gold"].get(m.group(1)) or []
-                if int(m.group(2)) >= len(facts):
-                    errs.append(f"{where}: gold_ref {ref} does not exist ({len(facts)} {m.group(1)} facts)")
-        c = l["confidence"]
-        if not isinstance(c, (int, float)) or not 0 <= c <= 1:
-            errs.append(f"{where}: confidence {c!r} not in [0, 1]")
-        if str(l["codebook_version"]) != version:
-            errs.append(f"{where}: codebook_version {l['codebook_version']} but the codebook is v{version}")
+        errs += [f"{k}: {e}" for e in check_label(l, pk, version)]
     unlabelled = [k for k in pks if k not in seen]
+    scope = in_paper_scope(list(pks.values()))
     print(f"{results.name}: {len(pks)} judgeable responses, {len(labels)} labels, "
-          f"{len(unlabelled)} still unlabelled  (codebook v{version})")
+          f"{len(unlabelled)} still unlabelled  (codebook v{version}); "
+          f"paper scope {len(scope & set(seen))}/{len(scope)} labelled")
     if errs:
         print(f"\n{len(errs)} problem(s):")
         for e in errs:
@@ -331,6 +359,8 @@ def main() -> int:
     ap.add_argument("results", help="results file (path, or name under eval/results)")
     ap.add_argument("--n", type=int, default=5, help="next: how many responses to show")
     ap.add_argument("--condition", default=None, help="next: only this condition")
+    ap.add_argument("--scope", choices=["all", "paper"], default="all",
+                    help="next: 'paper' = incorrect S, plus incorrect A where S is right")
     args = ap.parse_args()
     results = resolve(args.results)
     JUDGEMENTS.mkdir(exist_ok=True)
@@ -346,7 +376,8 @@ def main() -> int:
         print(f"wrote {len(pks)} packets to {out.relative_to(ROOT)}")
         return 0
     done = {l.get("key") for l in read_labels(labels_path(results))}
-    todo = [p for p in pks if p["key"] not in done
+    scope = in_paper_scope(pks) if args.scope == "paper" else {p["key"] for p in pks}
+    todo = [p for p in pks if p["key"] not in done and p["key"] in scope
             and (args.condition is None or p["condition"] == args.condition)]
     print(f"{len(todo)} unlabelled of {len(pks)}; labels go to {labels_path(results).relative_to(ROOT)}"
           f" (codebook v{codebook_version()})")

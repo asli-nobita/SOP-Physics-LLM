@@ -1530,3 +1530,502 @@ all valid) and are kept as the judge's first v1.0 labels.
 
 **Next:** decide the scope of the full labelling (suggested: all S1 states plus the incorrect
 responses of A, S and S2), then the human double-labelling sample for kappa (codebook §6).
+
+## 41. Scope of the error labelling (2026-10-12)
+
+**Decision (user).** Label two sets with codebook v1.0, both models:
+- **Every incorrect S response**: gemma4 94 + 95, qwen3.8 56 + 61 = 306.
+- **The A response on every problem where A is wrong and S is right**: gemma4 21 + 19,
+  qwen3.8 23 + 25 = 88.
+
+That is 394 in all (Exp 1 + Exp 2); 10 were already labelled in the step-39 sample.
+
+**Aim.**
+- The paper's two error figures: (1) error type counts for incorrect S; (2) error type counts for
+  the A errors that S fixed.
+- Figure 2 is the mechanism behind S > A: it shows which errors writing the states removes (for
+  example, perception errors on image problems).
+
+**Reason.**
+- S is the paper's main condition, and its responses contain both states and algebra, so its
+  errors span every location.
+- S1 labels are dropped. The S1 states differ from S's states, but the sufficiency result rests
+  on accuracy (S2 vs S is level), so S1 labels would not change a claim.
+- A and S2 share the same algebra format. Labelling all of them would mostly repeat calculation
+  labels, at about five times the cost.
+- Not labelled: correct S responses. So `STATE_ANSWER_DISSOCIATION` on correct answers is not
+  counted; 2 turned up in the 48-response sample. This is a limitation to state in the paper.
+
+The human agreement sample is scaled to about 80 responses drawn from this set (codebook §6).
+`judge.py next --scope paper` serves only these responses, and `validate` reports how many of
+the in-scope responses are labelled.
+
+## 42. Error labelling of the paper's set completed (2026-10-12)
+
+**Aim.** Label every response in the step-41 set with codebook v1.0, so the two error figures
+rest on a complete set rather than a sample. **Reason.** A partial set would let the order of
+labelling (originals first, then variants) bias the counts.
+
+**Done.** All 394 in-scope responses are labelled and pass `judge.py validate`: gemma4 229/229,
+qwen3.8 165/165 (`eval/judgements/*.labels.jsonl`; outside the set, the 48 step-39 labels remain).
+
+**How the codebook was applied where it was not explicit.** These are readings of v1.0, not
+changes to it, so labels stay pooled under v1.0. They go into the codebook as worked examples at
+the next version:
+- A construction error (geometry, vector components, stage breakdown) written in S's EQUATIONS or
+  SOLVE is located at `EVOLUTION`; in A, which has no states, the same error is `REGIME` (rule 9).
+- A law or formula that is wrong in itself (invented arc field, Clapeyron without T, wrong
+  stoichiometry) is `REGIME` · `SL` in both conditions.
+- `STATE_ANSWER_DISSOCIATION` for a placeholder state only when SOLVE uses the contradicted
+  quantity; a concrete state value that SOLVE contradicts is always flagged.
+- A reported value within about 1% of its own expression counts as supported (no
+  `ANSWER_UNSUPPORTED`).
+- A correct value reported in the wrong unit (J as mJ, SI where nN or uC is asked) is `ANSWER` ·
+  `CA`.
+- Results of a numerical integration or root-finding asserted without working, and wrong, are
+  `DERIVATION` · `CA` with a note ("asserted without working"); 4 cases, 3 of them qwen3.8 on the
+  rocket problems.
+- A response cut off before answering is labelled by an earlier visible error if there is one
+  (rule 8); `INCOMPLETE` only when nothing before the cut is wrong.
+- A slip in arithmetic made while writing a given (6378 + 3500 written 10178) is `DERIVATION` ·
+  `CA`, not `SCENE`: location follows content (rule 9).
+- `ORIGINAL_RECALLED` is used only when the runner matched the original's answer
+  (`validate` enforces this); when a response reproduces the original's reasoning but the runner
+  did not match (for example a sign difference), only `CHANGE_MISSED` is used and the note says so.
+
+**For human review: 6 `GOLD_DISPUTE` labels** (location `NONE`, left out of the figures):
+- 140 (gemma4 S): the item asks for two values; the key holds one.
+- class:2.6 B. (both models, S): the 30 m margin the key uses is missing from the problem text.
+- class:9.22 A. (qwen3.8 S): two kinematic branches; the problem does not say which.
+- class:Problem 9.36 (qwen3.8 S): the key 5.83 looks like m2/m1; u1/u2 = 2.414.
+- class:Problem 9.12~v1 (qwen3.8 S): "velocity relative to himself" fits both 30 (after the
+  throw) and the key's 27 (his frame before the throw).
+
+fund:4.06 (qwen3.8 S, Exp 1) is noted but not disputed: the text asks "in g units" while the unit
+line and key are in m/s^2.
+
+## 43. Error profiles: incorrect S, and the A errors S fixed (2026-10-12)
+
+**Aim.** The paper's two error figures (step 41). **Reason.** Accuracy shows S > A; the labels
+show which errors S still makes and which errors it removes.
+
+**Method.** `python eval/error_profile.py <gemma4 results> <qwen3.8 results>` (new). It reads the
+labels, checks the step-41 set is fully labelled, counts the primary skill of the first error the
+answer depends on (codebook rule 1) and its location, leaves out the 6 `GOLD_DISPUTE` labels,
+prints markdown tables, and writes `eval/figures/fig_errors_S.png` and
+`eval/figures/fig_errors_A_fixed.png`. Skill is the "type of error" because it is defined the same
+way in A and S; location is not (A has no EVOLUTION).
+
+**Figure 1, incorrect S** (gemma4 187, qwen3.8 113):
+- Calculation is the largest type: gemma4 64 (34%), qwen3.8 26 (23%).
+- Spatial errors together: SP.dir 21 + 24, SP.geom 11 + 18. For qwen3.8 they are 37% of its
+  errors, its largest group.
+- Visual perception 22 + 12, all on image problems (34 of 138 image-problem errors).
+- Wrong law or formula 25 + 15; wrong assumption 14 + 6; logical/reading 18 + 5.
+- Location: qwen3.8's errors sit later in the solution (EVOLUTION 43 of 113); gemma4's are spread
+  from SCENE (48) to DERIVATION (56).
+- States carry little: `STATE_VACUOUS` on 89 of 187 gemma4 and 46 of 113 qwen3.8 incorrect S
+  responses; `STATE_ANSWER_DISSOCIATION` 17 + 7.
+- Experiment 2: `CHANGE_MISSED` 16 + 9, `ORIGINAL_RECALLED` 9 + 6.
+
+**Figure 2, A errors that S fixed** (gemma4 40, qwen3.8 48):
+- Calculation 40 of 88 (gemma4 16, qwen3.8 24). 19 of these 40 are A stopping at a substitution
+  and reporting a number that does not follow from it (`ANSWER_UNSUPPORTED`). In all, 32 of the 88
+  carry that flag.
+- The other 48 errors are reasoning errors S avoided: law/formula 12, spatial 13 (SP.dir 7,
+  SP.geom 6), assumption 5, decomposition 5, logical/reading 5, visual perception 4, route 3,
+  abstract reasoning 1.
+
+**Caveat for the paper.** Part of S's gain over A is a format effect: A's output ends in a
+substitution line, which invites reporting a number without evaluating it. Reasoning errors
+(48 of 88) are the part the states plausibly fix. Figure 2 should show the split, or the text
+should state it. The figures count first errors only; responses with more than one error are
+counted once.
+
+**Next:** human double-labelling of about 80 responses from this set for kappa (codebook §6);
+human review of the 6 gold disputes.
+
+## 44. Annotation dashboard for the human agreement check (2026-10-12)
+
+**Aim.** Let a human label responses with codebook v1.0 in the browser, for the agreement check
+of codebook §6. **Reason.** Kappa needs a second labeller working blind to the judge, with the
+same codes and checks, and labels in the same record format so the two can be compared per field.
+Writing JSON by hand would invite format errors and make the human slower than the judge.
+
+**What was built.** `eval/annotate.py`, a local page (loopback only) in the style of `review.py`:
+- Shows each response with the problem text and figure, ground truth, prediction, the gold facts
+  (click to cite) and, for S2, the stage-1 state.
+- Offers only the codes the condition allows: no EVOLUTION in A; SCENE.figure only on image
+  problems; Exp-2 flags only on variants; CORRECT_DESPITE_ERROR only on correct responses.
+- Checks on save with `judge.check_label`, the per-label checks factored out of
+  `judge.py validate` (behaviour unchanged; both runs still validate).
+- Saves to `eval/judgements/<stem>.human.labels.jsonl` with an `annotator` field. The judge's
+  file is never written.
+- Keeps the check blind: the judge's labels are hidden unless the dashboard is started with
+  `--compare`, and then shown only for responses already labelled.
+
+**Agreement sample.** On first start the dashboard drew 80 responses from the step-41 set into
+`eval/judgements/agreement_sample.json` (seed 20261012): 10 per model x condition (S, A) x
+modality (image, text). Responses the judge marked GOLD_DISPUTE were not eligible. The sample is
+read back, never redrawn, so it cannot shift during labelling.
+
+**Tested** by API calls against a running server:
+- A figure is served for an image problem.
+- An invalid label returns the validator's messages and is not saved.
+- A valid label saves.
+- The judge's label appears only after saving in compare mode.
+- Delete works.
+- A cross-origin-style POST is refused.
+
+The test label was removed. The page's JavaScript passes `node --check`, but the page has not been
+looked at in a browser yet.
+
+**Next:** the human labels the sample. Then a kappa script compares
+`*.human.labels.jsonl` with the judge's labels per field: location, skill, each flag.
+
+## 45. Rule 1 when an earlier error cannot affect the answer; problem 91 relabelled (2026-10-12)
+
+**Question (user, while annotating).** Problem 91, S: the model uses a wrong arc-field formula,
+then declares the field at each arc's centre zero "by symmetry" and reports 0. Which error is
+labelled?
+
+**Answer: the later one.** Codebook v1.0 rule 1 labels the first error *the answer depends on*;
+an earlier error that cannot change the answer goes in `notes`. The test is a counterfactual on
+the response's own reasoning: fix only that error and keep everything else as written.
+- If the reported answer would change, the answer depends on that error.
+- The earliest error that passes the test is labelled.
+
+In 91, correcting the formula, the radius or the charges still gives 0, because the symmetry claim
+discards every computed field. Correcting the symmetry claim changes the answer. So the label is
+the symmetry claim.
+
+When both errors would change the answer (e.g. 82, 92, 3.40, 91~v1, where the later error is the
+bigger one), the earlier one is labelled and the later one is noted, as before.
+
+**Correction.** gemma4 91 S had been labelled at the earlier scene error (`SCENE.text` · `CA`),
+which misapplies rule 1. It is now `EVOLUTION` · `AR`, with the earlier errors in `notes`.
+A search of the notes for the same pattern found no other case where the labelled error could not
+affect the answer.
+
+Figure 1 and results.md §7 are updated: gemma4 `CA` 65 → 64, `AR` 1 → 2, `SCENE.text` 24 → 23,
+`EVOLUTION` 42 → 43.
+
+## 46. Calculator conditions A+calc and S+calc: built, not yet run (2026-11-12)
+
+**Aim.** Separate arithmetic from reasoning. A and S are run again with a calculator tool, so
+neither condition has to do arithmetic itself. **Reason.**
+- Calculation is the largest error type in incorrect S responses: gemma4 64 of 187, qwen3.8 26 of 113
+  (step 43).
+- Step 43's caveat says part of S's gain over A may come from a format effect (A reporting a number
+  that does not follow from its own substitution). If S still beats A when the tool does the
+  arithmetic, S's gain is not a calculation effect.
+- These are new conditions. The runs of record stay as they are, because their calculation errors
+  are a finding of the study.
+
+**Why a local calculator and not Wolfram Alpha.**
+- The GPU nodes have no internet.
+- Runs must stay reproducible (step 35).
+- Problem text should not be sent to an outside service.
+- The arithmetic needed (powers, roots, trig) is small enough for a short, safe evaluator.
+
+**What was built.**
+- `eval/calculator.py`: `calculate(expression)`, standard library only.
+  - Parses the expression and evaluates only numbers, + - * / ** (with ^ read as **), and a
+    whitelist of functions: sqrt, cbrt, exp, ln, log10, trig in radians, trig in degrees (sind,
+    cosd, ...), abs, hypot, min, max. The only constant is pi; there is no `e`, because the prompts
+    use e for the elementary charge.
+  - Returns 10 significant digits, or an `error: ...` message the model can act on. A unit,
+    a variable name, code, overflow or a complex result is refused. Self-tested.
+- `prompts/tool_calculator.txt`: appended after PROTOCOL RULES, so the condition text is
+  otherwise unchanged. It asks the model to:
+  - use the tool for every computed number;
+  - copy returned values as returned;
+  - add `result: <tool value>` after SOLVE's substitution line and report that value in ANSWER.
+- `run_pilot.py --calculator` (Ollama only; conditions A and S only):
+  - `/api/chat` with `tools`; the runner loops until the model stops calling the tool.
+  - Every call is evaluated locally and sent back as a tool message.
+  - One 8,000-token output budget covers all rounds, as in the plain runs.
+  - Caps: 40 calls, after which the tool is withdrawn, and 60 rounds.
+  - Records add `calculator_calls` (expression, result, and `at`, the position in `raw_response`
+    where the call was made), `calculator_rounds` and `answer_matches_calc` (the reported value
+    equals a value the tool returned).
+  - Violations note a response that never called the tool, tool errors, and a SOLVE without the
+    `result:` line.
+  - Output goes to `<set>-calc_*.json`. `--resume` refuses to mix plain and calculator records.
+  - A model whose `ollama show` lacks `tools` is refused.
+  - Self-tests cover the loop, the budget, the caps, the record and the guards.
+- `eval/cluster/run_study.sh`: `CALCULATOR=1` (with its own resume glob and log).
+- `judge.py` and `annotate.py` show each call inline as `[calculate: <expr> -> <result>]`.
+- Fixed in passing: a network error on an HTTP request used `wait` before it was assigned, so the
+  retry failed instead of waiting. It now waits like the other retries.
+- Codebook unchanged (v1.0 is frozen). A wrong expression typed into the tool is still `CA` or
+  `SL`. A possible new flag, "tool result not used or misquoted", is to be decided after
+  open-coding calculator responses, as v1.0 was.
+
+**Local test (laptop, gemma4 c6eb396dbd59, 9.6 GB, Ollama 0.40.16; not the cluster's 6.6 GB
+build).** The tool interface works, but gemma4 does not use it under the protocol prompts.
+- **With a short prompt:** gemma4 returns structured `calculate` calls, also after writing text
+  first in the same turn.
+- **With the protocol prompts: 0 tool calls in 12 responses** (A and S; addendum after PROTOCOL
+  RULES, before OUTPUT, in the user message, or as a line inside the SOLVE template; thinking on
+  or off).
+  - It fills in the whole template in one pass and makes up the `result:` value.
+  - Every made-up value was wrong. For example, √(2·9.8·23.7) = 21.55 came out as 21.52, 21.73 or
+    21.78, and 2·9.8·23.7 = 464.52 as 463.08.
+  - Building the prompt up block by block gave no single blocking block: calls appeared with some
+    partial prompts and never with the OUTPUT template present.
+  - The made-up results are themselves evidence for the error profile: the model writes
+    calculator-like precision that does not come from any calculation.
+- The test run's two records are kept outside the repository and are not data.
+
+**Next.** Before a full run, check tool use on the cluster with a few pilot problems:
+`CALCULATOR=1 PROBLEMS=... sbatch eval/cluster/run_study.sh qwen3.8:27b gemma4`. Count
+responses with calls (`NOTE: calculator never called`). If a model rarely calls the tool, an
+A+calc/S+calc comparison for it measures tool compliance, not arithmetic, and should not be run
+at full scale.
+
+## 47. Muse Glimmer 30B smoke test on the cluster; first calculator responses (2026-11-19)
+
+**Why.** We need a second free, open model of about qwen3.8:27b's size, and the calculator
+conditions (step 46) had not yet been tried with a model that calls the tool. Before any full run,
+the test checks four things: that the model loads under the cluster's Ollama, that it obeys
+`think=false` (the parity rule, prompts/README.md), that it keeps to the protocol format, and
+that it calls the tool.
+
+**Setup.**
+- `muse-glimmer:30b-q4_K_M`: Meta, Apache 2.0, 27.9B parameters, 18.2 GB, pulled into the
+  scratch store.
+- `eval/cluster/test_model.sh`, job 19391: cn1, one A100, 26.5 min. It queued about 15 h on
+  AssocGrpGRES.
+- Ollama 0.40.0. The model needs 0.32.8 or later, and reports capabilities completion, vision,
+  tools and thinking, with a 131,072-token context.
+- Runner settings as in the study: temperature 0, `num_ctx` 16384, 8,000 output tokens.
+- Pilot set, experiment 1: 6 originals × A, S and two_stage, then the lesions, then A+calc and
+  S+calc.
+- Results on the cluster:
+  - `eval/results/pilot_ollama_muse-glimmer_30b-q4_K_M_20261119_091128_j19391.json`
+  - `eval/results/lesion_..._20261119_092528_j19391.json`
+  - `eval/results/pilot-calc_..._20261119_092857_j19391.json`
+  - log `eval/results/logs/slurm_test_19391.out`
+
+**Results.**
+- **Format and accuracy.**
+  - All responses start with the protocol header. None was truncated (all `stop`).
+  - All 6 originals are correct in A, S and answer_from_state, which is expected on the easy pilot
+    set.
+  - Format: A was clean 6/6, S 3/6, state_only 5/6. S's violations are the familiar kind: state
+    keys missing from some snapshots.
+  - Lesions: 4 of 4 testable lesions tracked. The other 2 were skipped by the lesion builder, for
+    the same reasons as with the earlier models.
+  - S/A output-token ratio 1.95. The runs of record had 1.71 (gemma4) and 1.72 (qwen3.8), and
+    earlier runs 1.14 to 1.46. Hidden reasoning (below) inflates A's tokens more than S's, so
+    this ratio is not comparable to theirs.
+- **Calculator: 12 of 12 responses called the tool, with 0 errors.**
+  - In every response, `answer_matches_calc` is true.
+  - Most responses made a single call, for the final substitution (2 calls on class:2.24). The
+    prompt asked for a call for every number, which is more than the model did.
+  - For comparison, gemma4 made 0 calls in 12 responses under the same prompts (step 46). With
+    Muse Glimmer, the A+calc/S+calc contrast does measure the arithmetic.
+  - Three calculator responses used markdown bold, which is a format violation.
+- **`think=false` is not obeyed in the visible output, but the model still reasons hidden.**
+  - The response has `thinking` empty and `reasoning_chars` 0, so the runner's hidden-reasoning
+    check (run_pilot.py, the `reasoning_chars` test) does not fire.
+  - But the token count does not match the visible text:
+
+    | Probe on the ball-drop problem | Output tokens | Characters |
+    |---|---|---|
+    | `think=false` | 649 | 430 of content (about 190 tokens of text) |
+    | `think=true` | 1,143 | 2,469 of thinking + 439 of content (2.5 per token, consistent) |
+
+  - Over the pilot, the visible text runs at a median of about 0.9 characters per output token in
+    A and 1.5 in S. The runs of record had 2.2 and 2.4 to 3.0 (gemma4, qwen3.8, llama4:scout).
+    The lowest single gemma4 or qwen3.8 response was 1.44.
+  - So with `think=false`, an estimated 40–60% of Muse Glimmer's output tokens are reasoning that
+    Ollama generates and drops. The model's card sets reasoning strength from the system prompt
+    and documents no way to turn it off.
+
+**Decision.** Muse Glimmer is not a drop-in third model for the main A vs S comparison. A hidden
+reasoning channel of this size breaks the parity rule, because the visible protocol is no longer
+the only place the model works.
+- It can be used only if hidden reasoning is recorded as a covariate, or switched off. Its
+  content cannot be seen, only its estimated size.
+- It is the first model that makes the calculator conditions meaningful.
+
+**Next (not done).**
+1. Try turning reasoning down or off: a "Reasoning strength: low" line, or a raw `/api/generate`
+   call that shows what the dropped tokens are.
+2. Add a visible-characters-per-token check to the runner's parity guard, so that dropped
+   reasoning is flagged even when `thinking` comes back empty.
+3. Decide whether to run A+calc/S+calc at scale with Muse Glimmer, and with qwen3.8 after a tool
+   check of its own.
+
+## 48. Tool-use tests of qwen3.8 and gemma4; Muse Glimmer full runs submitted (2026-11-21)
+
+**Why.** Step 47 showed that Muse Glimmer reasons hidden. These tests had two aims:
+- find out directly whether the two run-of-record models do the same;
+- before any full calculator run, find out whether they call the calculator tool. Step 46 tested
+  gemma4 on the laptop build only.
+
+**Setup.** `eval/cluster/test_model.sh`, the same smoke test as step 47.
+- Job 19524: qwen3.8:27b (`qwen3.8:27b-q4_K_M`, 27.3B parameters), 9 min on cn2.
+- Job 19525: gemma4 (the cluster's 6.6 GB build, 7.5B parameters), 6.5 min on cn2.
+- Both queued about 30 h on AssocGrpGRES.
+- Results files: `eval/results/{pilot,lesion,pilot-calc}_ollama_{qwen3.8_27b,gemma4}_20261121_*_j1952{4,5}.json`.
+
+**No hidden reasoning in either run-of-record model.** With `think=false`, the visible text accounts
+for the output tokens:
+
+| Model | `think=false` | `think=true` |
+|---|---|---|
+| qwen3.8 | 202 output tokens for 448 characters (2.2 per token) | 1,518 tokens, 2,097 characters of thinking |
+| gemma4 | 266 tokens for 524 characters (2.0 per token) | 694 tokens, 1,215 characters of thinking |
+
+Both models obey `think`, and the step-47 problem is specific to Muse Glimmer. The runs of record
+are unaffected.
+
+**Plain pilot.** Correct answers out of 6:
+
+| Condition | qwen3.8 | gemma4 |
+|---|---|---|
+| A | 6 | 2 |
+| S | 4 | 3 |
+| answer_from_state | 5 | 2 |
+
+Lesions:
+- qwen3.8: 2 of 2 testable tracked (139's control was wrong).
+- gemma4: no lesion control was correct.
+
+**Calculator: 0 tool calls in 24 responses (12 per model).** Both models wrote the whole response in
+one pass. Every SOLVE still has the `result:` line the addendum asks for, so its value was made up.
+- The made-up values look like calculator output (up to 16 digits) and are often wrong even where
+  the expression is right. qwen3.8 examples:
+  - `4*sqrt(2/6)` gave "2.581988897471611" (the value is 2.3094);
+  - `100*sin(17 deg)/(100*cos(17 deg)+70)` gave 0.1485 (0.1765);
+  - the Coulomb force gave 1.48e-26 (4.68e-19).
+- One gemma4 response wrote "Let's use the calculator tool for the final expression" and then did
+  not call it.
+- Accuracy fell with the addendum, from the plain pilot to the calculator pilot:
+
+  | | qwen3.8 | gemma4 |
+  |---|---|---|
+  | A | 6/6 → 2/6 | 2/6 → 3/6 |
+  | S | 4/6 → 2/6 | 3/6 → 0/6 |
+
+  The prompt to rely on a tool, when the model does not call it, makes it report a guessed number
+  in place of its own working.
+- This agrees with step 46 (laptop gemma4: 0 of 12) and contrasts with Muse Glimmer (12 of 12,
+  step 47).
+
+**Decision.**
+- No full calculator runs for qwen3.8 or gemma4. With 0 calls, A+calc and S+calc would measure
+  made-up tool output, not arithmetic.
+- The calculator conditions are run for Muse Glimmer only.
+- The fabricated `result:` values are worth a sentence in the paper, as further evidence on how
+  these models produce numbers. They are not a calculator condition.
+
+**Muse Glimmer full runs submitted** (06:31, on the user's instruction, without waiting for this
+analysis):
+- Job 19653: `sbatch --mem=40G --time=20:00:00 eval/cluster/run_study.sh muse-glimmer:30b-q4_K_M`.
+  The full study, 1,008 calls plus lesions.
+- Job 19654: `CALCULATOR=1 sbatch --mem=40G --time=12:00:00 eval/cluster/run_study.sh
+  muse-glimmer:30b-q4_K_M`. A+calc and S+calc, 504 calls.
+- Plain prompt fingerprints in its step-47 test equal the runs of record's (dd09939932, 65c63ac3de,
+  e3c47ff7f8, a86d4b4ca7).
+- Its results carry the step-47 caveat: there is hidden reasoning with `think=false`, so its A vs S
+  comparison is not parity-clean, and it is reported apart from gemma4 and qwen3.8. Hidden reasoning
+  per response can be estimated from output tokens against visible characters.
+
+## 49. Paper: main results of the runs of record added (2026-11-21)
+
+**Aim.** Move the main results of gemma4 and qwen3.8 (results.md §1–7, step 38 lesions) into
+`paper/main.tex`, which had placeholders in every results slot.
+
+**Reason.** The study's main findings existed only in results.md and this log.
+
+**Results added.**
+- Main accuracy table: all, text and image, with S−A.
+- Lesion table: applied, valid, tracked, unchanged, other, overrides. Recomputed from the lesion
+  files of record:
+  - gemma4: 72 applied, 10 valid (5/1/4);
+  - qwen3.8: 67 applied, 41 valid (36/0/5);
+  - 0 overrides for either model.
+- Variants table: original against variant, p, recalled.
+- Error-type table (step 43).
+- An appendix table by modality and regime.
+- Results paragraphs (accuracy, errors, sufficiency, lesions, variants) and the abstract,
+  introduction and contribution findings.
+- Sign-test p-values for the regime split were computed here: qwen3.8 dynamic 9/3 p = 0.146,
+  spatial 13/10 p = 0.678; gemma4 dynamic 8/8 p = 1.0, spatial 10/4 p = 0.180.
+
+**Method text corrected to match what was run.** These had drifted from the design:
+- S: it is states followed by A's algebra (step 31), not "answer read off the final state". S2
+  solves in A's format (step 33).
+- A is no longer called length-matched. S/A length (1.71×, 1.72×) is reported as a covariate.
+- Decoding:
+  - Runs under fixed settings are byte-identical (step 35), so the old "not reproducible" claim
+    and its "Appendix X" placeholder are gone.
+  - The truncation counts of the runs of record (1 and 5) replace "no reported response reached
+    its limit".
+  - The thinking-off check of step 48 is stated.
+- Error labels:
+  - the 394-response scope (step 41);
+  - the 80-response human sample (step 44; it was "about 150");
+  - the codebook frozen before labelling, not before the run;
+  - the judge's family differs from all the evaluated models.
+
+**Still open (`\tbd`).** Further models (Muse Glimmer, jobs 19653/19654), κ, the judge's model
+version, the overview figure, the release URL. LaTeX is not installed on this machine, so the
+paper was not compiled. A script found no mismatched environments, undefined references or
+citations, unbalanced braces or math, or wrong column counts in the new tables.
+
+## 50. Muse Glimmer runs: results, and why they are not comparable (2026-11-28)
+
+**Aim.** Score the two Muse Glimmer runs submitted in step 48: the standard study (job 19653) and
+A+calc/S+calc (job 19654). Decide whether Muse Glimmer can join the paper's main comparison.
+
+**Files** (downloaded through the bridge, md5 checked):
+- `study_ollama_muse-glimmer_30b-q4_K_M_20261121_110950_j19653.json`: complete, 1,008 records,
+  0 errors, 17 truncated at 8,000 tokens.
+- `lesion_ollama_muse-glimmer_30b-q4_K_M_20261122_005536_j19653.json`: complete.
+- `study-calc_ollama_muse-glimmer_30b-q4_K_M_20261122_083004_j19654.json`: partial. 471 of 504
+  records, because the job hit its 12 h limit at problem 236/252. 14 records are HTTP 500 errors
+  from Ollama's parser for the model's tool calls ("missing ATEM func").
+
+**Study (no calculator).** From `python eval/analyze_run.py <study> <lesion>`.
+
+| | A | S | S2 | S vs A (only S / only A, p) |
+|---|---|---|---|---|
+| Exp 1 originals | 107/130 (82%) | 97/130 (75%) | 103/130 (79%) | 4 / 14, p = 0.031 |
+| Exp 2 variants | 104/122 (85%) | 105/122 (86%) | 101/122 (83%) | 6 / 5, p = 1.00 |
+
+- S is *behind* A on originals, the opposite of gemma4 and qwen3.8. Truncation does not explain
+  this: with pairs that have a truncated response removed, the counts are 3 / 13.
+- S2 vs S: p = 0.29 (Exp 1) and 0.50 (Exp 2). The states are sufficient here too.
+- Variants are not harder: in S, the variant is right more often than the original (19 vs 5,
+  p = 0.007). Only 1 to 3 variant answers per condition equal the original's answer.
+- Lesions: 58 applied, 45 valid (control correct). 43 tracked, 0 unchanged, 2 other, 0 overrides.
+- Hidden reasoning is larger than in the smoke test (step 47). Visible characters per output token
+  are A 0.44, S 0.94, S1 1.03 and S2 0.56; normal text is about 2 to 3. `reasoning_tokens` is 0 in
+  every record, so the runner's guard did not catch it. S/A length ratio is 1.27, against 1.7 for
+  the other models.
+
+**Calculator run (partial, compared with the same problems without the calculator).**
+
+| | n | with calc | without | only calc / only without, p | used the tool |
+|---|---|---|---|---|---|
+| Exp 1 A | 128 | 84 | 105 | 1 / 22, p < 0.001 | 128 |
+| Exp 1 S | 128 | 86 | 97 | 8 / 19, p = 0.052 | 123 |
+| Exp 2 A | 102 | 71 | 87 | 2 / 18, p < 0.001 | 98 |
+| Exp 2 S | 99 | 63 | 84 | 3 / 24, p < 0.001 | 98 |
+
+- The calculator lowers accuracy. Most lost problems are runs that never reach an answer: of the
+  83 lost, 77 have no parseable answer and 52 hit the 8,000-token limit. The model makes 5 to 6.5
+  calls per response and often repeats the same expression.
+- Visible characters per token fall further, to 0.16 to 0.44, so the token budget goes to hidden
+  reasoning between calls.
+
+**Recommendation (not yet agreed with the user).** Keep Muse Glimmer out of the main A vs S tables. Its hidden reasoning breaks the
+parity rule (step 47): S−A for this model measures visible states on top of a hidden chain of
+thought, not the effect of writing the states. Its results can go in a clearly separated section
+or appendix as a reasoning model, with characters per token reported. The calculator run is not
+worth finishing as is: at this token limit the tool adds truncations, not accuracy.

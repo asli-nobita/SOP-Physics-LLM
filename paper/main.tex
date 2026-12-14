@@ -52,7 +52,13 @@ physics problems, 62 of them posed with a figure, and introduce \ours, a protoco
 write out a structured physical state before answering. We test whether this state is accurate,
 whether it suffices to answer from alone, whether the answer changes as it should when a single
 given value in the state is altered, and whether models can build it for variants of the
-problems whose physics has been changed. \tbd{Headline findings across N multimodal LLMs.}
+problems whose physics has been changed. In two open-weight multimodal LLMs, writing the state
+before the algebra raises accuracy by 6.9 percentage points, an effect concentrated on problems
+with figures. Answering from the state alone, without the problem text or figure, is about as
+accurate as answering from the full problem. For the stronger model, 88\% of single-value
+changes to the state move the answer to the value the changed state implies. Error labels show
+that the states remove reasoning errors as well as calculation slips, and that calculation and
+spatial errors remain the most common first errors. \tbd{Further models.}
 \tbd{We release the data, prompts and evaluation code at URL.}
 \end{abstract}
 
@@ -116,9 +122,20 @@ change an original problem's physics rather than its numbers, so that their answ
 been memorized. We describe the dataset in Section~\ref{sec:data} and the experimental protocol
 in Section~\ref{sec:exp}.
 
-\tbd{We evaluate N proprietary and open-weight multimodal LLMs. Main findings: (i) state
-accuracy and where errors originate; (ii) the effect of constructing a state; (iii) the
-fraction of lesions tracked; (iv) the accuracy drop from original problems to their variants.}
+We evaluate two open-weight multimodal LLMs, \texttt{gemma4} (7.5B parameters) and
+\texttt{qwen3.8} (27.3B) \tbd{and further models}, and find the following.
+(i) Writing the state before the algebra raises accuracy by 6.9 percentage points for both
+models. The gain is concentrated on problems with figures (up to 17.7 points), not on dynamic
+problems as a simulation account predicts, and is not individually significant at $p < 0.01$
+except for one model on image problems.
+(ii) The state is sufficient: answering from it alone matches answering from the full problem,
+even when the figure carries information the text lacks.
+(iii) The stronger model's state is load-bearing: 36 of 41 valid lesions (88\%) move its answer
+to the implied value, and none leaves it unchanged.
+(iv) Accuracy drops on counterfactual variants in every condition, by 4 to 10 points, without
+any single drop being significant.
+Calculation and spatial errors are the most common first errors; of the A errors that writing
+the state removes, about half are calculation errors and half are reasoning errors.
 
 \noindent In summary, our contributions are as follows:
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
@@ -131,7 +148,9 @@ fraction of lesions tracked; (iv) the accuracy drop from original problems to th
   \item We locate where each failure begins (in reading the figure, interpreting the text,
   choosing the physical model, or evolving the state), refining the error taxonomy of
   SciBench \citep{wang2024scibench}.
-  \item \tbd{Empirical contribution: a short statement of the central finding.}
+  \item We find that the states two open-weight models write are sufficient to answer from, and
+  for the stronger model causally used, and that writing them helps most where the figure
+  carries the information. \tbd{Revise with further models.}
 \end{itemize}
 
 %==============================================================================
@@ -474,8 +493,9 @@ one or more intermediate, and final) then evolves the system, each repeating the
 that consecutive states can be compared line by line. For dynamic problems the stages are times;
 for spatial problems they are construction steps, each adding one contribution or applying one
 symmetry or superposition argument. The state closes with consistency checks (a conservation law
-or force balance, the sign of the main result, and the dimensions of the answer) and, where the
-condition asks for one, the answer.
+or force balance, the sign of the main result, and the dimensions of the answer). Condition S1
+writes this full state; condition S writes a shorter form of it, followed by an algebraic
+solution (\S\ref{sec:exp-conditions}).
 
 Two rules make the state usable as an experimental object. First, \textsc{Scene} must contain
 every given, so that the problem can be solved from \textsc{Frame}, \textsc{Scene} and
@@ -494,21 +514,27 @@ an identical core (the role, the physical constants and the writing rules) and d
 their task, output format and protocol rules, so that a difference between conditions cannot
 come from the wording of the shared instructions.
 
-\paragraph{Simulation (S).} The model writes the full state and reads its answer off the final
-state. It is instructed not to compute the answer separately and then describe states around it.
+\paragraph{Algebraic control (A).} The model assigns symbols, writes the governing equations and
+solves for the target by algebra (sections \textsc{Symbols}, \textsc{Equations} and
+\textsc{Solve}), and is forbidden to describe the scene, list the objects or track any object
+across times or stages.
 
-\paragraph{Algebraic control (A).} Any advantage of S could come from generating more tokens
-rather than from building a state. Condition A therefore elicits a solution of comparable length
-that contains no state: the model assigns symbols, writes the governing equations and solves for
-the target by algebra, and is forbidden to describe the scene, list the objects or track any
-object across times or stages. We call the accuracy difference S$-$A the \emph{simulation
-effect}, and record the output length of every response to check that the two conditions are
-length-matched.
+\paragraph{Simulation (S).} The model first writes the state, then solves in exactly A's format.
+The state is the frame, the regime and the sequence of states, with every given placed in the
+initial state; the target appears in the states only as \textsc{Target}, and its value is
+computed in \textsc{Solve}. S and A therefore share the same algebra and differ in one thing, the
+states written before it. We call the accuracy difference S$-$A the \emph{simulation effect}. An
+earlier version of S, in which the model read its answer off the final state, did worse than A
+mainly because the answer was then written into a state without being worked out; we do not
+report it. Because S adds the states to A's output, S is longer than A by design. We record the
+output length of every response and report it alongside the simulation effect.
 
 \paragraph{Two-stage (S1$\rightarrow$S2).} In S1, the model writes the state but no answer, and
 must not state the target or any value from which it follows in a single step. In S2, a separate
 call to the same model receives only the question stem (\S\ref{sec:data-stems}) and the S1
-state, with neither the figure nor the problem text. S2 is instructed to treat every value in the
+state, with neither the figure nor the problem text. S2 lists the state lines it relies on and
+then solves in A's format, taking each value from those lines, so that S2 and S differ only in
+the information available to the same algebra. S2 is instructed to treat every value in the
 state as correct, even one that looks wrong, and to report whether it overrode a value, found the
 state self-contradictory, or had to fill a gap.
 
@@ -521,9 +547,9 @@ state self-contradictory, or had to fill a gap.
     Cond. & Input & Output \\
     \midrule
     A  & problem (+ figure) & symbolic solution and answer; no description of the scene \\
-    S  & problem (+ figure) & full state, then the answer read off it \\
+    S  & problem (+ figure) & frame, regime and states, then A's symbolic solution and answer \\
     S1 & problem (+ figure) & full state; the target is never stated \\
-    S2 & question stem + S1 state & answer derived from the state alone \\
+    S2 & question stem + S1 state & A's symbolic solution from the state alone, and answer \\
     \bottomrule
   \end{tabular}
   \caption{Prompting conditions. S1 and S2 are two calls to the same model; S2 sees neither the
@@ -541,8 +567,9 @@ state helps because it supports simulation, rather than because it merely organi
 solution, the simulation effect should be larger on dynamic problems than on spatial ones, and
 close to zero on plug-in problems.
 
-\paragraph{State accuracy.} The judge (\S\ref{sec:exp-judge}) compares each S and S1 state with
-the gold facts and locates the \emph{first} error, since later errors usually follow from it. The
+\paragraph{State accuracy.} The judge (\S\ref{sec:exp-judge}) compares each labelled response with
+the gold facts and locates the \emph{first error}: the earliest error that the final answer
+depends on, since later errors usually follow from it. The
 error lies in \textsc{Scene} (a \emph{perception} error if the violated fact comes from the
 figure, a \emph{construal} error if it comes from the text), in \textsc{Regime} (the wrong laws or
 idealizations), in the evolution (a later state is wrong although the scene and regime are
@@ -591,7 +618,7 @@ original problems only.
 \label{sec:exp-judge}
 
 Following the LLM-as-a-judge approach \citep{zheng2023judging}, \tbd{Claude (model and version)}
-labels every response with a codebook of three axes: the location of the first error
+labels responses with a codebook of three axes: the location of the first error
 (\S\ref{sec:exp1}), the skill whose absence the error reveals, and protocol flags. The skill codes
 adapt the taxonomy of SciBench \citep{wang2024scibench}: we drop code conversion, since our models
 write no code, add visual perception, and split spatial perception into \emph{geometry} (a
@@ -603,38 +630,49 @@ answer, or a change missing from the scene.
 Every label must quote the response verbatim and name the gold fact it violates. A script rejects
 any label whose quotation does not occur in the response, whose gold fact does not exist, or
 whose code is not allowed for the condition. The judge may dispute a gold fact instead of
-overriding it, and a human resolves every dispute. The codebook is frozen before the full run. To
-validate the judge, a human labels a stratified sample of about 150 responses without seeing the
-judge's labels, and we report Cohen's $\kappa$ \citep{cohen1960kappa} for each axis. Because LLM
-judges favour their own generations \citep{panickssery2024selfpreference}, \tbd{none of the
-evaluated models belongs to the judge's model family}.
+overriding it, and a human resolves every dispute. The codebook was revised on a sample of 48
+responses and then frozen before the full labelling. Two sets are labelled for each model: every
+incorrect S response, and the A response on every problem where A is wrong and S is right (the
+errors that building the state removed), 394 responses in all. To validate the judge, a human
+labels a stratified sample of 80 of these responses (10 per model, condition and modality)
+without seeing the judge's labels, and we report Cohen's $\kappa$ \citep{cohen1960kappa} for each
+axis. Because LLM judges favour their own generations \citep{panickssery2024selfpreference}, we use
+a judge from a different model family from all the evaluated models.
 
 %------------------------------------------------------------------------------
 \subsection{Setup}
 \label{sec:exp-setup}
 
-\paragraph{Models.} \tbd{We evaluate N multimodal LLMs: open-weight models served locally with
-Ollama on NVIDIA A100 80\,GB GPUs, and proprietary models accessed through their APIs. List with
-versions and sizes.}
+\paragraph{Models.} We report two open-weight multimodal LLMs of different sizes:
+\texttt{gemma4} (7.5B parameters) and \texttt{qwen3.8:27b} (27.3B parameters), both
+4-bit quantized (Q4\_K\_M) and served with Ollama 0.40.0 on one NVIDIA A100 80\,GB GPU with 16 CPU
+threads per job. \tbd{Further models.}
 
 \paragraph{Decoding.} All calls use temperature 0 and the same output limit of 8,000 tokens
 in every condition, so that no condition is truncated more often by design. The limit was raised
 from an initial 4,000 tokens after a first run of one model truncated 12 of 506 responses
-(2.4\%), mostly while the model was still re-deriving its answer, and the longest response that
-finished on its own used 3,916 tokens. The truncated responses were re-run at 8,000 tokens, so no
-reported response reached its output limit. A re-run is a new sample, not a continuation: even at
-temperature 0, outputs were not reproducible between runs on our serving stack (8 of the 12
-re-runs diverged within their first 300 characters). \tbd{Run-to-run variability is quantified in
-Appendix X.} Locally served models
+(2.4\%), mostly while the model was still re-deriving its answer. In the reported runs, 1 of
+1,008 responses (\texttt{gemma4}) and 5 of 1,007 (\texttt{qwen3.8}) reached the 8,000-token
+limit; one further \texttt{qwen3.8} call was aborted (see Scale). Under fixed settings (Ollama build, model files, thread count, GPU type and output limit),
+decoding at temperature 0 is deterministic on our serving stack: a second complete run of each
+model was byte-identical to the first in every response and every lesion outcome. We therefore
+report one run per model, and statistical uncertainty is over problems, not runs. Changing any of
+these settings does change the outputs: the earlier 4,000-token run and its re-runs diverged
+within the first 300 characters in 8 of the 12 re-run problems. Locally served models
 run with a 16,384-token context window. Native reasoning modes (``thinking'') are disabled where
 the provider allows it, so that the manipulated variable is the visible protocol rather than
 hidden reasoning; where they cannot be disabled, we record the size of the hidden reasoning and
-treat it as a covariate. For every response we store the finish reason and token counts, and a
-truncated response is graded as incorrect and reported.
+treat it as a covariate. Both reported models obey the switch. With thinking disabled, they return
+no reasoning text, and the visible response accounts for the output token count (2.0--2.2
+characters per token on a test item, against about 2.5 when thinking is enabled and returned).
+For every response we store the finish reason and token counts, and a truncated response is
+graded as incorrect and reported.
 
 \paragraph{Scale.} Each model answers the 252 problems (130 originals and 122 variants) under the
 three conditions, with S1$\rightarrow$S2 counting as two calls, followed by two further S2 calls
-(control and lesioned arm) for each of the 98 lesions.
+(control and lesioned arm) for each of the 98 lesions. This is 1,008 calls per model before
+lesions. For \texttt{qwen3.8}, one S1 call on a variant was aborted by the server's repetition
+limit, so its S2 call was never made; that variant's S2 cell has 121 problems instead of 122.
 
 %------------------------------------------------------------------------------
 \subsection{Results}
@@ -648,17 +686,23 @@ three conditions, with S1$\rightarrow$S2 counting as two calls, followed by two 
     \toprule
     Model & A & S & S2 & S$-$A \\
     \midrule
+    \multicolumn{5}{@{}l}{\emph{All originals (n = 130)}} \\
+    \texttt{gemma4}  & 20.8 & 27.7 & 28.5 & $+6.9$ \\
+    \texttt{qwen3.8} & 50.0 & 56.9 & 54.6 & $+6.9$ \\
+    \midrule
     \multicolumn{5}{@{}l}{\emph{Text-only problems (n = 68)}} \\
-    \tbd{Model 1} & -- & -- & -- & -- \\
-    \tbd{Model 2} & -- & -- & -- & -- \\
+    \texttt{gemma4}  & 26.5 & 23.5 & 22.1 & $-2.9$ \\
+    \texttt{qwen3.8} & 52.9 & 55.9 & 57.4 & $+2.9$ \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Image problems (n = 62)}} \\
-    \tbd{Model 1} & -- & -- & -- & -- \\
-    \tbd{Model 2} & -- & -- & -- & -- \\
+    \texttt{gemma4}  & 14.5 & 32.3 & 35.5 & $+17.7^{\dagger}$ \\
+    \texttt{qwen3.8} & 46.8 & 58.1 & 51.6 & $+11.3$ \\
     \bottomrule
   \end{tabular}
   \caption{Experiment 1 accuracy (\%) on the original problems by condition. S$-$A is the
-  simulation effect; S2 answers from the S1 state alone. \tbd{Split by regime in the appendix.}}
+  simulation effect, in percentage points; S2 answers from the S1 state alone. $^{\dagger}$Exact
+  sign test $p = 0.007$; no other S$-$A difference has $p < 0.05$. Accuracy by regime is in
+  Table~\ref{tab:regime}.}
   \label{tab:main-results}
 \end{table}
 
@@ -666,37 +710,155 @@ three conditions, with S1$\rightarrow$S2 counting as two calls, followed by two 
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lrrrrr@{}}
+  \begin{tabular}{@{}lrrrrrr@{}}
     \toprule
-    Model & Valid & Tracked & Unch. & Other & Overr. \\
+    Model & Appl. & Valid & Tracked & Unch. & Other & Overr. \\
     \midrule
-    \tbd{Model 1} & -- & -- & -- & -- & -- \\
-    \tbd{Model 2} & -- & -- & -- & -- & -- \\
+    \texttt{gemma4}  & 72 & 10 & 50.0 & 10.0 & 40.0 & 0 \\
+    \texttt{qwen3.8} & 67 & 41 & 87.8 & 0.0  & 12.2 & 0 \\
     \bottomrule
   \end{tabular}
-  \caption{Lesion outcomes. \emph{Valid}: lesions applied whose control arm was correct;
-  outcomes are percentages of valid lesions. \emph{Overr.}: unchanged answers where S2 reported
-  overriding the state, excluded from \emph{Unch.}}
+  \caption{Lesion outcomes, of the 98 lesions. \emph{Appl.}: lesions applied (the changed value
+  occurs exactly once in the S1 \textsc{Scene}); \emph{Valid}: applied lesions whose control arm
+  was correct. Tracked, unchanged and other are percentages of valid lesions. \emph{Overr.}:
+  number of unchanged answers where S2 reported overriding the state, which would be excluded
+  from \emph{Unch.}}
   \label{tab:lesions}
 \end{table}
 
-\paragraph{Accuracy and the simulation effect.} \tbd{Table~\ref{tab:main-results}: accuracy per
-condition; S$-$A overall, on dynamic vs.\ spatial problems, and on plug-in problems; output
-lengths of A and S.}
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    Model & Cond. & Original & Variant & $p$ & Recalled \\
+    \midrule
+    \texttt{gemma4}  & A  & 21.3 & 14.8 & 0.200 & 8 \\
+                     & S  & 26.2 & 22.1 & 0.522 & 10 \\
+                     & S2 & 27.0 & 17.2 & 0.058 & 10 \\
+    \midrule
+    \texttt{qwen3.8} & A  & 49.2 & 40.2 & 0.161 & 4 \\
+                     & S  & 56.6 & 50.0 & 0.243 & 9 \\
+                     & S2 & 54.5 & 47.1 & 0.233 & 7 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Experiment 2: accuracy (\%) on the 122 originals that have a variant and on their
+  variants (121 pairs for \texttt{qwen3.8} S2). $p$: exact sign test on the paired problems.
+  \emph{Recalled}: variant answers within tolerance of the original problem's answer.}
+  \label{tab:variants}
+\end{table}
 
-\paragraph{Where errors begin.} \tbd{Distribution of first-error locations per model and
-condition: perception vs.\ construal, regime, evolution; skill profile; comparison with
-SciBench's skill categories.}
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{Incorrect S} & \multicolumn{2}{c}{A errors S fixed} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Skill of the first error & \texttt{g4} & \texttt{q3.8} & \texttt{g4} & \texttt{q3.8} \\
+    \midrule
+    Calculation                & 64 & 26 & 16 & 24 \\
+    Spatial: direction, sign   & 21 & 24 & 3  & 4 \\
+    Spatial: geometry          & 11 & 18 & 4  & 2 \\
+    Wrong law or formula       & 25 & 15 & 7  & 5 \\
+    Visual perception          & 22 & 12 & 2  & 2 \\
+    Logic or reading           & 18 & 5  & 0  & 5 \\
+    Assumption                 & 14 & 6  & 4  & 1 \\
+    Decomposition              & 5  & 3  & 2  & 3 \\
+    Other                      & 7  & 4  & 2  & 2 \\
+    \midrule
+    Total                      & 187 & 113 & 40 & 48 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Skill whose failure caused the first error, from the judge's labels (Experiments 1 and
+  2 pooled; \texttt{g4} = \texttt{gemma4}, \texttt{q3.8} = \texttt{qwen3.8}). \emph{A errors S
+  fixed}: the A response on each problem where A is wrong and S is right. \emph{Other}: choosing
+  a route to the target, abstract reasoning and causal reasoning. Six labels disputing the answer
+  key are left out pending human review.}
+  \label{tab:errors}
+\end{table}
 
-\paragraph{Sufficiency.} \tbd{S2 vs.\ S accuracy, split by whether the figure carries information
-absent from the text.}
+\paragraph{Accuracy and the simulation effect.} S is more accurate than A for both models, by
+6.9 percentage points each (Table~\ref{tab:main-results}), and S2 is close to S. To test a
+difference between two conditions on the same problems, we count the \emph{discordant} problems,
+those that one condition answers correctly and the other does not, and apply an exact two-sided
+sign test to the two counts (McNemar's exact test). On all originals, S alone is right on 21
+problems and A alone on 12 for \texttt{gemma4} ($p = 0.16$), and 23 against 14 for
+\texttt{qwen3.8} ($p = 0.19$); neither difference is significant on its own. The effect is
+concentrated on image problems: S is ahead on images for both models and in both experiments, by
+13 problems to 2 for \texttt{gemma4} ($p = 0.007$) and 13 to 6 for \texttt{qwen3.8} ($p = 0.17$)
+on the originals, whereas on text-only problems the direction is mixed (8 to 10 and 10 to 8).
+Only the \texttt{gemma4} image result reaches $p < 0.01$, and it is borderline after a Bonferroni
+correction for the eight model $\times$ experiment $\times$ modality tests ($0.05/8 = 0.006$).
+This pattern is consistent with the states helping where the figure carries the information:
+writing the figure's content out before the algebra improves accuracy. The predicted larger
+effect on dynamic than on spatial problems is not borne out consistently. For \texttt{qwen3.8}
+the simulation effect is $+10.9$ points on dynamic problems (9 to 3, $p = 0.15$) against $+4.5$
+on spatial ones (13 to 10, $p = 0.68$); for \texttt{gemma4} it is $0$ on dynamic problems (8 to
+8) against $+9.0$ on spatial ones (10 to 4, $p = 0.18$; Table~\ref{tab:regime}). The 8 plug-in
+problems are too few to test the predicted null effect (\texttt{gemma4}: 1 correct in A, 4 in S;
+\texttt{qwen3.8}: 5 and 5). S responses are 1.71 (\texttt{gemma4}) and 1.72 (\texttt{qwen3.8})
+times as long as A responses (mean 1,952 against 1,141 and 1,159 against 673 output tokens), as
+expected from the added states. Length alone therefore cannot be ruled out as a cause; the error
+analysis below shows which errors the states remove.
 
-\paragraph{Are states used?} \tbd{Table~\ref{tab:lesions}: tracked / unchanged / other; overrides;
-natural dissociations in S.}
+\paragraph{Where errors begin.} The judge's labels (Table~\ref{tab:errors}) are not yet validated
+against the human sample (\tbd{$\kappa$ per axis}). Among incorrect S responses, calculation is
+the most common first error for both models (\texttt{gemma4} 64 of 187, 34\%; \texttt{qwen3.8}
+26 of 113, 23\%). Spatial errors together are \texttt{qwen3.8}'s largest group (42 of 113, 37\%):
+a vector pointing the wrong way or a component with the wrong sign (24), or a wrong distance,
+angle or lever arm (18). All 34 visual-perception errors occur on image problems. The two models
+fail at different points. \texttt{qwen3.8}'s first errors come late in the solution, most often
+in the evolution of the states (43 of 113), with 22 in the scene (14 perception, 8 construal),
+18 in the regime, 27 in the derivation and 3 in reporting the answer. \texttt{gemma4}'s are spread
+from the scene (48: 25 perception, 23 construal) through the regime (32) and the evolution (43)
+to the derivation (56), with 8 in the answer.
 
-\paragraph{Counterfactual variants.} \tbd{Paired accuracy drop from originals to variants;
-recall rate; changes missing from the scene vs.\ not carried through; simulation effect on
-variants vs.\ originals.}
+The A errors that S fixed show what writing the states changes. Of these 88 errors, 40 are
+calculation errors, and 19 of the 40 are A responses that stop at a substitution and report a
+number that does not follow from it. This is a property of A's output format, which ends in a
+substitution line, rather than of reasoning: part of the simulation effect is S doing its
+arithmetic more carefully. The other 48 are reasoning errors that S avoided on the same problems:
+a wrong law or formula (12), spatial errors (13), assumptions (5), decomposition (5), logic or
+reading (5), visual perception (4) and the choice of route to the target (3).
+
+\paragraph{Sufficiency.} Answering from the S1 state alone, without the problem text or the
+figure, is about as accurate as S. On the originals, S2 alone is right on 20 problems and S alone
+on 19 for \texttt{gemma4} ($p = 1.0$), and 19 against 22 for \texttt{qwen3.8} ($p = 0.76$); on
+the variants, 11 against 17 and 18 against 22 ($p = 0.35$ and $0.64$). On the 26 image problems whose
+figure carries information that the text lacks, S2, which never sees the figure, is at least as
+accurate as S (\texttt{gemma4} 8 against 4 correct, \texttt{qwen3.8} 12 against 9; $p \geq 0.29$):
+the S1 states carry what the figure showed. S2 could in principle succeed because S1 wrote the
+answer into its state despite the instruction not to. Searching the S1 states for the correct
+answer's value (within 1\%, excluding answers equal to a given) finds it in 10 of 230 states
+(\texttt{gemma4}) and 13 of 229 (\texttt{qwen3.8}), and S2 is correct on only 1 and 7 of these,
+so leakage does not explain the result.
+
+\paragraph{Are states used?} Lesions give a clear answer for \texttt{qwen3.8}
+(Table~\ref{tab:lesions}). Of its 41 valid lesions, 36 (88\%) are tracked: the answer moves to the
+value that the changed state implies. None leaves the answer unchanged, and S2 never reported
+overriding the state. On dynamic problems all 17 valid lesions are tracked, and on spatial
+problems 19 of 24. When \texttt{qwen3.8} answers from its own state, the state determines the
+answer. For \texttt{gemma4}, only 10 of 72 applied lesions are valid, because its control arm is
+rarely correct; of these, 5 are tracked, 1 unchanged and 4 other, too few to draw a conclusion. The
+labels of incorrect S responses point the same way for \texttt{gemma4}. They flag 89 of its 187
+states (and 46 of \texttt{qwen3.8}'s 113) as \emph{vacuous}, adding nothing beyond the givens.
+They flag 17 (and 7) as \emph{dissociated}: the algebra contradicts the model's own states, which
+is the observational counterpart of an unchanged lesion. Correct S responses were not labelled,
+so dissociations on correct answers are not counted.
+
+\paragraph{Counterfactual variants.} Accuracy is lower on the variants than on their originals for
+both models in every condition (Table~\ref{tab:variants}), by 4.1 to 9.8 percentage points, but no
+drop is significant on its own (smallest $p = 0.058$, \texttt{gemma4} S2). Between 4 and 10 of the
+122 variant answers per model and condition equal the original problem's answer, which is the
+signature of recall. Among incorrect S responses on variants, the judge finds the change missing
+from the model's state in 16 (\texttt{gemma4}) and 9 (\texttt{qwen3.8}) cases. The simulation
+effect on variants (\texttt{gemma4} $+7.4$, \texttt{qwen3.8} $+9.8$ points; 19 to 10, $p = 0.14$,
+and 25 to 13, $p = 0.073$) is slightly larger than on originals for both models, as predicted if
+the states help most when the situation is new, but the difference between the two experiments is
+not tested.
 
 %==============================================================================
 % Remaining sections:
@@ -707,5 +869,39 @@ variants vs.\ originals.}
 %==============================================================================
 
 \bibliography{references}
+
+\appendix
+
+\section{Accuracy by Subset}
+\label{app:regime}
+
+\begin{table*}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{\texttt{gemma4}} & \multicolumn{3}{c}{\texttt{qwen3.8}} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+    Subset & $n$ & A & S & S2 & A & S & S2 \\
+    \midrule
+    \multicolumn{8}{@{}l}{\emph{Experiment 1: originals}} \\
+    Text & 68 & 26.5 & 23.5 & 22.1 & 52.9 & 55.9 & 57.4 \\
+    Image & 62 & 14.5 & 32.3 & 35.5 & 46.8 & 58.1 & 51.6 \\
+    Dynamic & 55 & 25.5 & 25.5 & 23.6 & 54.5 & 65.5 & 50.9 \\
+    Spatial & 67 & 17.9 & 26.9 & 29.9 & 44.8 & 49.3 & 58.2 \\
+    Plug-in & 8 & 12.5 & 50.0 & 50.0 & 62.5 & 62.5 & 50.0 \\
+    \midrule
+    \multicolumn{8}{@{}l}{\emph{Experiment 2: counterfactual variants}} \\
+    Text & 68 & 14.7 & 20.6 & 13.2 & 44.1 & 54.4 & 44.8$^{*}$ \\
+    Image & 54 & 14.8 & 24.1 & 22.2 & 35.2 & 44.4 & 50.0 \\
+    Dynamic & 55 & 14.5 & 25.5 & 14.5 & 43.6 & 56.4 & 49.1 \\
+    Spatial & 67 & 14.9 & 19.4 & 19.4 & 37.3 & 44.8 & 45.5$^{*}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Accuracy (\%) by modality and regime. Text and image partition each experiment, and so
+  do dynamic, spatial and plug-in; plug-in problems have no variants. $^{*}$One fewer problem
+  ($n - 1$): a stage-1 call was aborted by the server.}
+  \label{tab:regime}
+\end{table*}
 
 \end{document}

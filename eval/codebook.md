@@ -251,7 +251,7 @@ plus `|lesion_id|arm` for a judged lesion arm.
    `notes` captured what did not fit; 17 labels carried a misfit.
 2. **Revise and freeze v1.0 (done).** Changes below; METHODS_LOG.md step 40. The 48 sample
    labels were redone under v1.0 and are kept as the judge's first v1.0 labels.
-3. **Agreement.** A human double-labels a stratified sample (about 150 responses across models,
+3. **Agreement.** A human double-labels a stratified sample (about 80 responses from the labelled set of METHODS_LOG step 41, across models,
    conditions, and text/image), blind to the judge's labels. Report Cohen's kappa separately
    for location, skill, and each flag. Location should reach higher agreement than skill.
 4. **Gold disputes.** Every `GOLD_DISPUTE` is resolved by a human before analysis; a confirmed

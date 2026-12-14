@@ -13,6 +13,8 @@
 #
 #   mkdir -p eval/results/logs && sbatch eval/cluster/run_study.sh gemma4
 #   RESUME=1 sbatch eval/cluster/run_study.sh gemma4      # continue a killed run
+#   CALCULATOR=1 sbatch eval/cluster/run_study.sh gemma4  # A+calc, S+calc (METHODS_LOG step 46)
+#   CALCULATOR=1 RESUME=1 sbatch eval/cluster/run_study.sh gemma4
 #
 # Models are NOT downloaded here: most compute nodes have no internet. Ollama and the
 # weights live in $SCRATCH_DIR (NFS-shared with every node; the home quota of the shared
@@ -53,13 +55,16 @@ echo "ollama serving at $URL (pid $SERVER_PID)"
 
 for MODEL in "${MODELS[@]}"; do
     SLUG="${MODEL//\//_}"; SLUG="${SLUG//:/_}"
+    # CALCULATOR=1: the calculator conditions, in their own study-calc_* results file and log
+    PREFIX=study; CALC_ARGS=()
+    if [ "${CALCULATOR:-0}" = 1 ]; then PREFIX=study-calc; CALC_ARGS=(--calculator); fi
     RESUME_ARGS=()
     if [ "${RESUME:-0}" = 1 ]; then
-        LAST="$(ls -t eval/results/study_ollama_"${SLUG}"_*.json 2>/dev/null | head -1 || true)"
+        LAST="$(ls -t eval/results/"${PREFIX}"_ollama_"${SLUG}"_*.json 2>/dev/null | head -1 || true)"
         [ -n "$LAST" ] && RESUME_ARGS=(--resume "$LAST") && echo "resuming $LAST"
     fi
 
-    echo "=== $MODEL: run (log: $LOGS/study_$SLUG.log) ==="
+    echo "=== $MODEL: run (log: $LOGS/${PREFIX}_$SLUG.log) ==="
     # --full-log: keep violations/tokens on disk; the console log of a batch job is easy
     # to lose. --sleep 0: a local server has no rate limit. --num-thread: the CPUs SLURM gave
     # this job; left to itself Ollama starts one thread per core of the whole node (64) on a
@@ -74,8 +79,8 @@ for MODEL in "${MODELS[@]}"; do
     python3 -u eval/run_pilot.py --set study --backend ollama --model "$MODEL" \
         --ollama-url "$URL" --full-log --sleep 0 --max-tokens 8000 \
         ${THREAD_ARGS[@]+"${THREAD_ARGS[@]}"} ${RESUME_ARGS[@]+"${RESUME_ARGS[@]}"} \
-        ${SUBSET_ARGS[@]+"${SUBSET_ARGS[@]}"} \
-        2>&1 | tee -a "$LOGS/study_$SLUG.log" || echo "!!! $MODEL run failed, continuing"
+        ${SUBSET_ARGS[@]+"${SUBSET_ARGS[@]}"} ${CALC_ARGS[@]+"${CALC_ARGS[@]}"} \
+        2>&1 | tee -a "$LOGS/${PREFIX}_$SLUG.log" || echo "!!! $MODEL run failed, continuing"
 
     # free the GPU before the next model
     curl -fs "$URL/api/generate" -d "{\"model\":\"$MODEL\",\"keep_alive\":0}" >/dev/null || true

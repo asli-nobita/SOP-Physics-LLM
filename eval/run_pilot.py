@@ -20,6 +20,7 @@ Experiment 2 (physics-modified variants of the same problems).
   python eval/run_pilot.py --full-log             # also persist violations/tokens/cost/latency
   python eval/run_pilot.py --set study --backend ollama --model gemma4   # all 130 problems
   python eval/run_pilot.py --set study ... --resume <results file>   # continue a killed run
+  python eval/run_pilot.py --set study --backend ollama --model gemma4 --calculator   # A+calc, S+calc
 
 --backend openrouter (default): set OPENROUTER_API_KEY in the environment.
 --backend ollama: needs a running `ollama serve` (default http://localhost:11434,
@@ -53,6 +54,9 @@ try:
     import requests
 except ImportError:
     sys.exit("This script needs 'requests'.  pip install requests")
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import calculator  # noqa: E402  (eval/calculator.py, the calculator conditions' tool)
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPTS = ROOT / "prompts"
@@ -106,6 +110,11 @@ REQUIRED_SECTIONS = {
 }
 OPTIONAL_SECTIONS = {"STATE_REVISED", "STATE_INTERMEDIATE_2", "STATE_INTERMEDIATE_3",
                      "STATE_INTERMEDIATE_4"}
+
+# --calculator: A+calc and S+calc are A and S with this text appended to the system prompt and
+# the calculate tool offered (METHODS_LOG.md step 46). S1/S2 and the lesions are not run with it.
+CALCULATOR_PROMPT = PROMPTS / "tool_calculator.txt"
+CALCULATOR_CONDITIONS = ("algebraic", "simulation")
 
 
 # --------------------------------------------------------------------------
@@ -584,10 +593,49 @@ def call_model(model: str, system: str, content: list, backend: str, api_key: st
         payload = ollama_native_payload(model, system, content, max_tokens, temperature,
                                         num_ctx, think, num_thread)
 
+    res = post_with_retries(url, headers, payload, backend, ollama_url, retries)
+    if not res["ok"]:
+        return res
+    body, latency = res["body"], res["latency_s"]
+    if backend == "ollama":
+        msg = body.get("message") or {}
+        return {
+            "ok": True,
+            "text": msg.get("content") or "",
+            "reasoning_chars": len(msg.get("thinking") or ""),
+            "finish_reason": body.get("done_reason"),
+            "prompt_tokens": body.get("prompt_eval_count"),
+            "completion_tokens": body.get("eval_count"),
+            "cost": 0.0,
+            "latency_s": latency,
+        }
+    if "choices" not in body:
+        return {"ok": False, "error": f"no choices in response: {body}"}
+    usage = body.get("usage") or {}
+    msg = body["choices"][0]["message"]
+    details = usage.get("completion_tokens_details") or {}
+    return {
+        "ok": True,
+        "text": msg.get("content") or "",
+        "reasoning_chars": len(msg.get("reasoning") or ""),
+        "reasoning_tokens": details.get("reasoning_tokens"),
+        "finish_reason": body["choices"][0].get("finish_reason"),
+        "prompt_tokens": usage.get("prompt_tokens"),
+        "completion_tokens": usage.get("completion_tokens"),
+        "cost": usage.get("cost"),
+        "latency_s": latency,
+    }
+
+
+def post_with_retries(url: str, headers: dict, payload: dict, backend: str, ollama_url: str,
+                      retries: int = 6) -> dict:
+    """One HTTP request, retried on network errors and on 408/429/5xx with backoff.
+    {"ok": True, "body": <json>, "latency_s": ...} or {"ok": False, "error": ...}."""
     delay = 3.0
     last = None
     for attempt in range(retries):
         started = time.monotonic()
+        wait = delay      # set before the request: a network error retries too
         try:
             r = requests.post(url, headers=headers, json=payload,
                               timeout=TIMEOUT_S[backend])
@@ -597,40 +645,11 @@ def call_model(model: str, system: str, content: list, backend: str, api_key: st
                 last += f"  (is `ollama serve` running at {ollama_url}?)"
         else:
             if r.status_code == 200:
-                body = r.json()
-                latency = round(time.monotonic() - started, 2)
-                if backend == "ollama":
-                    msg = body.get("message") or {}
-                    return {
-                        "ok": True,
-                        "text": msg.get("content") or "",
-                        "reasoning_chars": len(msg.get("thinking") or ""),
-                        "finish_reason": body.get("done_reason"),
-                        "prompt_tokens": body.get("prompt_eval_count"),
-                        "completion_tokens": body.get("eval_count"),
-                        "cost": 0.0,
-                        "latency_s": latency,
-                    }
-                if "choices" not in body:
-                    return {"ok": False, "error": f"no choices in response: {body}"}
-                usage = body.get("usage") or {}
-                msg = body["choices"][0]["message"]
-                details = usage.get("completion_tokens_details") or {}
-                return {
-                    "ok": True,
-                    "text": msg.get("content") or "",
-                    "reasoning_chars": len(msg.get("reasoning") or ""),
-                    "reasoning_tokens": details.get("reasoning_tokens"),
-                    "finish_reason": body["choices"][0].get("finish_reason"),
-                    "prompt_tokens": usage.get("prompt_tokens"),
-                    "completion_tokens": usage.get("completion_tokens"),
-                    "cost": usage.get("cost"),
-                    "latency_s": latency,
-                }
+                return {"ok": True, "body": r.json(),
+                        "latency_s": round(time.monotonic() - started, 2)}
             last = f"HTTP {r.status_code}: {describe_http_error(r)}"
             if r.status_code not in (408, 429, 500, 502, 503, 504):
                 break
-            wait = delay
             if r.status_code == 429:
                 # a rate limit needs a real pause, not 3 s: honor Retry-After when the
                 # server sends one, otherwise wait at least 20 s
@@ -641,6 +660,88 @@ def call_model(model: str, system: str, content: list, backend: str, api_key: st
             time.sleep(wait)
             delay *= 2
     return {"ok": False, "error": last}
+
+
+# Calculator conditions (A+calc, S+calc; METHODS_LOG.md step 46). Caps per response: calls after
+# CALC_MAX_CALLS get an error and the tool is withdrawn; CALC_MAX_ROUNDS bounds the requests.
+CALC_MAX_CALLS = 40
+CALC_MAX_ROUNDS = 60
+
+
+def call_model_calculator(model: str, system: str, content: list, ollama_url: str,
+                          max_tokens: int, temperature: float, num_ctx: int = 16384,
+                          think: bool = False, num_thread: int | None = None,
+                          retries: int = 6) -> dict:
+    """Ollama only: the native /api/chat request with the calculate tool, looped until the model
+    stops calling it. Each call is evaluated locally (eval/calculator.py) and sent back as a tool
+    message. The response text is the model's text from every round, concatenated unchanged;
+    calculator_calls records each call with `at`, the position in that text where it was made.
+    max_tokens bounds the output of all rounds together, so the budget is the plain runs' one."""
+    url = f"{ollama_url.rstrip('/')}/api/chat"
+    headers = {"Content-Type": "application/json"}
+    payload = ollama_native_payload(model, system, content, max_tokens, temperature, num_ctx,
+                                    think, num_thread)
+    payload["tools"] = [calculator.TOOL_SPEC]
+    messages = payload["messages"]
+    raw, calls = "", []
+    used, reasoning, latency, first_prompt, finish, rounds = 0, 0, 0.0, None, None, 0
+    while True:
+        if rounds >= CALC_MAX_ROUNDS:
+            finish = "tool_rounds"
+            break
+        remaining = max_tokens - used
+        if remaining <= 0:
+            finish = "length"
+            break
+        payload["options"]["num_predict"] = remaining
+        res = post_with_retries(url, headers, payload, "ollama", ollama_url, retries)
+        rounds += 1
+        if not res["ok"]:
+            return {"ok": False, "error": f"{res['error']} (calculator round {rounds})"}
+        body = res["body"]
+        latency += res["latency_s"]
+        msg = body.get("message") or {}
+        used += body.get("eval_count") or 0
+        if first_prompt is None:
+            first_prompt = body.get("prompt_eval_count")
+        reasoning += len(msg.get("thinking") or "")
+        raw += msg.get("content") or ""
+        finish = body.get("done_reason")
+        tool_calls = msg.get("tool_calls") or []
+        if not tool_calls:
+            break
+        messages.append({"role": "assistant", "content": msg.get("content") or "",
+                         "tool_calls": tool_calls})
+        for tc in tool_calls:
+            name = (tc.get("function") or {}).get("name")
+            expr = calculator.tool_arguments(tc).get("expression")
+            if name != calculator.TOOL_NAME:
+                result = f"error: unknown tool {name!r}; the only tool is {calculator.TOOL_NAME}"
+            elif len(calls) >= CALC_MAX_CALLS:
+                result = (f"error: limit of {CALC_MAX_CALLS} calculator calls reached; finish "
+                          "the response without the tool")
+            else:
+                result = calculator.evaluate(expr)
+            calls.append({"at": len(raw), "round": rounds, "tool": name, "expression": expr,
+                          "result": result})
+            messages.append({"role": "tool", "content": result,
+                             "tool_name": name or calculator.TOOL_NAME})
+        if len(calls) >= CALC_MAX_CALLS:
+            payload.pop("tools", None)
+    return {
+        "ok": True,
+        "text": raw,
+        "reasoning_chars": reasoning,
+        "finish_reason": finish,
+        # the first request's prompt (system + problem), comparable with the plain runs; later
+        # rounds re-send the conversation, which Ollama's cache mostly skips
+        "prompt_tokens": first_prompt,
+        "completion_tokens": used,
+        "cost": 0.0,
+        "latency_s": round(latency, 2),
+        "calculator_calls": calls,
+        "calculator_rounds": rounds,
+    }
 
 
 def verify_model_openrouter(model: str, api_key: str) -> None:
@@ -671,10 +772,11 @@ def verify_model_openrouter(model: str, api_key: str) -> None:
     print(f"  model ok: {model}  (input: {', '.join(modalities) or 'unknown'})")
 
 
-def verify_model_ollama(model: str, ollama_url: str) -> None:
+def verify_model_ollama(model: str, ollama_url: str, require_tools: bool = False) -> None:
     """Same purpose as verify_model_openrouter, against a local server: catch
     a model that hasn't been pulled, and warn (but don't block -- older Ollama
-    versions don't report this) on one that isn't a vision model."""
+    versions don't report this) on one that isn't a vision model. With require_tools
+    (--calculator), a model that does not report tool calling is refused."""
     base = ollama_url.rstrip("/")
     try:
         r = requests.get(f"{base}/api/tags", timeout=10)
@@ -705,6 +807,10 @@ def verify_model_ollama(model: str, ollama_url: str) -> None:
         print(f"  ! '{model}' does not report vision support "
               f"(capabilities: {caps}). This benchmark is visual.")
         sys.exit(1)
+    if require_tools and "tools" not in (caps or []):
+        print(f"  ! '{model}' does not report tool calling (capabilities: {caps or 'unknown'}); "
+              "--calculator needs it.")
+        sys.exit(1)
 
     matched = next((m for m in local if m.get("name") in candidates), None)
     size_gb = (matched.get("size") or 0) / 1e9 if matched else 0
@@ -729,15 +835,44 @@ def verify_model(args) -> None:
     if args.backend == "openrouter":
         verify_model_openrouter(args.model, os.environ.get("OPENROUTER_API_KEY", ""))
     else:
-        verify_model_ollama(args.model, args.ollama_url)
+        verify_model_ollama(args.model, args.ollama_url,
+                            require_tools=getattr(args, "calculator", False))
 
 
 # --------------------------------------------------------------------------
 # runner
 # --------------------------------------------------------------------------
 
-def read_prompt(condition: str) -> str:
-    return (PROMPTS / CONDITION_PROMPTS[condition]).read_text(encoding="utf-8")
+def read_prompt(condition: str, calculator_on: bool = False) -> str:
+    text = (PROMPTS / CONDITION_PROMPTS[condition]).read_text(encoding="utf-8")
+    if calculator_on:
+        # appended after PROTOCOL RULES: the invariant core and the condition text are unchanged
+        text = text.rstrip("\n") + "\n\n" + CALCULATOR_PROMPT.read_text(encoding="utf-8")
+    return text
+
+
+def calculator_checks(parsed: Parsed, calls: list) -> tuple:
+    """(violations, answer_matches_calc) for a calculator response. answer_matches_calc: the
+    reported value equals (to 0.1%) a value the tool returned; the runner's signal for the
+    codebook's ANSWER_UNSUPPORTED, not a label."""
+    v = []
+    if not calls:
+        v.append("NOTE: calculator never called")
+    elif any(str(c.get("result", "")).startswith("error:") for c in calls):
+        n = sum(1 for c in calls if str(c.get("result", "")).startswith("error:"))
+        v.append(f"NOTE: {n} of {len(calls)} calculator call(s) returned an error")
+    if "result" not in parsed.keys("SOLVE"):
+        v.append("SOLVE has no 'result:' line")
+    pred = extract_answer(parsed)
+    values = []
+    for c in calls:
+        try:
+            values.append(float(c.get("result")))
+        except (TypeError, ValueError):
+            pass
+    match = None if pred is None else any(
+        math.isclose(pred, x, rel_tol=1e-3) or (pred == 0 and x == 0) for x in values)
+    return v, match
 
 
 def run_one(condition: str, problem: Problem, model: str, api_key: str,
@@ -745,7 +880,10 @@ def run_one(condition: str, problem: Problem, model: str, api_key: str,
             extra_record: dict | None = None) -> dict:
     """truth overrides the problem's answer (lesion runs grade against the answer the
     lesioned state implies); extra_record is merged into the record."""
-    system = read_prompt(condition)
+    calc = bool(getattr(args, "calculator", False))
+    if calc and condition not in CALCULATOR_CONDITIONS:
+        raise ValueError(f"--calculator runs only {CALCULATOR_CONDITIONS}, not {condition}")
+    system = read_prompt(condition, calculator_on=calc)
 
     if condition == "answer_from_state":
         # question stem only: the state must be the sole route to the givens
@@ -783,6 +921,8 @@ def run_one(condition: str, problem: Problem, model: str, api_key: str,
     }
     if condition == "answer_from_state":
         record["stage2_input"] = "question_stem"
+    if calc:
+        record["calculator"] = True
     if problem.variant_of:
         record["original_ground_truth"] = problem.original_answer
     record.update(extra_record or {})
@@ -794,10 +934,16 @@ def run_one(condition: str, problem: Problem, model: str, api_key: str,
         return record
 
     try:
-        res = call_model(model, system, content, backend=args.backend, api_key=api_key,
-                         ollama_url=args.ollama_url, max_tokens=args.max_tokens,
-                         temperature=args.temperature, num_ctx=args.num_ctx, think=args.think,
-                         num_thread=getattr(args, "num_thread", None))
+        if calc:
+            res = call_model_calculator(model, system, content, ollama_url=args.ollama_url,
+                                        max_tokens=args.max_tokens, temperature=args.temperature,
+                                        num_ctx=args.num_ctx, think=args.think,
+                                        num_thread=getattr(args, "num_thread", None))
+        else:
+            res = call_model(model, system, content, backend=args.backend, api_key=api_key,
+                             ollama_url=args.ollama_url, max_tokens=args.max_tokens,
+                             temperature=args.temperature, num_ctx=args.num_ctx, think=args.think,
+                             num_thread=getattr(args, "num_thread", None))
     except Exception as e:      # one failed call is an error record, never the end of a run
         res = {"ok": False, "error": f"runner exception: {e!r}"[:400]}
     if not res["ok"]:
@@ -821,6 +967,14 @@ def run_one(condition: str, problem: Problem, model: str, api_key: str,
     if res["finish_reason"] == "length":
         record["violations"].append("response truncated (raise --max-tokens, or --num-ctx "
                                     "for ollama)")
+    if calc:
+        calls = res.get("calculator_calls") or []
+        cv, match = calculator_checks(parsed, calls)
+        record["violations"] += cv
+        record.update({"calculator_calls": calls, "calculator_rounds": res.get("calculator_rounds"),
+                       "answer_matches_calc": match})
+        if res["finish_reason"] == "tool_rounds":
+            record["violations"].append(f"stopped after {CALC_MAX_ROUNDS} calculator rounds")
     if res.get("reasoning_chars") or res.get("reasoning_tokens"):
         # parity rule (prompts/README.md): native reasoning must be off, or recorded as a
         # covariate -- it is an uncontrolled second channel next to the visible protocol
@@ -847,6 +1001,8 @@ MINIMAL_KEYS = (
     # always kept: without these, truncation and hidden reasoning are invisible on disk
     "finish_reason", "prompt_tokens", "completion_tokens", "reasoning_chars",
     "reasoning_tokens", "max_tokens", "prompt_md5",
+    # calculator runs: without the calls, the response cannot be read or judged
+    "calculator", "calculator_calls", "calculator_rounds", "answer_matches_calc",
 )
 
 
@@ -1219,6 +1375,113 @@ The answer is 3.83
 """
 
 
+def calculator_self_test(mock) -> list:
+    """Offline checks of the calculator conditions: evaluator, prompt, tool loop, record."""
+    import copy
+    from types import SimpleNamespace
+    fails = list(calculator.self_test())
+
+    # the addendum is appended after the condition's own text, which is otherwise unchanged
+    for cond in CALCULATOR_CONDITIONS:
+        plain, calc = read_prompt(cond), read_prompt(cond, calculator_on=True)
+        if not calc.startswith(plain.rstrip("\n")) or "CALCULATOR" not in calc[len(plain) - 1:]:
+            fails.append(f"calculator prompt for {cond} is not the plain prompt plus the addendum")
+        if "result:" not in calc:
+            fails.append("calculator addendum no longer asks for the 'result:' line")
+
+    # the tool loop: round 1 writes text and calls the tool twice, round 2 finishes
+    sent = []
+    replies = [
+        {"message": {"content": "### SOLVE\nsubstitution: sqrt(2*9.8*1.5)\n", "tool_calls": [
+            {"function": {"name": "calculate", "arguments": {"expression": "sqrt(2*9.8*1.5)"}}},
+            {"function": {"name": "calculate", "arguments": {"expression": "9.8 m"}}}]},
+         "done_reason": "stop", "prompt_eval_count": 900, "eval_count": 30},
+        {"message": {"content": "result: 5.422176685\n### ANSWER\nvalue: 5.422176685\n"},
+         "done_reason": "stop", "prompt_eval_count": 60, "eval_count": 20},
+    ]
+
+    def fake_chat(url, headers=None, json=None, timeout=None):
+        sent.append(copy.deepcopy(json))
+        body = replies[min(len(sent) - 1, len(replies) - 1)]
+        return mock.Mock(status_code=200, json=lambda: body)
+
+    with mock.patch("requests.post", side_effect=fake_chat):
+        res = call_model_calculator("m", "sys", [{"type": "text", "text": "x"}],
+                                    ollama_url="http://localhost:11434", max_tokens=100,
+                                    temperature=0)
+    calls = res.get("calculator_calls") or []
+    if len(sent) != 2 or not res.get("ok"):
+        fails.append(f"calculator loop made {len(sent)} requests, want 2 ({res})")
+    else:
+        if sent[0].get("tools") != [calculator.TOOL_SPEC] or sent[0]["think"] is not False:
+            fails.append("calculator request lacks the tool or does not disable thinking")
+        tool_msgs = [m for m in sent[1]["messages"] if m["role"] == "tool"]
+        if [m["content"] for m in tool_msgs][:1] != ["5.422176685"] or len(tool_msgs) != 2 \
+                or not tool_msgs[1]["content"].startswith("error:"):
+            fails.append(f"tool results not sent back in order: {tool_msgs}")
+        if sent[1]["messages"][2].get("tool_calls") is None:
+            fails.append("the assistant's tool-call turn was not kept in the conversation")
+        if sent[1]["options"]["num_predict"] != 70:
+            fails.append("calculator loop does not share one output budget across rounds")
+        if res["completion_tokens"] != 50 or res["prompt_tokens"] != 900:
+            fails.append(f"calculator token accounting wrong: {res}")
+        if not res["text"].startswith("### SOLVE") or "### ANSWER" not in res["text"]:
+            fails.append("calculator loop lost text from a round")
+        if [c["at"] for c in calls] != [len(replies[0]["message"]["content"])] * 2:
+            fails.append(f"calculator calls not placed where they were made: {calls}")
+
+    # a model that never stops calling: the tool is withdrawn after CALC_MAX_CALLS, and the loop
+    # ends at CALC_MAX_ROUNDS
+    sent.clear()
+    replies[:] = [{"message": {"content": "", "tool_calls": [
+        {"function": {"name": "calculate", "arguments": {"expression": "1+1"}}}]},
+        "done_reason": "stop", "eval_count": 1}]
+    with mock.patch("requests.post", side_effect=fake_chat):
+        res = call_model_calculator("m", "sys", [{"type": "text", "text": "x"}],
+                                    ollama_url="http://localhost:11434", max_tokens=10_000,
+                                    temperature=0)
+    if res.get("finish_reason") != "tool_rounds" or len(sent) != CALC_MAX_ROUNDS:
+        fails.append(f"calculator loop not bounded: {len(sent)} requests, {res.get('finish_reason')}")
+    elif "tools" in sent[CALC_MAX_CALLS] or "tools" not in sent[CALC_MAX_CALLS - 1]:
+        fails.append("calculator tool not withdrawn after the call limit")
+
+    # the record: calls kept on disk, answer checked against the tool's values
+    good = ("### SOLVE\nsubstitution: 2*3\nresult: 6\n### ANSWER\nvalue: 6\nunit: m\n"
+            "confidence: 0.9\nThe answer is 6\n")
+    v, match = calculator_checks(parse_response(good), [{"result": "6"}])
+    if v or match is not True:
+        fails.append(f"calculator_checks on a clean response gave {v}, {match}")
+    v, match = calculator_checks(parse_response(good.replace("result: 6\n", "")), [])
+    if match is not False or not any("never called" in x for x in v) or \
+            not any("'result:'" in x for x in v):
+        fails.append(f"calculator_checks missed a missing result line or tool: {v}, {match}")
+    prob = load_problem("143")
+    args = SimpleNamespace(backend="ollama", dry_run=False, calculator=True, ollama_url="u",
+                           max_tokens=100, temperature=0, num_ctx=16384, think=False)
+    fake = {"ok": True, "text": good, "finish_reason": "stop", "prompt_tokens": 1,
+            "completion_tokens": 1, "cost": 0.0, "latency_s": 0.1,
+            "calculator_calls": [{"at": 30, "expression": "2*3", "result": "6"}],
+            "calculator_rounds": 2}
+    with mock.patch(f"{__name__}.call_model_calculator", return_value=fake) as cm, \
+         mock.patch(f"{__name__}.call_model") as plain:
+        rec = run_one("algebraic", prob, "m", "", args)
+    if plain.called or not cm.called:
+        fails.append("run_one with --calculator did not use the calculator loop")
+    else:
+        if not rec.get("calculator") or rec.get("answer_matches_calc") is not True:
+            fails.append(f"calculator record incomplete: {rec}")
+        if any(k not in minimal_record(rec) for k in ("calculator", "calculator_calls")):
+            fails.append("calculator calls are dropped from the on-disk record")
+        if rec["prompt_md5"] == hashlib.md5(read_prompt("algebraic").encode()).hexdigest()[:10]:
+            fails.append("calculator record carries the plain prompt's fingerprint")
+    try:
+        run_one("answer_from_state", prob, "m", "", args)
+        fails.append("run_one accepted --calculator for stage 2")
+    except ValueError:
+        pass
+    return fails
+
+
 def self_test() -> int:
     fails = []
 
@@ -1542,6 +1805,17 @@ def self_test() -> int:
     if not any(u.endswith("/api/tags") for u in tag_calls):
         fails.append("verify_model_ollama never called /api/tags")
 
+    # --calculator: a model without tool calling is refused
+    with mock.patch("requests.get", side_effect=fake_get), \
+         mock.patch("requests.post", side_effect=fake_show_post):
+        try:
+            verify_model_ollama("qwen2.5vl:7b", "http://localhost:11434", require_tools=True)
+            fails.append("verify_model_ollama accepted a model without 'tools' for --calculator")
+        except SystemExit:
+            pass
+
+    fails += calculator_self_test(mock)
+
     if fails:
         print("SELF-TEST FAILED")
         for f in fails:
@@ -1570,8 +1844,14 @@ def main() -> int:
     ap.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", OLLAMA_DEFAULT_URL),
                     help=f"Ollama server base URL (default: {OLLAMA_DEFAULT_URL} "
                          "or $OLLAMA_HOST)")
-    ap.add_argument("--conditions", default="algebraic,simulation,two_stage",
-                    help="comma-separated: algebraic, simulation, two_stage")
+    ap.add_argument("--conditions", default=None,
+                    help="comma-separated: algebraic, simulation, two_stage (default: all three; "
+                         "with --calculator, algebraic,simulation)")
+    ap.add_argument("--calculator", action="store_true",
+                    help="ollama only: the calculator conditions A+calc and S+calc. Offers the "
+                         "calculate tool (eval/calculator.py) and appends "
+                         "prompts/tool_calculator.txt to the system prompt; results go to a "
+                         "separate <set>-calc_... file. METHODS_LOG.md step 46")
     ap.add_argument("--set", choices=["pilot", "study"], default="pilot",
                     help="pilot = eval/pilot_problems.json (both experiments); study = the full "
                          "130-problem Experiment 1 set (data/question_split.json)")
@@ -1621,6 +1901,18 @@ def main() -> int:
     api_key = os.environ.get("OPENROUTER_API_KEY", "")
     if args.backend == "openrouter" and not api_key and not args.dry_run:
         sys.exit("Set OPENROUTER_API_KEY (or use --backend ollama / --dry-run / --self-test).")
+    if args.conditions is None:
+        args.conditions = ("algebraic,simulation" if args.calculator
+                           else "algebraic,simulation,two_stage")
+    if args.calculator:
+        if args.backend != "ollama":
+            sys.exit("--calculator is implemented for --backend ollama only.")
+        if args.lesion_from:
+            sys.exit("--calculator does not apply to lesions (S2 is not run with the calculator).")
+        bad = [c.strip() for c in args.conditions.split(",")
+               if c.strip() and c.strip() not in CALCULATOR_CONDITIONS]
+        if bad:
+            sys.exit(f"--calculator runs only {', '.join(CALCULATOR_CONDITIONS)}; not {bad}")
     if args.lesion_from:
         return run_lesions(args, api_key)
 
@@ -1664,6 +1956,12 @@ def main() -> int:
         if not out.exists():
             sys.exit(f"no such results file to resume: {args.resume}")
         on_disk = read_result_records(out)
+        # never mix calculator and plain records in one file
+        mixed = [r for r in on_disk if not r.get("lesion_arm")
+                 and bool(r.get("calculator")) != args.calculator]
+        if mixed:
+            sys.exit(f"{out.name} holds {'plain' if args.calculator else 'calculator'} records; "
+                     f"resume it {'without' if args.calculator else 'with'} --calculator")
         def redo(r):
             return not (r.get("dry_run") or r.get("lesion_arm") or r.get("skipped")) and \
                 (bool(r.get("error")) or r.get("finish_reason") == "length")
@@ -1690,7 +1988,10 @@ def main() -> int:
     else:
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         slug = args.model.replace("/", "_").replace(":", "_")
-        out = RESULTS / f"{args.set}_{args.backend}_{slug}_{stamp}{job_tag()}.json"
+        # "study-calc_...": a separate prefix, so globs for the plain runs (run_study.sh's
+        # RESUME) never pick up a calculator file
+        prefix = f"{args.set}-calc" if args.calculator else args.set
+        out = RESULTS / f"{prefix}_{args.backend}_{slug}_{stamp}{job_tag()}.json"
 
     def persist(r: dict) -> dict:
         return r if args.full_log else minimal_record(r)

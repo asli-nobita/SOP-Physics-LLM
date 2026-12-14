@@ -58,6 +58,13 @@ methodology — goes in the user message.
 | `system_state_only.txt` | **S1** — emit the state, never the answer | Stage 1 of the two-stage pipeline. |
 | `system_answer_from_state.txt` | **S2** — answer from a state description, no image | Stage 2. Also the lesion probe. |
 
+**Calculator conditions, A+calc and S+calc** (`run_pilot.py --calculator`, METHODS_LOG.md
+step 46): A and S with `tool_calculator.txt` appended to the system prompt and a local
+`calculate` tool offered (`eval/calculator.py`). They separate arithmetic from reasoning: if S
+still beats A when neither has to do arithmetic, S's gain is not a calculation effect. They are
+the one exception to "no tool-use instructions" below, and are run in their own results files,
+never mixed with the runs of record.
+
 The earlier counterfactual condition (CF: re-solve the original problem with an `INTERVENTION`
 line appended) is retired; its prompt is kept in `retired/`. Physics changes are now standalone
 problems in Experiment 2 — see [EXPERIMENTS.md](../EXPERIMENTS.md) and METHODS_LOG.md step 13.
@@ -234,6 +241,7 @@ schema rather than broadening to non-physics problems.
 | `system_simulation.txt` | Condition S |
 | `system_state_only.txt` | Condition S1 |
 | `system_answer_from_state.txt` | Condition S2 |
+| `tool_calculator.txt` | Appended to A and S for the calculator conditions (not a prompt on its own) |
 | `retired/system_counterfactual.txt` | Retired condition CF (not used; kept for reference) |
 | `state_schema.md` | The state representation, with worked dynamic and static examples |
 | `README.md` | This file |

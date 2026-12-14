@@ -1,0 +1,363 @@
+{
+ "created": "2026-10-12",
+ "seed": 20261012,
+ "per_stratum": 10,
+ "codebook_version": "1.0",
+ "note": "codebook section 6 agreement sample; drawn by eval/annotate.py, do not edit",
+ "strata": {
+  "gemma4|simulation|image": {
+   "drawn": 10,
+   "pool": 82
+  },
+  "gemma4|simulation|text": {
+   "drawn": 10,
+   "pool": 104
+  },
+  "gemma4|algebraic|image": {
+   "drawn": 10,
+   "pool": 22
+  },
+  "gemma4|algebraic|text": {
+   "drawn": 10,
+   "pool": 18
+  },
+  "qwen3.8_27b|simulation|image": {
+   "drawn": 10,
+   "pool": 56
+  },
+  "qwen3.8_27b|simulation|text": {
+   "drawn": 10,
+   "pool": 57
+  },
+  "qwen3.8_27b|algebraic|image": {
+   "drawn": 10,
+   "pool": 23
+  },
+  "qwen3.8_27b|algebraic|text": {
+   "drawn": 10,
+   "pool": 25
+  }
+ },
+ "items": [
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|149"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|101"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|103~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|100"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|103"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|93"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|91"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|105~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|121"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|148"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|class:2.6 B.~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|class:9.64 D."
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|class:Problem 10.22~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|fund:Question 22.69"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|class:9.22 A."
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|fund:Question 22.77"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|fund:Question 22.55~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|fund:Question 23.31"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|class:Problem 6.14"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "simulation|fund:Question 21.47~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|108"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|145"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|113~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|105"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|132"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|129~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|139"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|130"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|104"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|146~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|class:9.66 B.~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|class:9.42 B.~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|fund:Question 22.59~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|fund:Question 22.67"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|class:Problem 9.42~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|class:Problem 9.62"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|class:Problem 8.38"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|class:10.20~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|class:Problem 2.30~v1"
+  },
+  {
+   "file": "study_ollama_gemma4_20261011_154821.json",
+   "key": "algebraic|class:10.20"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|100"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|118"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|92~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|104~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|138"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|119~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|82"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|148"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|107"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|139"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|class:Problem 8.24"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|fund:Question 22.51~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|class:8.24 (b)"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|class:Problem 10.18~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|class:Problem 9.22~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|class:13.6~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|class:Problem 3.40"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|class:Problem 9.42~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|class:9.66 B.~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "simulation|fund:Question 22.51"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|108"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|122"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|129"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|119"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|105"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|113~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|129~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|136"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|122~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|102"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|matter:35.1(a)"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|fund:Question 21.67~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|class:9.64 A."
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|class:Problem 8.42"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|fund:Question 21.63~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|matter:38.3~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|matter:35.1(a)~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|fund:Question 23.31~v1"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|class:Problem 2.30"
+  },
+  {
+   "file": "study_ollama_qwen3.8_27b_20261011_154821.json",
+   "key": "algebraic|class:2.6 B.~v1"
+  }
+ ]
+}

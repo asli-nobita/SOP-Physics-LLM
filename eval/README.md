@@ -68,6 +68,29 @@ the lesions on the run's own stage-1 states (up to 98, two calls each). `--exper
 runs one of them. Output goes to `study_<backend>_<model>_<stamp>.json`. `--resume` continues a
 killed run in the same file, skipping every call that already succeeded.
 
+### Calculator conditions (A+calc, S+calc)
+
+```bash
+python eval/run_pilot.py --set study --backend ollama --model gemma4 --full-log --sleep 0 --calculator
+CALCULATOR=1 sbatch eval/cluster/run_study.sh gemma4        # on the cluster
+python eval/calculator.py "sqrt(2*9.8*1.5)"                 # try the tool by hand
+```
+A and S again, with a `calculate` tool (METHODS_LOG.md step 46). The runner offers the tool
+through Ollama's native `/api/chat`, evaluates each call locally with `eval/calculator.py`
+(standard library only, no network), sends the result back, and loops until the model stops
+calling it. The 8,000-token output limit covers all rounds together. Ollama only, and only A and
+S: no S1/S2 and no lesions. `--calculator` refuses a model whose `ollama show` does not list
+`tools`. Output goes to `study-calc_<backend>_<model>_<stamp>.json`, so it never mixes with the
+runs of record; `--resume` refuses a file of the other kind.
+
+Each record adds `calculator_calls` (expression, result, and `at`, the position in
+`raw_response` where the call was made), `calculator_rounds`, and `answer_matches_calc` (the
+reported value equals a value the tool returned). `violations` notes a response that never
+called the tool, calls that returned an error, and a SOLVE without the `result:` line.
+`judge.py` and `annotate.py` show each call inline as `[calculate: <expression> -> <result>]`.
+`analyze_run.py` reads a calculator file as is; `--compare <plain run>` gives A and S, plain
+against calculator, problem by problem.
+
 Lesions and variants are generated, not hand-edited: change a solver or item in `data/derive/`,
 then `python data/derive/build.py --check` (verify) and `python data/derive/build.py` (write).
 
@@ -82,6 +105,24 @@ Labels go to `eval/judgements/<results stem>.labels.jsonl`, one per response, in
 codebook section 4. `validate` rejects codes outside the codebook, locations a condition cannot
 have, evidence that is not a verbatim quote, gold references that do not exist, and labels that
 disagree with the runner's grade.
+
+### Human labels (agreement check)
+
+```bash
+python eval/annotate.py --annotator <your name>      # http://127.0.0.1:8766
+python eval/annotate.py --annotator <name> --compare # also show the judge's label after you save
+```
+A local page for labelling responses with the same codebook. Each response is shown with the
+problem text and figure, ground truth and prediction, the gold facts (click one to cite it) and,
+for S2, the stage-1 state. The form offers only the codes the condition allows; *Use selected
+text* copies a quote from the response into the evidence box, and the box shows whether the quote
+is verbatim. Saving runs the same checks as `judge.py validate` and refuses an invalid label.
+Labels go to `eval/judgements/<results stem>.human.labels.jsonl`, never into the judge's file.
+
+The sidebar scope *Sample* is the agreement sample of codebook section 6: 80 responses (10 per
+model x condition x image/text) from the paper's set, drawn once with a fixed seed into
+`eval/judgements/agreement_sample.json`. The judge's labels stay hidden unless `--compare` is
+given, and then only for responses you have already labelled.
 
 On the CSIS GPU cluster, `eval/cluster/run_study.sh` is a SLURM job. It starts a private
 Ollama server on the job's GPU and runs the study set on each model given, one after another.
